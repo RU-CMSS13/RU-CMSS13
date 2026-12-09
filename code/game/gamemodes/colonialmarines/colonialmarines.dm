@@ -19,7 +19,7 @@
 	required_players = 1 //Need at least one player, but really we need 2.
 	monkey_amount = 5
 	corpses_to_spawn = 0
-	flags_round_type = MODE_INFESTATION|MODE_FOG_ACTIVATED|MODE_NEW_SPAWN
+	flags_round_type = MODE_INFESTATION|MODE_FOG_ACTIVATED|MODE_NEW_SPAWN|MODE_SUNSET
 	static_comms_amount = 2
 	var/round_status_flags
 	var/next_stat_check = 0
@@ -30,13 +30,6 @@
 	 * How long, after first drop, should the resin protection in proximity to the selected LZ last
 	 */
 	var/near_lz_protection_delay = 8 MINUTES
-
-
-/* RUCM CHANGE
-/* Pre-pre-startup */
-/datum/game_mode/colonialmarines/can_start(bypass_checks = FALSE)
-	return TRUE
-*/
 
 /datum/game_mode/colonialmarines/announce()
 	to_chat_spaced(world, type = MESSAGE_TYPE_SYSTEM, html = SPAN_ROUNDHEADER("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
@@ -151,6 +144,15 @@
 		flags_round_type |= MODE_FOG_ACTIVATED
 
 	..()
+
+	//lets normal hive evo and use hivestatus without queen until one evolves
+	var/datum/hive_status/main_hive = GLOB.hive_datum[XENO_HIVE_NORMAL]
+	main_hive.allow_no_queen_actions = TRUE
+	main_hive.allow_no_queen_evo = TRUE
+
+	// Always allow live tacmap use while queen has not yet spawned
+	main_hive.tacmap_requires_queen = FALSE
+	main_hive.tacmap_live_requires_queen_ovi = FALSE
 
 	var/obj/structure/tunnel/T
 	var/i = 0
@@ -497,7 +499,7 @@
 		new_order.approvedby = MAIN_AI_SYSTEM
 		GLOB.supply_controller.shoppinglist += new_order
 		for(var/obj/structure/machinery/medical_pod/autodoc/target in GLOB.machines)
-			if(is_mainship_level(target.z))
+			if(is_mainship_level(target.z) || istype(get_area(target), /area/forward_base))
 				target.skilllock = SKILL_SURGERY_DEFAULT // lowers skill-lock to 0
 		ai_silent_announcement("WARNING: Cryopod release cycle DELAYED for MEDICAL PERSONNEL. Releasing Emergency Override Disks for AUTODOC Systems.", ".G")
 		return log_admin("No Shipside Doctor found = Autodoc Upgrade Supplies ordered and AutoDoc skill locks released.")
@@ -606,6 +608,8 @@
 				hive.evolution_without_ovipositor = FALSE
 				if(hive.living_xeno_queen && !hive.living_xeno_queen.ovipositor)
 					to_chat(hive.living_xeno_queen, SPAN_XENODANGER("It is time to settle down and let your children grow."))
+				if(hivenumber == XENO_HIVE_NORMAL && !hive.living_xeno_queen) //let normal hive gain evo if still no queen. This will reset when queen evolves
+					hive.evolution_without_ovipositor = TRUE
 			evolution_ovipositor_threshold = TRUE
 			msg_admin_niche("Xenomorphs now require the queen's ovipositor for evolution progress.")
 
@@ -701,6 +705,9 @@
 
 	if(SShijack?.sd_detonated)
 		round_finished = MODE_INFESTATION_DRAW_DEATH // Self destruction.
+		GLOB.sun_status.start_sun_behavior(behavior = SPECIAL_LIGHTING_SELF_DESTRUCTION)
+		return
+	if(SShijack.withdrawal_end_time)
 		return
 	if(SShijack?.hijack_status == HIJACK_OBJECTIVES_GROUND_CRASH && !MODE_HAS_MODIFIER(/datum/gamemode_modifier/continue_on_ground_crash))
 		if(SShijack.crashed)
@@ -719,6 +726,7 @@
 		else
 			SSticker.roundend_check_paused = TRUE
 			round_finished = MODE_INFESTATION_M_MAJOR //Humans destroyed the xenomorphs.
+			GLOB.sun_status.start_sun_behavior(behavior = SPECIAL_LIGHTING_SUNRISE) //the new sun
 			ares_conclude()
 			end_of_round_ert()
 
@@ -756,8 +764,8 @@
 	if(!(flags_round_type & MODE_INFESTATION))
 		return
 
-	if(is_in_endgame)
-		return // Don't handle hive collapse for hijack
+	if(is_in_endgame || SShijack.withdrawal_end_time)
+		return
 
 	var/datum/hive_status/hive = GLOB.hive_datum[hivenumber]
 	if(hive.need_round_end_check && !hive.can_delay_round_end())
@@ -784,6 +792,7 @@
 	else
 		round_finished = MODE_INFESTATION_M_MINOR
 	log_game("Distress Signal Hive collapse!")
+	GLOB.sun_status.start_sun_behavior(behavior = SPECIAL_LIGHTING_SUNRISE)
 
 /**
  * Checks if the round is over
@@ -859,6 +868,8 @@
 					break
 			else
 				musical_track = pick('sound/theme/neutral_melancholy1.ogg')
+			if(!is_in_endgame)
+				musical_track = 'sound/theme/neutral_hopeful2.ogg'
 			if(GLOB.round_statistics && GLOB.round_statistics.current_map)
 				GLOB.round_statistics.current_map.total_xeno_victories++
 		if(MODE_INFESTATION_M_MINOR)
@@ -1070,6 +1081,19 @@
 	for(var/datum/http_request/request in requests)
 		addtimer(CALLBACK(request, TYPE_PROC_REF(/datum/http_request, begin_async)), (2 * incrementer) SECONDS)
 		incrementer++
+
+/datum/game_mode/colonialmarines/on_queen_spawn(hivenumber)
+	if(hivenumber != XENO_HIVE_NORMAL)
+		return
+	var/datum/hive_status/hive = GLOB.hive_datum[hivenumber]
+	hive.allow_no_queen_actions = FALSE
+	hive.allow_no_queen_evo = FALSE
+	if(ROUND_TIME >= round_time_evolution_ovipositor) //make sure you can still get evo without ovi roundstart
+		hive.evolution_without_ovipositor = FALSE
+
+	// Set tacmap use to normal now
+	hive.tacmap_requires_queen = initial(hive.tacmap_requires_queen)
+	hive.tacmap_live_requires_queen_ovi = initial(hive.tacmap_live_requires_queen_ovi)
 
 #undef MONKEYS_TO_TOTAL_RATIO
 #undef PODLOCKS_OPEN_WAIT

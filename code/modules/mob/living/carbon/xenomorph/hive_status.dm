@@ -72,8 +72,6 @@
 	var/hardcore = FALSE
 	/// Set to false if you want to prevent getting burrowed larva from latejoin marines
 	var/latejoin_burrowed = TRUE
-	/// If hit limit of larva from pylons
-	var/hit_larva_pylon_limit = FALSE
 
 	var/list/hive_inherited_traits
 
@@ -155,8 +153,11 @@
 
 	/// Can this hive see humans on the tacmap
 	var/see_humans_on_tacmap = FALSE
-	/// Does the queen need to be on ovi for xenos to see
-	var/tacmap_requires_queen_ovi = TRUE
+
+	/// Does the queen need to exist for xenos to see
+	var/tacmap_requires_queen = TRUE
+	/// Does the queen need to be on ovi for tacmap to be constantly updated
+	var/tacmap_live_requires_queen_ovi = TRUE
 
 	var/list/available_nicknumbers = list()
 
@@ -859,7 +860,7 @@
 			hive_structures[name_ref] -= S
 			qdel(S)
 	for(var/mob/living/carbon/xenomorph/xeno as anything in totalXenos)
-		if(get_area(xeno) != hijacked_dropship && xeno.loc && is_ground_level(xeno.loc.z))
+		if(get_area(xeno) != hijacked_dropship && xeno.loc && is_ground_level(xeno.loc.z) && !should_block_game_interaction(xeno))
 			if(isfacehugger(xeno) || islesserdrone(xeno))
 				to_chat(xeno, SPAN_XENOANNOUNCE("The Queen has left without you, you quickly find a hiding place to enter hibernation as you lose touch with the hive mind."))
 				qdel(xeno)
@@ -890,14 +891,16 @@
 			embryo.hivenumber = XENO_HIVE_FORSAKEN
 		potential_host.update_med_icon()
 	for(var/mob/living/carbon/human/current_human as anything in GLOB.alive_human_list)
-		if(!(isspecieshuman(current_human) || isspeciessynth(current_human)))
+		if(!ishuman_strict(current_human))
+			continue
+		if(should_block_game_interaction(current_human))
 			continue
 		var/datum/job/job = GLOB.RoleAuthority.roles_for_mode[current_human.job]
 		if(!job)
 			continue
 		var/turf/turf = get_turf(current_human)
 		if(is_mainship_level(turf?.z))
-			shipside_humans_weighted_count += GLOB.RoleAuthority.calculate_role_weight(job)
+			shipside_humans_weighted_count += job.role_weight
 	hijack_burrowed_surge = TRUE
 	hijack_burrowed_left = max(ceil(shipside_humans_weighted_count * 0.5) - xenos_count, 5)
 	hivecore_cooldown = FALSE
@@ -1153,7 +1156,7 @@
 		to_chat(user, SPAN_WARNING("The hive has fallen, you can't join it!"))
 		return FALSE
 
-	if(!living_xeno_queen)
+	if(!living_xeno_queen && !allow_no_queen_actions)
 		to_chat(user, SPAN_WARNING("The selected hive does not have a Queen!"))
 		return FALSE
 
@@ -1184,22 +1187,6 @@
 		if(xeno.counts_for_slots)
 			count++
 	return count
-
-/// Checks if we hit larva limit
-/datum/hive_status/proc/check_if_hit_larva_from_pylon_limit()
-	var/groundside_humans_weighted_count = 0
-	for(var/mob/living/carbon/human/current_human as anything in GLOB.alive_human_list)
-		if(!(isspecieshuman(current_human) || isspeciessynth(current_human)))
-			continue
-		var/datum/job/job = GLOB.RoleAuthority.roles_for_mode[current_human.job]
-		if(!job)
-			continue
-		var/turf/turf = get_turf(current_human)
-		if(is_ground_level(turf?.z))
-			groundside_humans_weighted_count += GLOB.RoleAuthority.calculate_role_weight(job)
-	hit_larva_pylon_limit = (get_real_total_xeno_count() + stored_larva) > (groundside_humans_weighted_count * ENDGAME_LARVA_CAP_MULTIPLIER)
-	hive_ui.update_pylon_status()
-	return hit_larva_pylon_limit
 
 ///Called by /obj/item/alien_embryo when a host is bursting to determine extra larva per burst
 /datum/hive_status/proc/increase_larva_after_burst(is_nested)
@@ -1317,7 +1304,8 @@
 	allow_no_queen_evo = TRUE
 	allow_queen_evolve = FALSE
 	latejoin_burrowed = FALSE
-	tacmap_requires_queen_ovi = FALSE
+	tacmap_requires_queen = FALSE
+	tacmap_live_requires_queen_ovi = FALSE
 
 /datum/hive_status/forsaken
 	name = FACTION_XENOMORPH_FORSAKEN
@@ -1333,7 +1321,8 @@
 	allow_queen_evolve = FALSE
 	latejoin_burrowed = FALSE
 	see_humans_on_tacmap = TRUE
-	tacmap_requires_queen_ovi = FALSE
+	tacmap_requires_queen = FALSE
+	tacmap_live_requires_queen_ovi = FALSE
 	evolution_locked = TRUE
 
 	need_round_end_check = TRUE
@@ -1400,7 +1389,8 @@
 	allow_no_queen_evo = TRUE
 	allow_queen_evolve = FALSE
 	latejoin_burrowed = FALSE
-	tacmap_requires_queen_ovi = FALSE
+	tacmap_requires_queen = FALSE
+	tacmap_live_requires_queen_ovi = FALSE
 
 	need_round_end_check = TRUE
 
@@ -1478,7 +1468,8 @@
 	allow_no_queen_evo = TRUE
 	allow_queen_evolve = FALSE
 	latejoin_burrowed = FALSE
-	tacmap_requires_queen_ovi = TRUE // No tacmap
+	tacmap_requires_queen = TRUE // No tacmap
+	tacmap_live_requires_queen_ovi = TRUE // No tacmap!
 
 	need_round_end_check = TRUE
 
@@ -1516,7 +1507,7 @@
 	allow_no_queen_evo = TRUE
 	allow_queen_evolve = FALSE
 	latejoin_burrowed = FALSE
-	tacmap_requires_queen_ovi = FALSE
+	tacmap_live_requires_queen_ovi = FALSE
 
 	var/mob/living/carbon/human/leader
 	var/list/allied_factions
@@ -1772,6 +1763,11 @@
 		return
 
 	for(var/datum/hivebuff/possible_hivebuff as anything in potential_hivebuffs)
+		if(possible_hivebuff == /datum/hivebuff/hive_surge)
+			var/datum/game_mode/colonialmarines/forward_base/mode = SSticker.mode
+			if(!istype(mode) || hivenumber != XENO_HIVE_NORMAL || !mode.hive_pylons_charged)
+				potential_hivebuffs -= possible_hivebuff
+				continue
 		// Round isn't old enough yet
 		if(ROUND_TIME < initial(possible_hivebuff.roundtime_to_enable) && !admin)
 			potential_hivebuffs -= possible_hivebuff
@@ -1836,7 +1832,8 @@
 
 /// Call this to perform antidelay checks for this hive when a person dies or is nested (force to ignore checking person)
 /datum/hive_status/proc/check_antidelay(mob/living/carbon/human/person, force)
-	if(!force && !ishuman_strict(person))
+	var/is_forward_base = istype(SSticker.mode, /datum/game_mode/colonialmarines/forward_base)
+	if(!force && !is_forward_base && !ishuman_strict(person))
 		return
 
 	var/turf/person_loc = get_turf(person)
@@ -1847,20 +1844,26 @@
 
 	var/survive_mode = MODE_HAS_FLAG(MODE_SURVIVE)
 	var/relevant_z = force || is_mainship_level(person_loc.z) || (survive_mode && is_ground_level(person_loc.z))
-	if((SSticker.mode?.is_in_endgame || survive_mode) && SSticker.current_state != GAME_STATE_FINISHED && relevant_z)
+	if(is_forward_base)
+		relevant_z = force || is_ground_level(person_loc.z) || is_reserved_level(person_loc.z)
+	if((SSticker.mode?.is_in_endgame || survive_mode || is_forward_base) && SSticker.current_state != GAME_STATE_FINISHED && relevant_z)
 		var/mob/last_living_human
 		var/human_count = 0
 
 		for(var/mob/living/carbon/human/cur_human as anything in GLOB.alive_human_list)
-			if(!survive_mode)
+			if(is_forward_base)
+				var/turf/human_turf = get_turf(cur_human)
+				if(!is_ground_level(human_turf?.z) && !is_reserved_level(human_turf?.z))
+					continue
+			else if(!survive_mode)
 				if(!is_mainship_level(cur_human.z)) // This doesn't detect lockers or vans
 					continue
 			else
 				if(!is_ground_level(cur_human.z)) // This doesn't detect lockers or vans
 					continue
-			if(HAS_TRAIT(cur_human, TRAIT_NESTED))
+			if(!is_forward_base && HAS_TRAIT(cur_human, TRAIT_NESTED))
 				continue
-			if(!ishuman_strict(cur_human))
+			if(!is_forward_base && !ishuman_strict(cur_human))
 				continue
 			human_count++
 			if(last_living_human && see_humans_on_tacmap)
@@ -1871,7 +1874,8 @@
 		if(!see_humans_on_tacmap && human_count < (get_real_total_xeno_count() * HIJACK_RATIO_FOR_TACMAP))
 			xeno_announcement("There is only a handful of tallhosts left, they are now visible on our hive mind map.", XENO_HIVE_NORMAL, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 			see_humans_on_tacmap = TRUE
-			tacmap_requires_queen_ovi = FALSE
+			tacmap_requires_queen = FALSE
+			tacmap_live_requires_queen_ovi = FALSE
 			SEND_SIGNAL(src, COMSIG_XENO_REVEAL_TACMAP)
 
 		if(last_living_human && human_count == 1)
@@ -1889,6 +1893,8 @@
 			if(istype(delayer.back, /obj/item/storage/backpack/marine/satchel/scout_cloak))
 				var/obj/item/storage/backpack/marine/satchel/scout_cloak/delayer_cloak = delayer.back
 				if(delayer_cloak.camo_active)
+					if(is_forward_base)
+						delayer_cloak.cloak_cooldown = 0
 					delayer_cloak.deactivate_camouflage(delayer)
 				if((delayer_cloak.cloak_cooldown - world.time) < 30 MINUTES)
 					to_chat(delayer, SPAN_WARNING("Your [delayer_cloak] fizzles out and breaks!"))
