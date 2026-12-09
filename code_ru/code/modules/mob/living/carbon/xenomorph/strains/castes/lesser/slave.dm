@@ -3,6 +3,9 @@
 	description = "You lose your ability to slash and you gain damage off weeds, and gain more plasma in your pool and your build fast such a drone. Your buildings be more fragile."
 	flavor_description = "Okay, okay i will work!"
 	icon_state_prefix = "Slave"
+	speed_mod = XENO_SPEED_SLOWMOD_TIER_4
+	damage_mod = XENO_DAMAGE_MOD_LARGE
+
 
 	actions_to_remove = list(
 		/datum/action/xeno_action/activable/secrete_resin,
@@ -12,24 +15,6 @@
 	actions_to_add = list(/datum/action/xeno_action/activable/secrete_resin)
 
 	behavior_delegate_type = /datum/behavior_delegate/lesser_slave
-
-/datum/xeno_strain/slave/apply_strain(mob/living/carbon/xenomorph/lesser_drone/lesser)
-	lesser.plasmapool_modifier = 1.5 // ~500
-	lesser.speed_modifier = XENO_SPEED_SLOWMOD_TIER_4
-	lesser.damage_modifier -= XENO_DAMAGE_MOD_LARGE
-	lesser.tackle_chance_modifier -= 35
-	lesser.caste.build_time_mult = BUILD_TIME_MULT_BUILDER
-
-	lesser.recalculate_everything()
-
-	lesser.set_resin_build_order(GLOB.resin_build_order_lesser_slave)
-	for(var/datum/action/xeno_action/action in lesser.actions)
-
-		if(istype(action, /datum/action/xeno_action/onclick/choose_resin))
-			var/datum/action/xeno_action/onclick/choose_resin/choose_resin_ability = action
-			if(choose_resin_ability)
-				choose_resin_ability.update_button_icon(lesser.selected_resin)
-				break
 
 /datum/behavior_delegate/lesser_base/on_life()
 	return
@@ -41,7 +26,6 @@
 		bound_xeno.adjustBruteLoss(20)
 
 //	Способности
-
 /datum/resin_construction/resin_turf/wall/lesser_slave
 	name = "Lesser resin wall"
 	desc = "Lesser resin wall."

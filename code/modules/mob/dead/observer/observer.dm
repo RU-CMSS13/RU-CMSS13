@@ -626,10 +626,10 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	if(!new_turf)
 		return
 
-	var/area/new_area = new_turf.loc
+	var/area/new_area = get_area(new_turf)
 
 	if((new_area != last_area) && new_area)
-		new_area.Entered(src)
+		new_area.Entered(src, last_area)
 		if(last_area)
 			last_area.Exited(src)
 
@@ -1443,7 +1443,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		if(eta_status)
 			. += "Evacuation Goal: [eta_status]"
 
-		if(SShijack.sd_unlocked)
+		if(SShijack.sd_unlocked || SShijack.hijack_plan == HIJACK_ROUTE_SCUTTLE)
 			. += "Self Destruct Goal: [SShijack.get_sd_eta()]"
 
 	if(client.prefs?.be_special & BE_ALIEN)
