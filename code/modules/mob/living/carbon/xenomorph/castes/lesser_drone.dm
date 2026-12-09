@@ -25,12 +25,6 @@
 	evasion = XENO_EVASION_LOW
 	speed = XENO_SPEED_TIER_6
 
-	available_strains = list(
-		/datum/xeno_strain/sacrificer,
-		/datum/xeno_strain/scout,
-		/datum/xeno_strain/slave,
-		)
-
 	evolution_allowed = FALSE
 	can_be_revived = FALSE
 
