@@ -1,11 +1,3 @@
-/datum/caste_datum/lesser_drone
-	behavior_delegate_type = /datum/behavior_delegate/lesser_base
-	available_strains = list(
-		/datum/xeno_strain/sacrificer,
-		/datum/xeno_strain/scout,
-		/datum/xeno_strain/slave,
-		)
-
 /datum/behavior_delegate/lesser_base
 	name = "Base Lesser Behavior Delegate"
 
@@ -18,6 +10,8 @@
 	description = "You lose your plasma pool, on it you get ability to sacrifice your own life for heal sisters. Also, you get ability to be invincible for 5 seconds with dead end."
 	flavor_description = "Life for Ner... ugh... Queen!"
 	icon_state_prefix = "Sacrificer"
+	health_mod= XENO_HEALTH_MOD_MED
+	speed_mod= XENO_SPEED_FASTMOD_TIER_2
 
 	actions_to_remove = list(
 		/datum/action/xeno_action/activable/corrosive_acid/weak,
@@ -29,12 +23,6 @@
 		/datum/action/xeno_action/activable/lesser_sacrifice,
 		/datum/action/xeno_action/onclick/lesser_shield,
 	)
-
-/datum/xeno_strain/sacrificer/apply_strain(mob/living/carbon/xenomorph/lesser_drone/lesser)
-	lesser.health_modifier -= XENO_HEALTH_MOD_MED
-	lesser.speed_modifier += XENO_SPEED_FASTMOD_TIER_2
-
-	lesser.recalculate_everything()
 
 //	Способности
 /datum/action/xeno_action/activable/lesser_sacrifice
