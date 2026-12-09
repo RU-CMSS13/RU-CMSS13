@@ -165,5 +165,11 @@
 #define AMBIENCE_ANTRE 'sound/ambience/venir_hallway.ogg'
 #define AMBIENCE_ANTRE_ADJACENT 'sound/ambience/venir_hallway_adjacent.ogg'
 
+//RUCM CODE START
+// Lazarus Landing Soundscapes
+
+#define AMBIENCE_ANCIENT_TEMPLE_DEEP 'sound/ambience/LV624_Lazarus_Landing/ancient_temple_ruins_deep.ogg'
+#define AMBIENCE_ANCIENT_TEMPLE_SURFACE 'sound/ambience/LV624_Lazarus_Landing/ancient_temple_ruins_surface.ogg'
+//RUCM CODE END
 // Cape River
 #define AMBIENCE_CULT 'sound/soundscape/eerie1.ogg'
