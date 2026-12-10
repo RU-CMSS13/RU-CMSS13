@@ -6,9 +6,6 @@
 	icon_state = "tocWtable"
 	table_prefix = "toc"
 
-/obj/structure/surface/table/reinforced/toc/update_icon()
-	return
-
 /obj/structure/surface/table/reinforced/toc/west
 	icon_state = "tocWtable"
 
