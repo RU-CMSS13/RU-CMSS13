@@ -1757,7 +1757,7 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 					var/list/options = list(
 						tts_radio_to_text(TTS_RADIO_ALL) = TTS_RADIO_ALL,
 						tts_radio_to_text(TTS_RADIO_BIG_VOICE_ONLY) = TTS_RADIO_BIG_VOICE_ONLY,
-						tts_radio_to_text(TTS_RADIO_OFF) = TTS_RADIO_OFF
+						tts_radio_to_text(TTS_RADIO_OFF) = TTS_RADIO_OFF,
 					)
 					var/result_text = tgui_input_list(user, "Select radio TTS mode.", "Radio TTS Mode Selection", options)
 					if(!result_text)
@@ -1770,7 +1770,7 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 						tts_hivemind_to_text(TTS_HIVEMIND_ALL) = TTS_HIVEMIND_ALL,
 						tts_hivemind_to_text(TTS_HIVEMIND_LEADERS) = TTS_HIVEMIND_LEADERS,
 						tts_hivemind_to_text(TTS_HIVEMIND_QUEEN) = TTS_HIVEMIND_QUEEN,
-						tts_hivemind_to_text(TTS_HIVEMIND_OFF) = TTS_HIVEMIND_OFF
+						tts_hivemind_to_text(TTS_HIVEMIND_OFF) = TTS_HIVEMIND_OFF,
 					)
 					var/result_text = tgui_input_list(user, "Select hivemind TTS mode.", "Hivemind TTS Mode Selection", options, theme = "hive_status")
 					if(!result_text)

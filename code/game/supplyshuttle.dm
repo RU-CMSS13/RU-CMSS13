@@ -1409,13 +1409,10 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 	. = ..()
 
 	vehicles = list(
-		/* RUCM CHANGE
-		new /datum/vehicle_order/tank/plain
-		*/
-		//RUCM START
+		//RUCM CHANGE START
 		new /datum/vehicle_order/tank/broken,
 		new /datum/vehicle_order/apc/max,
-		//RUCM END
+		//RUCM CHANGE END
 	)
 
 	if(!GLOB.VehicleElevatorConsole)
