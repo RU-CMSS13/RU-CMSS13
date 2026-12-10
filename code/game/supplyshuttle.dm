@@ -1408,12 +1408,12 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 /obj/structure/machinery/computer/supply/asrs/vehicle/Initialize()
 	. = ..()
 
+//RUCM CHANGE START
 	vehicles = list(
-		//RUCM CHANGE START
 		new /datum/vehicle_order/tank/broken,
 		new /datum/vehicle_order/apc/max,
-		//RUCM CHANGE END
 	)
+//RUCM CHANGE END
 
 	if(!GLOB.VehicleElevatorConsole)
 		GLOB.VehicleElevatorConsole = src
