@@ -797,7 +797,7 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 		"Surplus Equipment",
 		"Contraband Ammo",
 		"Deep Storage",
-		"Miscellaneous"
+		"Miscellaneous",
 		)
 	//dropship part fabricator's points, so we can reference them globally (mostly for DEFCON)
 	var/dropship_points = 10000 //gains roughly 18 points per minute | Original points of 5k doubled due to removal of prespawned ammo.
@@ -1409,15 +1409,13 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 	. = ..()
 
 	vehicles = list(
-
-/* RUCM CHANGE
+		/* RUCM CHANGE
 		new /datum/vehicle_order/tank/plain
-*/
-//RUCM START
+		*/
+		//RUCM START
 		new /datum/vehicle_order/tank/broken,
 		new /datum/vehicle_order/apc/max,
-//RUCM END
-
+		//RUCM END
 	)
 
 	if(!GLOB.VehicleElevatorConsole)
