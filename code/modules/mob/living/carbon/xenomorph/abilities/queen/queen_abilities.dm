@@ -61,6 +61,12 @@ XENO_ABILITY_STATS(screech, datum/action/xeno_action/onclick/screech)
 	xeno_cooldown = 12 SECONDS
 	cooldown_message = "If we have the stores, we can can heal one of our children again."
 
+/datum/action/xeno_action/activable/queen_mute_xeno
+	name = "Silence Xenomorph"
+	action_icon_state = "xeno_banish"
+	plasma_cost = 0
+	xeno_cooldown = 3 SECONDS
+
 /datum/action/xeno_action/onclick/queen_word
 	ability_description = "Broadcast a message to your hive."
 	name = "Word of the Queen (50)"
