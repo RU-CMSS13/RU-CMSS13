@@ -381,10 +381,17 @@
 		return
 
 	var/list/options = list(
-		"Weyland-Yutani", "High Command", "Provost", "Press",
-		"Colonial Marshal Bureau", "Union of Progressive Peoples",
-		"Three World Empire", "Colonial Liberation Front",
-		"Other", "Cancel")
+		"Weyland-Yutani",
+		"High Command",
+		"Provost",
+		"Press",
+		"Colonial Marshal Bureau",
+		"Union of Progressive Peoples",
+		"Three World Empire",
+		"Colonial Liberation Front",
+		"Other",
+		"Cancel",
+		)
 	var/answer = tgui_input_list(src, "Which kind of faxes would you like to see?", "Faxes", options)
 	switch(answer)
 		if("Weyland-Yutani")
@@ -562,7 +569,7 @@
 	set desc = "Force a dropship to be hijacked."
 	set category = "Admin.Shuttles"
 
-	var/list/shuttles = list(DROPSHIP_ALAMO, DROPSHIP_NORMANDY)
+	var/list/shuttles = list(DROPSHIP_ALAMO, DROPSHIP_OMAHA, DROPSHIP_NORMANDY, DROPSHIP_MIDWAY)
 	var/tag = tgui_input_list(usr, "Which dropship should be force hijacked?", "Select a dropship:", shuttles)
 	if(!tag)
 		return

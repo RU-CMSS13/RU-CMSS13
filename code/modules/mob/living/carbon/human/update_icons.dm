@@ -163,6 +163,19 @@ There are several things that need to be remembered:
 
 	apply_overlay(DAMAGE_LAYER)
 
+/mob/living/carbon/human/proc/update_surgery_overlays()
+	remove_overlay(SURGERY_LAYER)
+
+	var/list/surgery_overlays = list()
+	for(var/obj/limb/part as anything in limbs)
+		if(part.status & LIMB_DESTROYED)
+			continue
+
+		surgery_overlays += part.get_surgery_overlays()
+
+	overlays_standing[SURGERY_LAYER] = surgery_overlays
+
+	apply_overlay(SURGERY_LAYER)
 
 /mob/living/carbon/human/proc/update_eyes()
 	remove_overlay(EYES_LAYER)
@@ -175,10 +188,9 @@ There are several things that need to be remembered:
 	if(!(species.flags & HAS_EYELIDS) || eyelids_status == EYELID_OPEN || eyelids_status == EYELID_FLAYED)
 		var/image/eyes = image('icons/mob/humans/onmob/human_face.dmi', species.eyes, layer = -EYES_LAYER)
 		eyes.color = list(null, null, null, null, rgb(r_eyes, g_eyes, b_eyes))
-		. += eyes
 
 		if(HAS_TRAIT(src, TRAIT_INTENT_EYES))
-			. += emissive_appearance(icon = 'icons/mob/humans/onmob/human_face.dmi', icon_state = species.eyes)
+			eyes.overlays += emissive_appearance(icon = 'icons/mob/humans/onmob/human_face.dmi', icon_state = species.eyes)
 
 		overlays_standing[EYES_LAYER] = eyes
 		apply_overlay(EYES_LAYER)
@@ -363,6 +375,7 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	update_targeted()
 	update_med_icon()
 	UpdateDamageIcon()
+	update_surgery_overlays()
 
 
 

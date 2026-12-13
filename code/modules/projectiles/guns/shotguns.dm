@@ -11,7 +11,7 @@ can cause issues with ammo types getting mixed up during the burst.
 		WEAR_BACK = 'icons/mob/humans/onmob/clothing/back/guns_by_type/shotguns.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/clothing/suit_storage/guns_by_type/shotguns.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/shotguns_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/shotguns_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/shotguns_righthand.dmi',
 	)
 	mouse_pointer = 'icons/effects/mouse_pointer/shotgun_mouse.dmi'
 
@@ -374,7 +374,6 @@ can cause issues with ammo types getting mixed up during the burst.
 		/obj/item/attachable/reddot,
 		/obj/item/attachable/reflex,
 		/obj/item/attachable/flashlight,
-		/obj/item/attachable/flashlight/under_barrel,
 		/obj/item/attachable/extended_barrel,
 		/obj/item/attachable/compensator,
 		/obj/item/attachable/magnetic_harness,
@@ -444,6 +443,26 @@ can cause issues with ammo types getting mixed up during the burst.
 	item_state = "mk210"
 
 	current_mag = /obj/item/ammo_magazine/internal/shotgun/buckshot
+	attachable_allowed = list(
+		/obj/item/attachable/bayonet,
+		/obj/item/attachable/bayonet/upp,
+		/obj/item/attachable/bayonet/co2,
+		/obj/item/attachable/bayonet/wy,
+		/obj/item/attachable/bayonet/antique,
+		/obj/item/attachable/bayonet/custom,
+		/obj/item/attachable/bayonet/custom/red,
+		/obj/item/attachable/bayonet/custom/blue,
+		/obj/item/attachable/bayonet/custom/black,
+		/obj/item/attachable/bayonet/tanto,
+		/obj/item/attachable/bayonet/tanto/blue,
+		/obj/item/attachable/bayonet/rmc_replica,
+		/obj/item/attachable/bayonet/rmc,
+		/obj/item/attachable/reddot,
+		/obj/item/attachable/reflex,
+		/obj/item/attachable/flashlight,
+		/obj/item/attachable/extended_barrel,
+		/obj/item/attachable/compensator,
+	)
 
 	flags_equip_slot = SLOT_WAIST|SLOT_BACK
 	flags_gun_features = GUN_CAN_POINTBLANK|GUN_INTERNAL_MAG|GUN_AUTO_EJECT_CASINGS
@@ -599,7 +618,7 @@ can cause issues with ammo types getting mixed up during the burst.
 		/obj/item/attachable/magnetic_harness,
 		/obj/item/attachable/verticalgrip, //Underbarrel
 		/obj/item/attachable/flashlight/under_barrel,
-		/obj/item/attachable/stock/type23, //Stock
+		/obj/item/attachable/stock/type23, // Stock
 	)
 	flags_equip_slot = SLOT_BACK
 	map_specific_decoration = FALSE
@@ -982,7 +1001,15 @@ can cause issues with ammo types getting mixed up during the burst.
 	COOLDOWN_DECLARE(breach_action_cooldown)
 
 /obj/item/weapon/gun/shotgun/double/mou53/set_gun_attachment_offsets()
-	attachable_offset = list("muzzle_x" = 33, "muzzle_y" = 18,"rail_x" = 11, "rail_y" = 21, "under_x" = 17, "under_y" = 15, "stock_x" = 10, "stock_y" = 9) //Weird stock values, make sure any new stock matches the old sprite placement in the .dmi
+	attachable_offset = list(
+		"muzzle_x" = 33,
+		"muzzle_y" = 18,"rail_x" = 11,
+		"rail_y" = 21,
+		"under_x" = 17,
+		"under_y" = 15,
+		"stock_x" = 10,
+		"stock_y" = 9,
+		) //Weird stock values, make sure any new stock matches the old sprite placement in the .dmi
 
 /obj/item/weapon/gun/shotgun/double/mou53/set_gun_config_values()
 	..()
@@ -1203,7 +1230,7 @@ can cause issues with ammo types getting mixed up during the burst.
 	var/list/throw_turfs = list(
 		get_step(behind_turf, behind_angle),
 		get_step(behind_turf, turn(behind_angle, 45)),
-		get_step(behind_turf, turn(behind_angle, -45))
+		get_step(behind_turf, turn(behind_angle, -45)),
 		)
 
 	//Sift through the turfs to remove ones that don't exist, and move ones that we can't throw the whole way into to a last-resort list.

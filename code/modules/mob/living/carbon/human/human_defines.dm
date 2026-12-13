@@ -144,7 +144,27 @@
 	var/last_chew = 0
 
 	//taken from human.dm
-	hud_possible = list(HEALTH_HUD, STATUS_HUD, STATUS_HUD_OOC, STATUS_HUD_XENO_INFECTION, STATUS_HUD_XENO_CULTIST, ID_HUD, WANTED_HUD, ORDER_HUD, XENO_HOSTILE_ACID, XENO_HOSTILE_SLOW, XENO_HOSTILE_TAG, XENO_HOSTILE_TAG_SPREAD, XENO_HOSTILE_FREEZE, XENO_EXECUTE, HUNTER_CLAN, HUNTER_HUD, FACTION_HUD, HOLOCARD_HUD, NEW_PLAYER_HUD)
+	hud_possible = list(
+		HEALTH_HUD,
+		STATUS_HUD,
+		STATUS_HUD_OOC,
+		STATUS_HUD_XENO_INFECTION,
+		STATUS_HUD_XENO_CULTIST,
+		ID_HUD,
+		WANTED_HUD,
+		ORDER_HUD,
+		XENO_HOSTILE_ACID,
+		XENO_HOSTILE_SLOW,
+		XENO_HOSTILE_TAG,
+		XENO_HOSTILE_TAG_SPREAD,
+		XENO_HOSTILE_FREEZE,
+		XENO_EXECUTE,
+		HUNTER_CLAN,
+		HUNTER_HUD,
+		FACTION_HUD,
+		HOLOCARD_HUD,
+		NEW_PLAYER_HUD,
+		)
 
 	var/allow_gun_usage = TRUE
 	var/melee_allowed = TRUE
@@ -199,8 +219,8 @@
 	/// world.time when life is allowed to perform the next normal blink
 	var/next_blink_at = 0
 
-	/// for the sleeping emote
-	var/is_napping = FALSE
+	/// for the sleeping emote, 0 = awake, higher numbers = deeper sleep
+	var/napping_level = 0
 
 	/// Timer for periodic snoring while napping
 	var/nap_snore_timer
