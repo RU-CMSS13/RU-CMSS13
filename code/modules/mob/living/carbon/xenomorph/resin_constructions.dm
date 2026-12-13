@@ -91,7 +91,7 @@
 // RUCM End (Feline "Ксено-чертежи")
 
 	if(!X.check_alien_construction(T, check_doors = !can_build_on_doors))
-		return UNBUILDABLE_TURF
+		return UNSUPPORTED_TURF
 
 	if(range_between_constructions)
 		for(var/i in long_range(range_between_constructions, T))
