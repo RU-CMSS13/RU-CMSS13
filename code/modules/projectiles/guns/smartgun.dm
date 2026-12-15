@@ -427,7 +427,12 @@
 /obj/item/weapon/gun/smartgun/proc/toggle_ammo_type(mob/user)
 	secondary_toggled = !secondary_toggled
 	to_chat(user, "[icon2html(src, user)] You changed [src]'s ammo preparation procedures. You now fire [secondary_toggled ? "armor piercing rounds" : "highly precise rounds"].")
+/* RUCM CHANGE
 	balloon_alert(user, "firing [secondary_toggled ? "armor piercing" : "highly precise"]")
+*/
+//RUCM START
+	balloon_alert(user, "firing [secondary_toggled ? "armor piercing" : "highly precise"]", text_color = (secondary_toggled ? COLOR_GREEN : COLOR_RED))
+//RUCM END
 	playsound(loc,'sound/machines/click.ogg', 25, 1)
 	ammo = secondary_toggled ? ammo_secondary : ammo_primary
 	var/datum/action/item_action/smartgun/toggle_ammo_type/TAT = locate(/datum/action/item_action/smartgun/toggle_ammo_type) in actions
