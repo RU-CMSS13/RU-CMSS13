@@ -1535,12 +1535,14 @@ and you're good to go.
 
 /obj/item/weapon/gun/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	if(!proximity_flag)
-		return FALSE
+		return
 
 	if(active_attachable && (active_attachable.flags_attach_features & ATTACH_MELEE))
 		active_attachable.last_fired = world.time
 		active_attachable.fire_attachment(target, src, user)
-		return TRUE
+		return
+
+	. = ..()
 
 
 /obj/item/weapon/gun/attack(mob/living/attacked_mob, mob/living/user, dual_wield)
@@ -2639,9 +2641,9 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 		return
 
 	user.affected_message(execution_target,
-		SPAN_HIGHDANGER("You aim the [src] at [execution_target]'s head!"),
-		SPAN_HIGHDANGER("[user] aims the [src] directly at your head!"),
-		SPAN_DANGER("[user] aims the [src] at [execution_target]'s head!"))
+		SPAN_HIGHDANGER("You aim [src] at [execution_target]'s head!"),
+		SPAN_HIGHDANGER("[user] aims [src] directly at your head!"),
+		SPAN_DANGER("[user] aims [src] at [execution_target]'s head!"))
 
 	if(!do_after(user, 1.5 SECONDS, INTERRUPT_ALL, BUSY_ICON_HOSTILE) || !user.Adjacent(execution_target))
 		return
@@ -2790,6 +2792,8 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 
 // CO GUN STUFF END
 
+/obj/item/weapon/gun/check_can_ignite()
+	return active_attachable && HAS_TRAIT(active_attachable, TRAIT_IGNITER) && active_attachable.check_can_ignite()
 /// For ejecting the spent casing from corresponding guns
 /obj/item/weapon/gun/proc/eject_casing()
 	if(!length(spent_casings))
