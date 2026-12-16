@@ -91,3 +91,4 @@
 #include "code\modules\xeno_ai\hive_planner.dm"
 #include "code\modules\xeno_ai\construction.dm"
 #include "code\modules\xeno_ai\cleanup.dm"
+#include "code\modules\xeno_ai\whiskey.dm"

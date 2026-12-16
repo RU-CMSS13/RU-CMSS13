@@ -1,4 +1,9 @@
+/* RUCM CHANGE
 #define WO_SPAWN_MULTIPLIER 0.9
+*/
+//RUCM START
+#define WO_SPAWN_MULTIPLIER 1
+//RUCM END
 #define WO_SCALED_WAVE 1
 #define WO_STATIC_WAVE 2
 
@@ -10,10 +15,24 @@
 	var/datum/hive_status/hive = GLOB.hive_datum[XENO_HIVE_NORMAL]
 	hive.hive_flags |= XENO_SLASH_ALLOW_ALL //Allows harm intent for aliens
 	var/xenos_to_spawn
+/* RUCM CHANGE
 	if(wave_data.wave_type == WO_SCALED_WAVE)
 		xenos_to_spawn = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)),5) * wave_data.scaling_factor * WO_SPAWN_MULTIPLIER
 	else
 		xenos_to_spawn = wave_data.number_of_xenos * WO_SPAWN_MULTIPLIER
+*/
+//RUCM START
+	var/defenders = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)), 5)
+	if(wave_data.wave_type == WO_SCALED_WAVE)
+		xenos_to_spawn = ceil(defenders * wave_data.scaling_factor) + 1
+	else if(wave_data.wave_number == 7)
+		// Keep the reinforcement wave short for small squads.
+		xenos_to_spawn = min(wave_data.number_of_xenos, ceil(defenders / 4) + 1)
+	else
+		// Scale the final waves together to preserve the relative size of each variant.
+		xenos_to_spawn = ceil(wave_data.number_of_xenos * min(defenders + 2, 30) / 30)
+	xenos_to_spawn = ceil(xenos_to_spawn * WO_SPAWN_MULTIPLIER) + 1
+//RUCM END
 
 	spawn_next_wave = wave_data.wave_delay
 
@@ -66,6 +85,7 @@
 		// Only wave bots seek distant defenders from the southern edge of the map.
 		brain.ai_range = max(world.maxx, world.maxy)
 		brain.path_budget = WO_AI_PATH_LIMIT
+		brain.wave_mode = src
 		if(!group[WO_AI_GROUP_ANNOUNCED])
 			group[WO_AI_GROUP_ANNOUNCED] = TRUE
 			announce_dchat("Whiskey Outpost wave [wave_id] has arrived. Use Join as Xeno to take control of a living AI xenomorph.")
@@ -307,7 +327,12 @@
 	wave_number = 7
 	wave_castes = list(XENO_CASTE_BURROWER)
 	wave_type = WO_STATIC_WAVE
+/* RUCM CHANGE
 	number_of_xenos = 4
+*/
+//RUCM START
+	number_of_xenos = 5
+//RUCM END
 	command_announcement = list(
 		"This is First Lieutenant Ike Saker, Executive Officer of Captain Naiche. The Captain is still trying to get off world contact. An engineer platoon managed to destroy the main entrance into this valley; this should give you a short break while the aliens find another way in. We are receiving reports of seismic waves occurring nearby, there might be creatures burrowing underground. Keep an eye on your defenses. I have also received word that marines evacuating from an overrun outpost are coming to reinforce you. I used to be stationed with them, those troops are top notch.",
 		"First Lieutenant Ike Saker, 3rd Battalion Command, LV-624 Garrison",

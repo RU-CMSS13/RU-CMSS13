@@ -41,6 +41,8 @@
 	cleanup_skips = list()
 
 /datum/xeno_ai_brain/xeno/Destroy()
+	release_lane()
+	wave_mode = null
 	drop_hive_job()
 	if(assignment)
 		leave_order()
@@ -123,7 +125,7 @@
 	if(home_turf && actor.loc != home_turf)
 		move_to_next_turf(home_turf)
 
-/datum/xeno_ai_brain/xeno/proc/get_target()
+/datum/xeno_ai_brain/xeno/proc/get_target(max_distance = INFINITY)
 	var/list/viable_targets = list()
 	var/mob/living/carbon/human/closest_target
 	var/smallest_distance = INFINITY
@@ -131,6 +133,8 @@
 		if(potential_target == skip_target || !valid_target(potential_target))
 			continue
 		var/distance = get_dist(actor, potential_target)
+		if(distance > max_distance)
+			continue
 		viable_targets += potential_target
 		if(smallest_distance <= distance)
 			continue
@@ -354,6 +358,7 @@
 
 /datum/xeno_ai_brain/xeno/proc/begin_recovery()
 	recovering = TRUE
+	release_lane()
 	retreat_origin = get_turf(actor)
 	next_recovery_check = 0
 	drop_hive_job()
@@ -500,6 +505,11 @@
 	if(follow_pve_order())
 		drop_hive_job()
 		return
+	if(wave_mode && !assignment && !isfacehugger(actor))
+		if(follow_wave_route())
+			return
+		if(!can_control())
+			return
 	if(previous_tile != actor.loc)
 		previous_tile = actor.loc
 		last_progress = world.time
@@ -536,12 +546,8 @@
 	if(isfacehugger(actor))
 		handle_facehugger(distance)
 		return
-	if(distance > XENO_AI_DEFAULT_RANGE && ai_range > XENO_AI_DEFAULT_RANGE && GLOB.ai_xeno_weeding && world.time >= next_plant_search)
-		next_plant_search = world.time + 5 SECONDS
-		var/datum/action/xeno_action/onclick/plant_weeds/plant = locate() in actor.actions
-		if(plant && plant.can_use_action() && plantable(actor.loc) && !(locate(/obj/effect/alien/weeds/node) in range(3, actor)))
-			INVOKE_ASYNC(src, PROC_REF(plant_here), plant)
-			return
+	if(distance > XENO_AI_DEFAULT_RANGE && ai_range > XENO_AI_DEFAULT_RANGE && plant_wave_weeds())
+		return
 	if(distance <= 1)
 		var/atom/barrier = LinkBlocked(actor, actor.loc, current_target.loc, list(actor, current_target))
 		if(!barrier)

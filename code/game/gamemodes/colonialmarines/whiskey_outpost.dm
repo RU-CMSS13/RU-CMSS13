@@ -201,7 +201,12 @@
 	if(checkwin_counter >= 10) //Only check win conditions every 10 ticks.
 		if(xeno_wave == WO_MAX_WAVE && last_wave_time == 0)
 			last_wave_time = world.time
+/* RUCM CHANGE
 		if(!finished && GLOB.round_should_check_for_win && last_wave_time != 0)
+*/
+//RUCM START
+		if(!finished && GLOB.round_should_check_for_win && has_started_timer <= 0)
+//RUCM END
 			check_win()
 		checkwin_counter = 0
 	return 0
@@ -247,7 +252,12 @@
 
 	if(num_humans == 0)
 		finished = WO_XENOS_WON
+/* RUCM CHANGE
 	else if(world.time > last_wave_time + 15 MINUTES) // Around 1:12 hh:mm
+*/
+//RUCM START
+	else if(last_wave_time && world.time > last_wave_time + 15 MINUTES)
+//RUCM END
 		finished = WO_MARINES_WON
 
 /datum/game_mode/whiskey_outpost/proc/disablejoining()
