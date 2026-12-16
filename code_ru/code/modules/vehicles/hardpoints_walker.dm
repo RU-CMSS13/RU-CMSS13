@@ -54,17 +54,16 @@
 	if(automatic)
 		UnregisterSignal(user, list(COMSIG_MOB_MOUSEUP, COMSIG_MOB_MOUSEDOWN, COMSIG_MOB_MOUSEDRAG))
 
-/obj/item/walker_gun/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
+/obj/item/walker_gun/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, list/modifiers)
 	SIGNAL_HANDLER
-	set_target(get_turf_on_clickcatcher(over_object, owner.seats[VEHICLE_DRIVER], params))
+	set_target(get_turf_on_clickcatcher(over_object, owner.seats[VEHICLE_DRIVER], modifiers))
 
-/obj/item/walker_gun/proc/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE)
+/obj/item/walker_gun/proc/start_fire(datum/source, atom/object, turf/location, control, list/modifiers, bypass_checks = FALSE)
 	SIGNAL_HANDLER
 
 	if(!owner)
 		return
 
-	var/list/modifiers = params2list(params)
 	if(!modifiers[LEFT_CLICK] && !modifiers[MIDDLE_CLICK])
 		return
 
@@ -77,17 +76,16 @@
 	if(!owner.firing_arc(object))
 		return
 
-	set_target(get_turf_on_clickcatcher(object, owner.seats[VEHICLE_DRIVER], params))
+	set_target(get_turf_on_clickcatcher(object, owner.seats[VEHICLE_DRIVER], modifiers))
 
 	SEND_SIGNAL(src, COMSIG_GUN_FIRE)
 
-/obj/item/walker_gun/proc/stop_fire(datum/source, atom/object, turf/location, control, params)
+/obj/item/walker_gun/proc/stop_fire(datum/source, atom/object, turf/location, control, list/modifiers)
 	SIGNAL_HANDLER
 
 	if(!owner)
 		return
 
-	var/list/modifiers = params2list(params)
 	if(!modifiers[LEFT_CLICK] && !modifiers[MIDDLE_CLICK])
 		return
 
