@@ -69,8 +69,13 @@ const getStatus = (tech: Technology) => {
   return tech.repeatable ? 'Repeatable' : 'Available';
 };
 
-const TechIcon = (props: { readonly image?: string; readonly large?: boolean }) => (
-  <div className={`RucmTechweb__sprite${props.large ? ' RucmTechweb__sprite--large' : ''}`}>
+const TechIcon = (props: {
+  readonly image?: string;
+  readonly large?: boolean;
+}) => (
+  <div
+    className={`RucmTechweb__sprite${props.large ? ' RucmTechweb__sprite--large' : ''}`}
+  >
     {props.image ? (
       <img src={`data:image/png;base64,${props.image}`} alt="" />
     ) : (
@@ -205,7 +210,9 @@ const TechnologyDetail = (props: {
           icon={selected.unlocked ? 'check' : 'lock-open'}
           confirmContent={`Confirm ${selected.cost} RP`}
           confirmColor="orange"
-          onClick={() => act('purchase', { id: selected.id, cost: selected.cost })}
+          onClick={() =>
+            act('purchase', { id: selected.id, cost: selected.cost })
+          }
         >
           {getPurchaseLabel(selected, canModify, isXeno)}
         </Button.Confirm>
@@ -295,7 +302,9 @@ export const Techweb = () => {
               >
                 <strong>TIER {ROMAN_TIERS[level]}</strong>
                 <span>
-                  <Icon name={level <= current_tier ? 'check-circle' : 'lock'} />{' '}
+                  <Icon
+                    name={level <= current_tier ? 'check-circle' : 'lock'}
+                  />{' '}
                   {level <= current_tier ? 'AVAILABLE' : 'LOCKED'}
                 </span>
               </button>
