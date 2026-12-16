@@ -69,7 +69,10 @@ export const XenoAISpawner = () => {
           <Stack.Item>
             <Stack align="center">
               <Stack.Item>
-                <Button.Checkbox checked={data.weeding} onClick={() => act('toggle_weeding')}>
+                <Button.Checkbox
+                  checked={data.weeding}
+                  onClick={() => act('toggle_weeding')}
+                >
                   AI Weeding
                 </Button.Checkbox>
               </Stack.Item>
