@@ -61,11 +61,19 @@
 	var/list/turf/xeno_spawns = list()
 	var/list/turf/supply_spawns = list()
 
+/* RUCM CHANGE
 	//Who to spawn and how often which caste spawns
 		//The more entires with same path, the more chances there are to pick it
 			//This will get populated with spawn_xenos() proc
 	var/list/spawnxeno = list()
 	var/list/xeno_pool = list()
+*/
+//RUCM START
+	// Keep the wave number with each queued group, including when the server is at capacity.
+	var/list/wo_ai_groups = list()
+	var/wo_ai_running = FALSE
+	var/list/wo_transfers = list()
+//RUCM END
 
 	var/next_supply = 1 MINUTES //At which wave does the next supply drop come?
 
@@ -175,7 +183,12 @@
 		wave_ticks_passed = 0
 		spawn_next_wo_wave = TRUE
 
+/* RUCM CHANGE
 	if(spawn_next_wo_wave)
+*/
+//RUCM START
+	if(spawn_next_wo_wave && !finished)
+//RUCM END
 		spawn_next_xeno_wave()
 
 	if(has_started_timer > 0) //Initial countdown, just to be safe, so that everyone has a chance to spawn before we check anything.
@@ -198,7 +211,12 @@
 	var/wave = pick(whiskey_outpost_waves[xeno_wave])
 	spawn_whiskey_outpost_xenos(wave)
 	announce_xeno_wave(wave)
+/* RUCM CHANGE
 	announce_dchat("A new xenomorph wave is available, use the Join as Xeno verb to take one of them.")
+*/
+//RUCM START
+	// Notify ghosts when the first bot actually spawns.
+//RUCM END
 	if(xeno_wave == 1)
 		xeno_announcement("It is time, dear Queen. Release the hive!", XENO_HIVE_NORMAL, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 	if(xeno_wave == 7)

@@ -82,3 +82,12 @@
 #include "code\modules\vehicles\walker_vendor.dm"
 #include "code\modules\vehicles\walker_verbs.dm"
 #include "code\modules\vehicles\walker_wm88_helper.dm"
+
+#include "code\modules\xeno_ai\controller.dm"
+#include "code\modules\xeno_ai\pathfinding.dm"
+#include "code\modules\xeno_ai\xeno_ai.dm"
+#include "code\modules\xeno_ai\spawner.dm"
+#include "code\modules\xeno_ai\behaviors.dm"
+#include "code\modules\xeno_ai\hive_planner.dm"
+#include "code\modules\xeno_ai\construction.dm"
+#include "code\modules\xeno_ai\cleanup.dm"

@@ -1,1 +1,83 @@
 #define XENO_SHIELD_SOURCE_SPITTER_SUPPRESSOR 11
+
+// Hive orders and shared limits
+#define XENO_AI_ORDER_ATTACK "Attack"
+#define XENO_AI_ORDER_CAPTURE "Capture"
+#define XENO_AI_ORDER_BUILD "Build"
+#define XENO_AI_ORDER_HIVE "Hive"
+#define XENO_AI_SEARCH_BATCH 64
+#define XENO_AI_HIVE_RADIUS 30
+#define XENO_AI_SITE_TIMEOUT (8 SECONDS)
+#define XENO_AI_LOW_PLASMA 10
+#define XENO_AI_BLOCK_GATE 4
+
+// Order assignments
+#define XENO_AI_ATTACKERS_PER_ORDER 3
+
+// Ability priorities, targeting and recovery
+#define XENO_AI_PRIORITY_STEALTH 95
+#define XENO_AI_PRIORITY_URGENT 90
+#define XENO_AI_PRIORITY_HIGH 85
+#define XENO_AI_PRIORITY_PRIMARY 80
+#define XENO_AI_PRIORITY_SECONDARY 75
+#define XENO_AI_PRIORITY_RANGED 70
+#define XENO_AI_PRIORITY_UTILITY 65
+#define XENO_AI_PRIORITY_FALLBACK 60
+#define XENO_AI_PRIORITY_DASH 35
+
+#define XENO_AI_DEFAULT_RANGE 16
+#define XENO_AI_RECOVERY_RADIUS 30
+
+#define XENO_AI_RETREAT_HP 10
+#define XENO_AI_RESUME_HP 80
+
+// Path search budgets and movement costs
+#define XENO_AI_PATH_LIMIT 640
+#define XENO_AI_PEACEFUL_PATH_LIMIT 2048
+#define XENO_AI_PATH_BATCH 48
+#define XENO_AI_BREAK_COST 6
+#define XENO_AI_AVOID_COST 15
+
+// Hive layout and construction
+#define XENO_AI_LAYOUT_BATCH 192
+#define XENO_AI_LINK_DOUBLE_WIDTH 4
+#define XENO_AI_LINK_SPACING 3
+#define XENO_AI_LINK_LIMIT 10
+#define XENO_AI_CORRIDOR_SPACING 6
+#define XENO_AI_CORRIDOR_WIDTH 3
+#define XENO_AI_GATE_SPAN 6
+#define XENO_AI_PLOT_STEP 9
+#define XENO_AI_SMALL_BLOCK 2
+#define XENO_AI_LARGE_BLOCK 3
+
+// Local clearance
+#define XENO_AI_SITE_RADIUS 1
+
+// Spawner controls
+#define XENO_SPAWNER_CATEGORY_XENOMORPH "Xenomorphs"
+#define XENO_SPAWNER_CASTES list(XENO_SPAWNER_CATEGORY_XENOMORPH = xeno_ai_castes())
+#define XENO_SPAWNER_DEFAULT_HIVES list(XENO_SPAWNER_CATEGORY_XENOMORPH = XENO_HIVE_NORMAL)
+
+#define XENO_SPAWNER_MODE_SINGLE "single"
+#define XENO_SPAWNER_MODE_SQUAD "squad"
+
+/// Per caste, both in single mode and in a squad
+#define XENO_SPAWNER_MAX_COUNT 10
+#define XENO_SPAWNER_MAX_SQUAD_SIZE 30
+#define XENO_SPAWNER_DEFAULT_SQUAD_RADIUS 2
+#define XENO_SPAWNER_MAX_SQUAD_RADIUS 7
+
+#define XENO_SPAWNER_BEHAVIORS list(XENO_AI_ORDER_ATTACK, XENO_AI_ORDER_CAPTURE, XENO_AI_ORDER_HIVE, XENO_AI_ORDER_BUILD)
+#define XENO_SPAWNER_DEFAULT_BEHAVIOR XENO_AI_ORDER_ATTACK
+
+/// Types of click intercepts used by /datum/xeno_ai_spawner_menu variable current_click_intercept_action
+#define SPAWN_CLICK_INTERCEPT_ACTION "spawn_click_intercept_action"
+#define BEHAVIOR_CLICK_INTERCEPT_ACTION "behavior_click_intercept_action"
+
+// Whiskey Outpost wave queue
+#define WO_AI_GROUP_WAVE 1
+#define WO_AI_GROUP_CASTES 2
+#define WO_AI_GROUP_LEFT 3
+#define WO_AI_GROUP_ANNOUNCED 4
+#define WO_AI_BATCH_SIZE 4
+#define WO_AI_PATH_LIMIT 4096

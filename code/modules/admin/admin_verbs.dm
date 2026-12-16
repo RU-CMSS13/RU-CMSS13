@@ -175,6 +175,9 @@ GLOBAL_LIST_INIT(admin_verbs_major_event, list(
 ))
 
 GLOBAL_LIST_INIT(admin_verbs_spawn, list(
+//RUCM START
+	/client/proc/open_xeno_ai_spawner_panel,
+//RUCM END
 	/datum/admins/proc/spawn_atom,
 	/client/proc/game_panel,
 	/client/proc/create_humans,
