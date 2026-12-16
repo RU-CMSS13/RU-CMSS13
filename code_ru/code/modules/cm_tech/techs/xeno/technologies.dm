@@ -327,7 +327,7 @@
 
 /datum/tech/xeno/weed_damage_reduction/proc/register_xeno(datum/source, mob/living/carbon/xenomorph/xeno)
 	SIGNAL_HANDLER
-	if(QDELETED(xeno) || xeno.stat == DEAD || xeno.hivenumber != hivenumber || xeno in affected_xenos)
+	if(QDELETED(xeno) || xeno.stat == DEAD || xeno.hivenumber != hivenumber || (xeno in affected_xenos))
 		return
 	affected_xenos += xeno
 	RegisterSignal(xeno, COMSIG_MOB_TAKE_DAMAGE, PROC_REF(reduce_damage))

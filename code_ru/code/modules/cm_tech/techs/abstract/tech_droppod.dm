@@ -25,7 +25,7 @@ GLOBAL_LIST_EMPTY_TYPED(unlocked_droppod_techs, /datum/tech/droppod)
 /datum/tech/droppod/proc/can_access(mob/living/carbon/human/user, atom/source)
 	if(QDELETED(user) || !ishuman(user) || user.is_mob_incapacitated() || user.faction != FACTION_MARINE)
 		return FALSE
-	if(!unlocked || !(src in GLOB.unlocked_droppod_techs) || user in already_accessed)
+	if(!unlocked || !(src in GLOB.unlocked_droppod_techs) || (user in already_accessed))
 		return FALSE
 	if(!source)
 		return TRUE

@@ -96,7 +96,7 @@
 
 /datum/tech/xeno/hive_upgrade/proc/handle_spawn(datum/source, mob/living/carbon/xenomorph/xeno)
 	SIGNAL_HANDLER
-	if(QDELETED(xeno) || xeno.stat == DEAD || xeno.hivenumber != hivenumber || xeno in applied_xenos)
+	if(QDELETED(xeno) || xeno.stat == DEAD || xeno.hivenumber != hivenumber || (xeno in applied_xenos))
 		return
 	applied_xenos += xeno
 	RegisterSignal(xeno, COMSIG_PARENT_QDELETING, PROC_REF(remove_xeno))
