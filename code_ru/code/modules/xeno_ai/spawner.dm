@@ -1,7 +1,7 @@
 GLOBAL_DATUM_INIT(xeno_spawn_state, /datum/ui_state/xeno_spawn, new)
 
 /datum/ui_state/xeno_spawn/can_use_topic(src_object, mob/user)
-	if(check_client_rights(user.client, R_SPAWN, FALSE) && user.client.xeno_ai_panel == src_object)
+	if(check_client_rights(user.client, XENO_AI_PANEL_RIGHTS, FALSE) && user.client.xeno_ai_panel == src_object)
 		return UI_INTERACTIVE
 	return UI_CLOSE
 
@@ -10,7 +10,7 @@ GLOBAL_DATUM_INIT(xeno_spawn_state, /datum/ui_state/xeno_spawn, new)
 /client/proc/open_xeno_ai_spawner_panel()
 	set name = "Xeno AI Spawner"
 	set category = "Admin.Panels"
-	if(!check_client_rights(src, R_SPAWN))
+	if(!check_client_rights(src, XENO_AI_PANEL_RIGHTS))
 		return
 	if(!xeno_ai_panel)
 		xeno_ai_panel = new
@@ -187,7 +187,7 @@ GLOBAL_DATUM_INIT(xeno_spawn_state, /datum/ui_state/xeno_spawn, new)
 	if(.)
 		return .
 
-	if(!ui.user?.client || !check_client_rights(ui.user.client, R_SPAWN) || ui.user.client.xeno_ai_panel != src)
+	if(!ui.user?.client || !check_client_rights(ui.user.client, XENO_AI_PANEL_RIGHTS) || ui.user.client.xeno_ai_panel != src)
 		return FALSE
 	switch(action)
 		if("toggle_weeding")
@@ -281,7 +281,7 @@ GLOBAL_DATUM_INIT(xeno_spawn_state, /datum/ui_state/xeno_spawn, new)
 			var/prompt = local_only ? "Delete visible AI xenos?" : "Delete all AI xenos on the server, including active wave bots?"
 			if(tgui_alert(user, prompt, "Confirmation", list("Yes", "No")) != "Yes")
 				return FALSE
-			if(!user?.client || !check_client_rights(user.client, R_SPAWN) || user.client.xeno_ai_panel != src)
+			if(!user?.client || !check_client_rights(user.client, XENO_AI_PANEL_RIGHTS) || user.client.xeno_ai_panel != src)
 				return FALSE
 			var/list/visible_bots = local_only ? view(user.client.view, get_turf(user.client.get_eye())) : null
 			var/removed = 0
@@ -329,7 +329,7 @@ GLOBAL_DATUM_INIT(xeno_spawn_state, /datum/ui_state/xeno_spawn, new)
 	current_click_intercept_action = null
 
 /datum/xeno_ai_spawner_menu/proc/InterceptClickOn(mob/user, params, atom/object)
-	if(!user?.client || !check_client_rights(user.client, R_SPAWN, FALSE) || user.client.xeno_ai_panel != src || user.client.click_intercept != src)
+	if(!user?.client || !check_client_rights(user.client, XENO_AI_PANEL_RIGHTS, FALSE) || user.client.xeno_ai_panel != src || user.client.click_intercept != src)
 		release_click_intercept(user)
 		return TRUE
 	var/list/mods = params2list(params)
