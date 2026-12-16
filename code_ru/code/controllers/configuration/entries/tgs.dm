@@ -2,6 +2,9 @@
 /datum/config_entry/string/tgs_status_channel
 	config_entry_value = "server-status"
 
+/// Discord role IDs for a fresh server launch (comma-separated).
+/datum/config_entry/string/server_start_alert_role_id
+
 /// Public connection addresses, keyed by display name.
 /datum/config_entry/keyed_list/public_address
 	splitter = "|"

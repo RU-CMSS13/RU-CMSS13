@@ -77,6 +77,34 @@
 			return FALSE
 	return TRUE
 
+/// Store the launch kind for this world; static state is local to the current world.
+/proc/tgs_capture_launch_kind(capture = TRUE)
+	var/static/round_reboot = FALSE
+	if(capture && world.TgsAvailable() && fexists(RUCM_TGS_ROUND_REBOOT_MARKER))
+		var/marker = trim(file2text(RUCM_TGS_ROUND_REBOOT_MARKER))
+		if(!fdel(RUCM_TGS_ROUND_REBOOT_MARKER))
+			log_world("TGS: Unable to consume the round reboot marker; treating this as a fresh launch.")
+			return FALSE
+		var/previous_time = text2num(marker)
+		var/current_time = text2num(rustg_unix_timestamp())
+		if(isnum(previous_time) && previous_time > 0 && isnum(current_time))
+			var/age = current_time - previous_time
+			round_reboot = age >= 0 && age <= RUCM_TGS_ROUND_REBOOT_MARKER_MAX_AGE
+	return round_reboot
+
+/// Write a one-shot marker only for an ordinary game-initiated round reboot.
+/// Explicit TGS shutdown/restart requests must not carry a round marker forward.
+/proc/tgs_prepare_round_reboot()
+	if(fexists(RUCM_TGS_ROUND_REBOOT_MARKER) && !fdel(RUCM_TGS_ROUND_REBOOT_MARKER))
+		log_world("TGS: Unable to clear the previous round reboot marker.")
+		return
+	// This build uses DMAPI v5 with TGS 6.x. Read its current reboot mode without modifying it.
+	var/datum/tgs_api/v5/api = GLOB.tgs
+	if(!istype(api) || api.reboot_mode != TGS_REBOOT_MODE_NORMAL)
+		return
+	if(!text2file(rustg_unix_timestamp(), RUCM_TGS_ROUND_REBOOT_MARKER))
+		log_world("TGS: Unable to persist the round reboot marker.")
+
 /// Announce a new round once per world, after TGS and map initialization.
 /proc/tgs_announce_new_round()
 	var/static/announced = FALSE
@@ -97,14 +125,24 @@
 		log_world("TGS: No channel matches the configured round announcement tag.")
 		return
 
-	var/role_id = CONFIG_GET(string/new_round_alert_role_id)
-	var/mention = ""
-	if(tgs_valid_role_id(role_id))
-		mention = "<@&[role_id]> "
-	else if(role_id)
-		log_world("TGS: Invalid round announcement role ID; sending without a role mention.")
+	var/is_round_reboot = tgs_capture_launch_kind(FALSE)
+	var/startup_role_ids = CONFIG_GET(string/server_start_alert_role_id)
+	var/role_ids = CONFIG_GET(string/new_round_alert_role_id)
+	// Preserve the existing behavior when no separate startup roles are configured.
+	if(!is_round_reboot && startup_role_ids)
+		role_ids = startup_role_ids
+	var/list/mentions = list()
+	if(role_ids)
+		for(var/role_id in splittext(role_ids, ","))
+			role_id = trim(role_id)
+			if(!tgs_valid_role_id(role_id))
+				log_world("TGS: Invalid round announcement role ID; skipping.")
+				continue
+			mentions |= "<@&[role_id]>"
+	var/mention = length(mentions) ? "[mentions.Join(" ")] " : ""
 
 	// Mark before sending to prevent duplicate announcements during controller recovery.
 	announced = TRUE
-	var/message = "[mention]**A new round is ready!**\n[tgs_round_status_text()]"
+	var/heading = (!is_round_reboot && startup_role_ids) ? "The server is online!" : "A new round is ready!"
+	var/message = "[mention]**[heading]**\n[tgs_round_status_text()]"
 	world.TgsChatBroadcast(new /datum/tgs_message_content(message), channels)
