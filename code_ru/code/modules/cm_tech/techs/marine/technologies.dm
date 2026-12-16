@@ -18,6 +18,7 @@
 
 /obj/item/storage/box/combat_zone_engi_package
 	name = "engineer sentry gun CZSP"
+	icon = 'icons/obj/items/storage/kits.dmi'
 	icon_state = "cryo_defense_kit"
 	storage_slots = 4
 	var/defense_type = /obj/item/defenses/handheld/sentry
@@ -56,6 +57,7 @@
 
 /obj/item/storage/box/combat_zone_support_package
 	name = "medical CZSP"
+	icon = 'icons/obj/items/storage/kits.dmi'
 	icon_state = "medicbox"
 	storage_slots = 8
 
