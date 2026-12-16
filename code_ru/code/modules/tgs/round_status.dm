@@ -8,7 +8,7 @@
 	return FALSE
 
 /// Format public server information without exposing an unconfigured origin address.
-/proc/tgs_round_status_text()
+/proc/tgs_round_status_text(include_links = TRUE)
 	var/round_id = GLOB.round_id || "Unknown"
 	var/datum/map_config/ground_map
 	var/datum/map_config/ship_map
@@ -38,10 +38,12 @@
 	var/message = "Round ID: [round_id] | Round Time: [round_time] | Players: [length(GLOB.clients)]"
 	message += " | Ground Map: [ground_map?.map_name || "Loading..."] | Ship Map: [ship_map?.map_name || "Loading..."]"
 	message += " | Mode: [mode_name] | Round Status: [round_status]"
-	return "[message]\n[tgs_public_connection_links()]"
+	if(include_links)
+		message += "\nConnection links:\n[tgs_public_connection_links()]"
+	return message
 
 /// Use explicitly configured public URLs; SERVER is the fallback if configured.
-/proc/tgs_public_connection_links()
+/proc/tgs_public_connection_links(max_length = 1300)
 	var/list/addresses = CONFIG_GET(keyed_list/public_address)
 	var/list/lines = list()
 	var/total_length = 0
@@ -51,21 +53,22 @@
 			continue
 		if(findtext(address, "byond://") != 1 && findtext(address, "https://") != 1 && findtext(address, "http://") != 1)
 			address = "byond://[address]"
-		var/line = "[trim(label)]: [address]"
+		var/line = address
 		// Leave room for the round information and role mention in Discord messages.
-		if(total_length + length_char(line) + 1 > 1300)
+		if(total_length + length_char(line) + 1 > max_length)
 			continue
 		lines += line
 		total_length += length_char(line) + 1
 	if(length(lines))
-		return "Connection links:\n[lines.Join("\n")]"
+		return lines.Join("\n")
 
 	var/server = CONFIG_GET(string/server)
 	if(server)
 		if(findtext(server, "byond://") != 1 && findtext(server, "https://") != 1 && findtext(server, "http://") != 1)
 			server = "byond://[server]"
-		return "Link: [server]"
-	return "Connection links: Not configured."
+		if(length_char(server) <= max_length)
+			return server
+	return "Not configured."
 
 /// Discord snowflakes must remain strings to avoid numeric precision loss.
 /proc/tgs_valid_role_id(role_id)
@@ -139,10 +142,37 @@
 				log_world("TGS: Invalid round announcement role ID; skipping.")
 				continue
 			mentions |= "<@&[role_id]>"
-	var/mention = length(mentions) ? "[mentions.Join(" ")] " : ""
+	var/mention = length(mentions) ? "| [mentions.Join(" ")] |" : ""
+
+	var/message
+	if(is_round_reboot)
+		message = mention ? "[mention] НОВЫЙ РАУНД" : "НОВЫЙ РАУНД"
+		message += "\n\n[tgs_round_status_text(FALSE)]"
+	else
+		message = mention ? "[mention]\n" : ""
+		message += tgs_startup_sequence_text()
+		message += "\n\nЗАПУСК"
+
+	// Keep the connection addresses inside Discord's message limit.
+	message += "\n\n[tgs_public_connection_links(min(1300, 2000 - length_char(message) - 2))]"
 
 	// Mark before sending to prevent duplicate announcements during controller recovery.
 	announced = TRUE
-	var/heading = (!is_round_reboot && startup_role_ids) ? "The server is online!" : "A new round is ready!"
-	var/message = "[mention]**[heading]**\n[tgs_round_status_text()]"
 	world.TgsChatBroadcast(new /datum/tgs_message_content(message), channels)
+
+/// Format the fictional startup sequence as a Discord diff code block.
+/proc/tgs_startup_sequence_text()
+	var/list/lines = list(
+		"```diff",
+		"+ ....INITIALIZATION COMPLETE.........................................",
+		"+ .........LIFE SYSTEMS ACTIVE........................................",
+		"+ ............AI ACTIVE...............................................",
+		"+ ................ELECTRIC NETWORK HAS BEEN RESTORED..................",
+		"+ ..................STARTING OPERATION PROTOCOL COMPLETED ON....50%...",
+		"+ ........80%.........................................................",
+		"+ ...........100%.....................................................",
+		"",
+		"\[Operation starting at UNKNOWN\]",
+		"```"
+	)
+	return lines.Join("\n")
