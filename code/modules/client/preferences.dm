@@ -1260,7 +1260,7 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 			var/static/list/mouse_button_list = list(
 				secondary_mouse_pref_to_string(RIGHT_CLICK) = RIGHT_CLICK,
 				secondary_mouse_pref_to_string(BUTTON4) = BUTTON4,
-				secondary_mouse_pref_to_string(BUTTON5) = BUTTON5
+				secondary_mouse_pref_to_string(BUTTON5) = BUTTON5,
 			)
 			var/choice = tgui_input_list(user, "Choose how you will activate secondary interactions", "Mouse Activation Button", mouse_button_list)
 			if(!choice)
