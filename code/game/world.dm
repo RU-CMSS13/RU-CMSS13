@@ -237,7 +237,12 @@ GLOBAL_LIST_INIT(reboot_sfx, file2list("config/reboot_sfx.txt"))
 		shutdown_logging()
 
 		if(TgsAvailable())
+			/* RUCM CHANGE
 			send_tgs_restart()
+			*/
+			//RUCM START
+			// The next world announces its own round when ready.
+			//RUCM END
 			TgsReboot()
 			TgsEndProcess()
 		else
