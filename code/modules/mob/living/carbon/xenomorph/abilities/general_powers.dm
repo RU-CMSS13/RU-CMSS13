@@ -1121,6 +1121,11 @@
 		return
 
 	plasma_cost = xeno.ammo.spit_cost
+	//RUCM START
+	var/datum/tech/xeno/expanded_glands/glands = xeno.get_expanded_glands()
+	if(glands)
+		plasma_cost *= glands.plasma_cost_increase_mult
+	//RUCM END
 	XENO_ACTION_CHECK(xeno)
 
 	if(xeno.ammo.spit_windup)
@@ -1139,6 +1144,11 @@
 			spit_target = new_target
 			new_target = null
 	plasma_cost = xeno.ammo.spit_cost
+	//RUCM START
+	glands = xeno.get_expanded_glands()
+	if(glands)
+		plasma_cost *= glands.plasma_cost_increase_mult
+	//RUCM END
 
 	REMOVE_TRAIT(xeno, TRAIT_ABILITY_BOMBARD, TRAIT_SOURCE_ABILITY("bombard"))
 	XENO_ACTION_CHECK_USE_PLASMA(xeno)
@@ -1152,7 +1162,15 @@
 	proj.generate_bullet(xeno.ammo)
 	proj.permutated += xeno
 	proj.def_zone = xeno.get_limbzone_target()
-	proj.fire_at(spit_target, xeno, xeno, xeno.ammo.max_range, xeno.ammo.shell_speed)
+	//RUCM START
+	// proj.fire_at(spit_target, xeno, xeno, xeno.ammo.max_range, xeno.ammo.shell_speed)
+	var/spit_speed = xeno.ammo.shell_speed
+	if(glands)
+		proj.damage *= glands.acid_damage_mult
+		proj.tech_penetration_bonus = glands.acid_penetration
+		spit_speed += glands.acid_speed_bonus
+	proj.fire_at(spit_target, xeno, xeno, xeno.ammo.max_range, spit_speed)
+	//RUCM END
 
 	SEND_SIGNAL(xeno, COMSIG_XENO_POST_SPIT)
 

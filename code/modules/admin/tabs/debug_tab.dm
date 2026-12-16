@@ -20,31 +20,19 @@
 
 /client/proc/enter_tree()
 	set category = "Debug.TechTree"
-	set name = "Enter Tech Tree"
-
-	if(!check_rights(R_DEBUG))
+	//RUCM START
+	set name = "Open Techweb"
+	if(!check_rights(R_DEBUG) || !length(SStechtree.trees))
 		return
 
-	var/list/trees = list()
-
-	for(var/T in SStechtree.trees)
-		trees += list("[T]" = SStechtree.trees[T])
-
-	var/value = SStechtree.trees[1]
-
-	if(length(trees) > 1)
-		value = tgui_input_list(src, "Choose which tree to enter", "Enter Tree", trees)
-
-	if(!value)
-		to_chat(src, SPAN_WARNING("Something went wrong."))
+	var/tree_name = SStechtree.trees[1]
+	if(length(SStechtree.trees) > 1)
+		tree_name = tgui_input_list(src, "Choose a technology tree to view", "Techweb", SStechtree.trees)
+	if(!tree_name)
 		return
-
-	var/datum/techtree/tree = trees[value]
-
-	var/should_force = tgui_alert(src, "Do you want to force yourself into the tree?", "Force Enter", list("Yes", "No"))
-
-	tree.enter_mob(src.mob, should_force == "Yes")
-
+	var/datum/techtree/tree = SStechtree.trees[tree_name]
+	tree?.enter_mob(mob, TRUE)
+	//RUCM END
 
 /client/proc/set_tree_points()
 	set category = "Debug.TechTree"

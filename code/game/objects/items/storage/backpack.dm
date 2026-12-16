@@ -824,6 +824,10 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 /obj/item/storage/backpack/marine/satchel/rto/equipped(mob/user, slot)
 	. = ..()
 	autoset_phone_id(user)
+	//RUCM START
+	if(slot == WEAR_BACK && ishuman(user) && user.faction == FACTION_MARINE)
+		give_action(user, /datum/action/human_action/activable/droppod)
+	//RUCM END
 
 /// Automatically sets the phone_id based on the current or updated user
 /obj/item/storage/backpack/marine/satchel/rto/proc/autoset_phone_id(mob/user)

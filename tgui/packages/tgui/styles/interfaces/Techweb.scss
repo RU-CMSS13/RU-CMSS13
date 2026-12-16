@@ -76,3 +76,350 @@
   color: colors.$label;
   margin: 0.5em 0;
 }
+
+// RUCM START: Technology menu, replacing the physical research map.
+.RucmTechweb {
+  --tech-accent: #86bd92;
+  --tech-accent-bg: #263a30;
+  --tech-border: #3b484f;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: #dce3e9;
+  background: #101418;
+  border: 1px solid var(--tech-border);
+  border-radius: 0.3rem;
+
+  &--xeno {
+    --tech-accent: #bd9adc;
+    --tech-accent-bg: #32263f;
+    --tech-border: #54465f;
+  }
+
+  &__header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(110deg, var(--tech-accent-bg), #151a1f 90%);
+    border-bottom: 1px solid var(--tech-accent);
+  }
+
+  &__eyebrow {
+    color: var(--tech-accent);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.09em;
+  }
+
+  &__title {
+    margin: 0.35rem 0;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+  }
+
+  &__muted {
+    color: #9daab2;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  &__balance {
+    flex: 0 0 auto;
+    min-width: 8rem;
+    text-align: right;
+    padding-left: 1.2rem;
+    border-left: 1px solid var(--tech-border);
+
+    strong {
+      display: block;
+      font-size: 2.65rem;
+      color: var(--tech-accent);
+      line-height: 1.2;
+    }
+  }
+
+  &__tiers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.8rem 1rem;
+    background: #151a1e;
+    flex-shrink: 0;
+  }
+
+  &__tier,
+  &__node,
+  &__unlock {
+    font: inherit;
+    color: inherit;
+    background: #1b2228;
+    border: 1px solid var(--tech-border);
+    border-radius: 0.3rem;
+    cursor: pointer;
+    min-width: 0;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--tech-accent);
+      outline: none;
+    }
+  }
+
+  &__tier {
+    padding: 0.65rem 0.2rem;
+    text-align: center;
+
+    span {
+      display: block;
+      color: #9daab2;
+      font-size: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    &--selected {
+      border-color: var(--tech-accent);
+      background: var(--tech-accent-bg);
+      color: var(--tech-accent);
+    }
+  }
+
+  &__main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 0.8rem 1rem;
+  }
+
+  &__catalog,
+  &__detail {
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__sectionTitle {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.3rem;
+    color: #9daab2;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  &__catalogScroll,
+  &__detailScroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  &__catalogScroll {
+    padding-right: 0.25rem;
+  }
+
+  &__nodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  &__node {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0.75rem;
+    min-height: 8.4rem;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+
+    &--locked {
+      color: #9ca7af;
+    }
+
+    &--selected {
+      border-color: var(--tech-accent);
+      box-shadow: inset 0 0 0 1px var(--tech-accent);
+      background: var(--tech-accent-bg);
+    }
+  }
+
+  &__nodeTop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__nodeStatus {
+    font-size: 0.72rem;
+    color: #aab5bb;
+    text-align: right;
+  }
+
+  &__nodeCost {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--tech-accent);
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  &__sprite {
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tech-accent);
+    border: 1px solid var(--tech-border);
+    border-radius: 0.25rem;
+    background: #11181d;
+
+    img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    &--large {
+      width: 5rem;
+      height: 5rem;
+      margin: 0.8rem 0;
+    }
+  }
+
+  &__unlock {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.6rem;
+    padding: 0.7rem;
+    color: var(--tech-accent);
+    font-weight: bold;
+    border-style: dashed;
+    text-align: left;
+
+    span {
+      float: right;
+    }
+
+    &--selected {
+      border-style: solid;
+      border-color: var(--tech-accent);
+      background: var(--tech-accent-bg);
+    }
+  }
+
+  &__detail {
+    border: 1px solid var(--tech-border);
+    border-radius: 0.3rem;
+    background: #181e23;
+    overflow: hidden;
+  }
+
+  &__detailHeader {
+    flex: 0 0 auto;
+    background: var(--tech-accent-bg);
+    border-bottom: 1px solid var(--tech-border);
+    padding: 1rem;
+  }
+
+  &__detailName {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__detailScroll {
+    padding: 0.85rem 1rem;
+    line-height: 1.5;
+    p {
+      margin: 0 0 0.65rem;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--tech-border);
+    color: var(--tech-accent);
+    overflow-wrap: anywhere;
+  }
+
+  &__settings {
+    padding: 0.7rem;
+    background: #101418;
+    border: 1px solid var(--tech-border);
+    margin-top: 0.8rem;
+
+    .Button {
+      margin-top: 0.35rem;
+    }
+  }
+
+  &__purchase {
+    padding: 0.8rem 1rem;
+    flex: 0 0 auto;
+    border-top: 1px solid var(--tech-border);
+
+    .Button {
+      padding: 0.65rem 0.3rem;
+      margin: 0.65rem 0;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
+      font-weight: bold;
+    }
+    .Button:not(.Button--disabled):not(.Button--color--orange) {
+      background-color: var(--tech-accent);
+      color: #152019;
+    }
+  }
+
+  &__costRow,
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: #aab5bb;
+  }
+
+  &__costRow strong {
+    font-size: 1.55rem;
+    color: var(--tech-accent);
+  }
+  &__footer {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--tech-border);
+    background: #181e23;
+    flex-shrink: 0;
+  }
+  &__footer .Icon {
+    color: var(--tech-accent);
+  }
+  &__empty {
+    padding: 1rem;
+    color: #9daab2;
+    text-align: center;
+  }
+}
+// RUCM END

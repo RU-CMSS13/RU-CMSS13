@@ -2,7 +2,10 @@ SUBSYSTEM_DEF(techtree)
 	name = "Tech Tree"
 	init_order = SS_INIT_TECHTREE
 
-	flags = SS_NO_FIRE
+	//RUCM START
+	// flags = SS_NO_FIRE
+	flags = NO_FLAGS
+	//RUCM END
 
 	wait = 5 SECONDS
 
@@ -31,8 +34,9 @@ SUBSYSTEM_DEF(techtree)
 
 		trees += list("[tree.name]" = tree)
 
-		var/datum/space_level/zpos = SSmapping.add_new_zlevel(tree.name, list(ZTRAIT_TECHTREE))
-		tree.zlevel = zpos
+		//RUCM START
+		// Technology nodes are presented through TGUI; no separate map is needed.
+		//RUCM END
 
 		for(var/tier in tree.tree_tiers)
 			tree.unlocked_techs += tier
@@ -42,7 +46,10 @@ SUBSYSTEM_DEF(techtree)
 
 		for(var/N in tech_nodes)
 			var/datum/tech/node = N
-			if(initial(node.flags) == NO_FLAGS || !(initial(node.tier) in tree.all_techs))
+			//RUCM START
+			// if(initial(node.flags) == NO_FLAGS || !(initial(node.tier) in tree.all_techs))
+			if(!(tree.flags & initial(node.flags)) || (initial(node.tech_flags) & TECH_FLAG_DISABLED) || !(initial(node.tier) in tree.all_techs))
+			//RUCM END
 				continue
 
 			node = new N()
@@ -66,7 +73,10 @@ SUBSYSTEM_DEF(techtree)
 	for(var/name in trees)
 		var/datum/techtree/T = trees[name]
 
-		if(T.passive_node.active)
+		//RUCM START
+		// if(T.passive_node.active)
+		if(!T.passive_node || T.passive_node.active)
+		//RUCM END
 			continue
 
 		T.passive_node.make_active()

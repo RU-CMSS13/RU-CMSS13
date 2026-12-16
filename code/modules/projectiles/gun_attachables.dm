@@ -608,11 +608,21 @@ Defined in conflicts.dm of the #defines folder.
 	accuracy_unwielded_mod = -HIT_ACCURACY_MULT_TIER_7
 
 /obj/item/attachable/heavy_barrel/Attach(obj/item/weapon/gun/G)
+	//RUCM START
+	/* RUCM CHANGE
 	if(G.gun_category == GUN_CATEGORY_SHOTGUN)
 		damage_mod = BULLET_DAMAGE_MULT_TIER_1
 	else
 		damage_mod = BULLET_DAMAGE_MULT_TIER_6
+	*/
+	damage_mod = get_barrel_damage_modifier(G)
+	//RUCM END
 	..()
+
+//RUCM START
+/obj/item/attachable/heavy_barrel/proc/get_barrel_damage_modifier(obj/item/weapon/gun/gun)
+	return gun.gun_category == GUN_CATEGORY_SHOTGUN ? BULLET_DAMAGE_MULT_TIER_1 : BULLET_DAMAGE_MULT_TIER_6
+//RUCM END
 
 /obj/item/attachable/compensator
 	name = "recoil compensator"

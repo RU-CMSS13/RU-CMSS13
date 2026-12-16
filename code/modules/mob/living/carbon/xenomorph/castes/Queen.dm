@@ -875,6 +875,9 @@
 		/datum/action/xeno_action/activable/expand_weeds, //third macro
 		/datum/action/xeno_action/activable/secrete_resin/remote/queen, //fifth macro
 		/datum/action/xeno_action/onclick/eye,
+		//RUCM START
+		/datum/action/xeno_action/onclick/give_tech_points,
+		//RUCM END
 	)
 
 	for(var/path in immobile_abilities)
