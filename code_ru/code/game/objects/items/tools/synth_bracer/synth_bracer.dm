@@ -64,7 +64,6 @@
 	// Capability states used in FORITIFY mode.
 	var/saved_melee_allowed = TRUE
 	var/saved_throw_allowed = TRUE
-	var/saved_gun_allowed = FALSE
 
 	var/mob/living/carbon/human/wearer
 

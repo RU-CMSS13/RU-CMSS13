@@ -26,7 +26,6 @@
 	light_range = 5 //Like how in M3-EOD pattern heavy armor
 	var/enrage_active = FALSE
 	var/enrage_activable = TRUE
-	var/saved_agu = TRUE
 	var/saved_feels = TRUE
 	var/saved_flags = DEFAULT_MOB_STATUS_FLAGS
 	var/processing = FALSE
@@ -84,8 +83,7 @@
 	src.flags_inventory |= CANTSTRIP
 	LAZYSET(H.brute_mod_override, src, 0.6)
 	src.slowdown = SLOWDOWN_ARMOR_NONE
-	saved_agu = H.allow_gun_usage
-	H.allow_gun_usage = FALSE
+	ADD_TRAIT(H, TRAIT_HUMAN_DISABLE_GUNS, REF(src))
 	saved_flags = H.status_flags
 	H.status_flags &= ~(CANPUSH | CANKNOCKOUT)
 	saved_feels = H.pain.feels_pain
@@ -103,7 +101,7 @@
 	src.flags_item &= ~NODROP
 	src.flags_inventory &= ~CANTSTRIP
 	src.slowdown = SLOWDOWN_ARMOR_MEDIUM
-	H.allow_gun_usage = saved_agu
+	REMOVE_TRAIT(H, TRAIT_HUMAN_DISABLE_GUNS, REF(src))
 	H.status_flags |= saved_flags
 	H.pain.feels_pain = saved_feels
 	LAZYREMOVE(H.brute_mod_override, src)
