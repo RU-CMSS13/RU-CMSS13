@@ -75,7 +75,7 @@
 /obj/effect/fob_builder/proc/connected()
 	if(QDELETED(src) || QDELETED(station) || QDELETED(builder_user) || station.active_builder != src)
 		return FALSE
-	if(SSticker.mode?.active_lz && SSticker.mode.active_lz.linked_lz != landing_id)
+	if(!station.landing_zone_available(landing_id))
 		return FALSE
 	return builder_user.focus == src && station.can_operate(builder_user) && builder_user.client.get_eye() == src && z == landing_center.z
 
@@ -88,12 +88,15 @@
 /obj/effect/fob_builder/proc/report_stock()
 	to_chat(builder_user, SPAN_NOTICE("Metal: [station.metal_remaining] | Plasteel: [station.plasteel_remaining] | Razor wire: [station.auto_wire ? "on" : "off"]"))
 
-/obj/effect/fob_builder/proc/reachable_tile(turf/tile)
+/obj/effect/fob_builder/proc/reachable_tile(turf/tile, for_construction = FALSE)
 	if(!istype(tile, /turf/open) || istype(tile, /turf/open/space) || tile.density || tile.z != landing_center.z)
 		return FALSE
 	if(get_dist(tile, landing_center) > REMOTE_FOB_RANGE)
 		return FALSE
 	var/area/zone = get_area(tile)
+	// Unassigned tiles can be crossed but cannot be fortified.
+	if(for_construction && (!zone.linked_lz || landing_pad[tile] || landing_id != GLOB.remote_fob_landing_id))
+		return FALSE
 	if(zone.linked_lz && !landing_pad[tile])
 		if(islist(zone.linked_lz))
 			if(!(landing_id in zone.linked_lz))
@@ -154,7 +157,7 @@
 	return COMPONENT_INTERRUPT_CLICK
 
 /obj/effect/fob_builder/proc/can_place(turf/open/site, facing)
-	if(!reachable_tile(site) || landing_pad[site] || !site.allow_construction || !(facing in GLOB.cardinals))
+	if(!reachable_tile(site, for_construction = TRUE) || !site.allow_construction || !(facing in GLOB.cardinals))
 		return FALSE
 	var/area/zone = get_area(site)
 	if(!zone.allow_construction || (zone.flags_area & AREA_NOSECURECADES))
@@ -180,7 +183,7 @@
 		return
 	var/turf/open/site = get_turf(src)
 	if(!can_place(site, dir))
-		to_chat(builder_user, SPAN_WARNING("Move off the landing pad and choose a clear edge."))
+		to_chat(builder_user, SPAN_WARNING("Choose a clear edge inside the selected landing zone, outside the landing pad."))
 		return
 	if(!has_sheets(recipe))
 		to_chat(builder_user, SPAN_WARNING("Insufficient sheets. Disable razor wire or reload the console."))
@@ -236,11 +239,8 @@
 		to_chat(builder_user, SPAN_WARNING("Select a non-folding metal or plasteel barricade."))
 		return FALSE
 	var/turf/site = get_turf(barricade)
-	if(!site || barricade.loc != site || (site != loc && get_step(site, barricade.dir) != loc) || landing_pad[site] || !reachable_tile(site))
+	if(!site || barricade.loc != site || (site != loc && get_step(site, barricade.dir) != loc) || !reachable_tile(site, for_construction = TRUE))
 		to_chat(builder_user, SPAN_WARNING("Move to either side of the barricade within the construction zone."))
-		return FALSE
-	if(!skillcheck(builder_user, SKILL_CONSTRUCTION, SKILL_CONSTRUCTION_TRAINED))
-		to_chat(builder_user, SPAN_WARNING("You are not trained to upgrade barricades."))
 		return FALSE
 	if(!barricade.anchored || barricade.build_state != BARRICADE_BSTATE_SECURED || barricade.upgraded)
 		to_chat(builder_user, SPAN_WARNING("The barricade must be secured and have no existing upgrade."))
