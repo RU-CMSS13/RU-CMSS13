@@ -270,6 +270,11 @@
 	withdrawal_launch_override = FALSE
 	if(SSticker?.mode && !(SSticker.mode.flags_round_type & MODE_DS_LANDED) && !in_flyby && is_ground_level(destination?.z)) //Launching on first drop.
 		SSticker.mode.ds_first_drop(src)
+		// RUCM START
+		if(faction == FACTION_MARINE && !GLOB.remote_fob_closed)
+			GLOB.remote_fob_closed = TRUE
+			SEND_GLOBAL_SIGNAL(COMSIG_GLOB_REMOTE_FOB_CLOSED)
+		// RUCM END
 	boarded_allied_queen = null
 	var/mob/boarded_queen = find_allied_queen()
 	if(boarded_queen)

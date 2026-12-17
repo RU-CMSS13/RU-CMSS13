@@ -1,0 +1,127 @@
+GLOBAL_VAR_INIT(remote_fob_closed, FALSE)
+
+/obj/structure/machinery/computer/remote_fob
+	name = "FOB Construction Drone Control"
+	desc = "Control a construction drone at a landing zone before the first drop. Insert metal or plasteel sheets to restock the console."
+	icon = 'code_ru/icons/obj/machines/fob.dmi'
+	icon_state = "fob"
+	layer = ABOVE_OBJ_LAYER
+	dir = WEST
+	deconstructible = FALSE
+	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_MARINE_ENGPREP, ACCESS_MARINE_LEADER)
+	var/metal_remaining = REMOTE_FOB_METAL
+	var/plasteel_remaining = REMOTE_FOB_PLASTEEL
+	var/auto_wire = TRUE
+	var/obj/effect/fob_builder/active_builder
+
+/obj/structure/machinery/computer/remote_fob/Initialize(mapload)
+	. = ..()
+	if(GLOB.remote_fob_closed)
+		metal_remaining = 0
+		plasteel_remaining = 0
+	else
+		RegisterSignal(SSdcs, COMSIG_GLOB_REMOTE_FOB_CLOSED, PROC_REF(close_deployment))
+
+/obj/structure/machinery/computer/remote_fob/Destroy()
+	QDEL_NULL(active_builder)
+	return ..()
+
+/obj/structure/machinery/computer/remote_fob/update_icon()
+	. = ..()
+	overlays.Cut()
+	icon_state = (stat & BROKEN) ? "fob_broken" : "fob"
+	if(!inoperable() && !GLOB.remote_fob_closed)
+		overlays += image(icon, icon_state = active_builder ? "fob_emissive_transfer" : "fob_emissive")
+
+/obj/structure/machinery/computer/remote_fob/get_examine_text(mob/user)
+	. = ..()
+	if(GLOB.remote_fob_closed)
+		. += SPAN_WARNING("Remote construction ended with the first drop.")
+	else
+		. += SPAN_NOTICE("Stock: [metal_remaining] metal, [plasteel_remaining] plasteel.")
+
+/obj/structure/machinery/computer/remote_fob/proc/close_deployment()
+	SIGNAL_HANDLER
+	if(active_builder?.builder_user)
+		to_chat(active_builder.builder_user, SPAN_WARNING("Dropship in transit. Drone control terminated."))
+	QDEL_NULL(active_builder)
+	eject_stock(use_plasteel = FALSE)
+	eject_stock(use_plasteel = TRUE)
+	update_icon()
+
+/obj/structure/machinery/computer/remote_fob/proc/eject_stock(use_plasteel)
+	var/amount_left = use_plasteel ? plasteel_remaining : metal_remaining
+	if(!amount_left)
+		return
+	var/obj/item/stack/sheet/material = use_plasteel ? /obj/item/stack/sheet/plasteel : /obj/item/stack/sheet/metal
+	if(use_plasteel)
+		plasteel_remaining = 0
+	else
+		metal_remaining = 0
+	flick("fob_eject", src)
+	var/turf/output = get_step(src, dir)
+	if(!output || output.density)
+		output = get_turf(src)
+	while(amount_left > 0)
+		var/sheets = min(amount_left, material::max_amount)
+		new material(output, sheets)
+		amount_left -= sheets
+
+/obj/structure/machinery/computer/remote_fob/proc/can_operate(mob/living/carbon/human/user)
+	return ishuman(user) && user.client && isturf(user.loc) && user.Adjacent(src) && !user.is_mob_incapacitated() && !inoperable() && allowed(user) && !GLOB.remote_fob_closed
+
+/obj/structure/machinery/computer/remote_fob/attackby(obj/item/item, mob/living/user, list/mods)
+	if(!istype(item, /obj/item/stack/sheet/metal) && !istype(item, /obj/item/stack/sheet/plasteel))
+		return ..()
+	if(!can_operate(user) || user.get_active_hand() != item)
+		return TRUE
+	var/obj/item/stack/sheet/stack = item
+	var/sheets = stack.amount
+	var/use_plasteel = istype(stack, /obj/item/stack/sheet/plasteel)
+	if(sheets > 0 && stack.use(sheets))
+		if(use_plasteel)
+			plasteel_remaining += sheets
+		else
+			metal_remaining += sheets
+		flick("fob_insert", src)
+		to_chat(user, SPAN_NOTICE("Stock: [metal_remaining] metal, [plasteel_remaining] plasteel."))
+	return TRUE
+
+/obj/structure/machinery/computer/remote_fob/attack_hand(mob/living/carbon/human/user)
+	if(..())
+		return
+	if(GLOB.remote_fob_closed)
+		to_chat(user, SPAN_WARNING("Remote construction is unavailable after launch."))
+		return
+	if(!can_operate(user))
+		to_chat(user, SPAN_WARNING("Engineering or squad leader access required."))
+		return
+	if(active_builder)
+		to_chat(user, SPAN_WARNING("This console is already in use."))
+		return
+	var/list/options = list()
+	for(var/obj/docking_port/stationary/marine_dropship/dock in SSshuttle.stationary)
+		if(dock.faction != FACTION_MARINE || !(dock.id in list(DROPSHIP_LZ1, DROPSHIP_LZ2)))
+			continue
+		if(SSticker.mode?.active_lz && SSticker.mode.active_lz.linked_lz != dock.id)
+			continue
+		var/label = dock.id == DROPSHIP_LZ1 ? "LZ1" : "LZ2"
+		options[label] = dock
+	if(!length(options))
+		to_chat(user, SPAN_WARNING("No landing zone available."))
+		return
+	var/selection = tgui_input_list(user, "Select a landing zone.", name, options, timeout = REMOTE_FOB_MENU_TIMEOUT)
+	if(!selection || QDELETED(src) || QDELETED(user) || !can_operate(user) || active_builder || user.client.get_eye() != user)
+		return
+	var/obj/docking_port/stationary/marine_dropship/port = options[selection]
+	if(QDELETED(port) || (SSticker.mode?.active_lz && SSticker.mode.active_lz.linked_lz != port.id))
+		return
+	var/turf/landing = get_turf(port)
+	if(port.multiz_ship)
+		landing = SSmapping.get_turf_below(landing)
+	if(!istype(landing, /turf/open) || istype(landing, /turf/open/space) || !is_ground_level(landing.z))
+		to_chat(user, SPAN_WARNING("No usable landing surface found."))
+		return
+	active_builder = new /obj/effect/fob_builder(landing)
+	active_builder.begin_control(user, src, port)
+	update_icon()

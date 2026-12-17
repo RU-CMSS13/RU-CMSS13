@@ -82,3 +82,7 @@
 #include "code\modules\vehicles\walker_vendor.dm"
 #include "code\modules\vehicles\walker_verbs.dm"
 #include "code\modules\vehicles\walker_wm88_helper.dm"
+#include "code\modules\remote_fob\console.dm"
+#include "code\modules\remote_fob\drone.dm"
+#include "code\modules\remote_fob\actions.dm"
+#include "code\modules\remote_fob\barricade_upgrades.dm"
