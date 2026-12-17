@@ -1,5 +1,6 @@
 #include "code\_globalvars\misc.dm"
 #include "code\supplyshuttle.dm"
+#include "code\controllers\configuration\entries\tgs.dm"
 #include "code\controllers\subsystem\playtime.dm"
 #include "code\controllers\subsystem\tts.dm"
 #include "code\datums\ammo.dm"
@@ -82,7 +83,6 @@
 #include "code\modules\vehicles\walker_vendor.dm"
 #include "code\modules\vehicles\walker_verbs.dm"
 #include "code\modules\vehicles\walker_wm88_helper.dm"
-
 #include "code\modules\xeno_ai\controller.dm"
 #include "code\modules\xeno_ai\pathfinding.dm"
 #include "code\modules\xeno_ai\xeno_ai.dm"
@@ -92,3 +92,5 @@
 #include "code\modules\xeno_ai\construction.dm"
 #include "code\modules\xeno_ai\cleanup.dm"
 #include "code\modules\xeno_ai\whiskey.dm"
+#include "code\modules\tgs\chat_commands.dm"
+#include "code\modules\tgs\round_status.dm"
