@@ -25,10 +25,9 @@
 	LAZYSET(wearer.brute_mod_override, src, 0.2)
 	LAZYSET(wearer.burn_mod_override, src, 0.2)
 	saved_melee_allowed = wearer.melee_allowed
-	saved_gun_allowed = wearer.allow_gun_usage
 	saved_throw_allowed = wearer.throw_allowed
 	wearer.melee_allowed = FALSE
-	wearer.allow_gun_usage = FALSE
+	ADD_TRAIT(wearer, TRAIT_HUMAN_DISABLE_GUNS, REF(src))
 	wearer.throw_allowed = FALSE
 	to_chat(wearer, SPAN_DANGER("[name] beeps, \"You are now protected, but unable to attack.\""))
 	drain_charge(wearer, charge_cost)
@@ -47,7 +46,7 @@
 	flags_inventory &= ~CANTSTRIP
 	wearer.melee_allowed = saved_melee_allowed
 	wearer.throw_allowed = saved_throw_allowed
-	wearer.allow_gun_usage = saved_gun_allowed
+	REMOVE_TRAIT(wearer, TRAIT_HUMAN_DISABLE_GUNS, REF(src))
 	LAZYREMOVE(wearer.brute_mod_override, src)
 	LAZYREMOVE(wearer.burn_mod_override, src)
 	to_chat(wearer, SPAN_DANGER("[name] beeps, \"The protection wears off.\""))
