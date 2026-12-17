@@ -35,7 +35,6 @@
 	return TRUE
 
 /datum/action/xeno_action/onclick/charge_spit/suppressor/disable_spatter()
-	SIGNAL_HANDLER
 	if(!owner)
 		return
 	..()
