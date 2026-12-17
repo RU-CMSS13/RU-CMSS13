@@ -42,6 +42,9 @@ GLOBAL_LIST_INIT(reboot_sfx, file2list("config/reboot_sfx.txt"))
 	GLOB.changelog_hash = fexists(latest_changelog) ? md5(latest_changelog) : 0 //for telling if the changelog has changed recently
 
 	initialize_tgs()
+	//RUCM START
+	tgs_capture_launch_kind()
+	//RUCM END
 
 	#ifdef UNIT_TESTS
 	GLOB.test_log = "data/logs/tests.log"
@@ -237,7 +240,13 @@ GLOBAL_LIST_INIT(reboot_sfx, file2list("config/reboot_sfx.txt"))
 		shutdown_logging()
 
 		if(TgsAvailable())
+			/* RUCM CHANGE
 			send_tgs_restart()
+			*/
+			//RUCM START
+			// The next world announces its own round when ready.
+			tgs_prepare_round_reboot()
+			//RUCM END
 			TgsReboot()
 			TgsEndProcess()
 		else
