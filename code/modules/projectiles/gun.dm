@@ -2367,7 +2367,9 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 			var/mob/living/carbon/human/human_user = gun_user
 			if(human_user.selected_ability && modifiers[RIGHT_CLICK] && human_user.get_ability_mouse_key() == XENO_ABILITY_CLICK_RIGHT)
 				return
-			if(!human_user.allow_gun_usage || MODE_HAS_MODIFIER(/datum/gamemode_modifier/ceasefire))
+			if(HAS_TRAIT(human_user, TRAIT_HUMAN_DISABLE_GUNS))
+				return
+			if(MODE_HAS_MODIFIER(/datum/gamemode_modifier/ceasefire))
 				return
 		// Inventory item/contained within something, don't shoot it.
 		if(isobj(object) && object.loc != location)
