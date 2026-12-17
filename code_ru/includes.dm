@@ -1,5 +1,6 @@
 #include "code\_globalvars\misc.dm"
 #include "code\supplyshuttle.dm"
+#include "code\controllers\configuration\entries\tgs.dm"
 #include "code\controllers\subsystem\playtime.dm"
 #include "code\controllers\subsystem\tts.dm"
 #include "code\datums\ammo.dm"
@@ -86,3 +87,5 @@
 #include "code\modules\remote_fob\drone.dm"
 #include "code\modules\remote_fob\actions.dm"
 #include "code\modules\remote_fob\barricade_upgrades.dm"
+#include "code\modules\tgs\chat_commands.dm"
+#include "code\modules\tgs\round_status.dm"
