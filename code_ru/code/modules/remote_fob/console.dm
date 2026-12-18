@@ -4,17 +4,23 @@ GLOBAL_VAR(remote_fob_landing_id)
 
 /obj/structure/machinery/computer/remote_fob
 	name = "FOB Construction Drone Control"
-	desc = "Control a construction drone at a landing zone before the first drop. Insert metal or plasteel sheets to restock the console."
+	desc = "Plan barricades before the first drop. They deploy at the selected landing zone when the first dropship lands. Insert metal or plasteel sheets to restock the console."
 	icon = 'code_ru/icons/obj/machines/fob.dmi'
 	icon_state = "fob"
 	layer = ABOVE_OBJ_LAYER
 	dir = WEST
+	density = TRUE
 	deconstructible = FALSE
 	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_MARINE_ENGPREP, ACCESS_MARINE_LEADER)
 	var/metal_remaining = REMOTE_FOB_METAL
 	var/plasteel_remaining = REMOTE_FOB_PLASTEEL
 	var/auto_wire = TRUE
 	var/obj/effect/fob_builder/active_builder
+	var/list/plans = list()
+	var/list/landing_pad = list()
+	var/turf/landing_center
+	var/landing_id
+	var/deployment_started = FALSE
 
 /obj/structure/machinery/computer/remote_fob/Initialize(mapload)
 	. = ..()
@@ -23,9 +29,20 @@ GLOBAL_VAR(remote_fob_landing_id)
 		plasteel_remaining = 0
 	else
 		RegisterSignal(SSdcs, COMSIG_GLOB_REMOTE_FOB_CLOSED, PROC_REF(close_deployment))
+		RegisterSignal(SSdcs, COMSIG_GLOB_MOB_LOGGED_IN, PROC_REF(show_observer_plans))
+
+/obj/structure/machinery/computer/remote_fob/proc/show_observer_plans(datum/source, mob/viewer)
+	SIGNAL_HANDLER
+	if(!isobserver(viewer) || !viewer.client)
+		return
+	for(var/atom/movable/screen/remote_fob_plan/plan as anything in plans)
+		viewer.client.images |= plan.projection
 
 /obj/structure/machinery/computer/remote_fob/Destroy()
 	QDEL_NULL(active_builder)
+	QDEL_LIST(plans)
+	landing_pad = null
+	landing_center = null
 	return ..()
 
 /obj/structure/machinery/computer/remote_fob/update_icon()
@@ -140,6 +157,18 @@ GLOBAL_VAR(remote_fob_landing_id)
 	if(!GLOB.remote_fob_landing_id)
 		GLOB.remote_fob_landing_id = port.id
 	to_chat(user, SPAN_NOTICE("FOB construction locked to [selection]."))
+	if(!landing_center)
+		landing_center = landing
+		landing_id = port.id
+		// Multi-Z docking ports can be one level above the construction surface.
+		for(var/turf/tile as anything in port.return_turfs())
+			var/turf/pad = port.multiz_ship ? SSmapping.get_turf_below(tile) : tile
+			if(pad)
+				landing_pad[pad] = TRUE
+		// Either landing triggers deployment at the originally selected zone.
+		for(var/obj/docking_port/stationary/marine_dropship/destination in SSshuttle.stationary)
+			if(destination.faction == FACTION_MARINE && (destination.id in list(DROPSHIP_LZ1, DROPSHIP_LZ2)))
+				RegisterSignal(destination, COMSIG_SHUTTLE_ARRIVAL, PROC_REF(on_dropship_arrival))
 	active_builder = new /obj/effect/fob_builder(landing)
-	active_builder.begin_control(user, src, port)
+	active_builder.begin_control(user, src)
 	update_icon()

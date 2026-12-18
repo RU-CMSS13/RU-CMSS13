@@ -87,5 +87,6 @@
 #include "code\modules\remote_fob\drone.dm"
 #include "code\modules\remote_fob\actions.dm"
 #include "code\modules\remote_fob\barricade_upgrades.dm"
+#include "code\modules\remote_fob\plans.dm"
 #include "code\modules\tgs\chat_commands.dm"
 #include "code\modules\tgs\round_status.dm"

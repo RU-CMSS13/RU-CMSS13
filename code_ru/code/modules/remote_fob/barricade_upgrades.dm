@@ -1,5 +1,5 @@
 // Both construction paths validate range and materials before applying an upgrade.
-/obj/structure/barricade/metal/proc/apply_barricade_upgrade(choice, mob/user)
+/obj/structure/barricade/metal/proc/apply_barricade_upgrade(choice, mob/user, notify_user = TRUE)
 	if(upgraded)
 		return FALSE
 
@@ -7,21 +7,24 @@
 		if(BARRICADE_UPGRADE_BURN)
 			burn_multiplier = RUCM_BARRICADE_BIOHAZARD_MULTIPLIER
 			burn_flame_multiplier = RUCM_BARRICADE_BIOHAZARD_MULTIPLIER
-			to_chat(user, SPAN_NOTICE("You applied a biohazardous upgrade."))
+			if(notify_user && user)
+				to_chat(user, SPAN_NOTICE("You applied a biohazardous upgrade."))
 		if(BARRICADE_UPGRADE_BRUTE)
 			brute_multiplier = RUCM_BARRICADE_REINFORCED_MULTIPLIER
 			brute_projectile_multiplier = RUCM_BARRICADE_REINFORCED_MULTIPLIER
-			to_chat(user, SPAN_NOTICE("You applied a reinforced upgrade."))
+			if(notify_user && user)
+				to_chat(user, SPAN_NOTICE("You applied a reinforced upgrade."))
 		if(BARRICADE_UPGRADE_ANTIFF)
 			explosive_multiplier = RUCM_BARRICADE_COMPOSITE_MULTIPLIER
 			brute_projectile_multiplier = RUCM_BARRICADE_COMPOSITE_MULTIPLIER
 			burn_flame_multiplier = RUCM_BARRICADE_COMPOSITE_MULTIPLIER
-			to_chat(user, SPAN_NOTICE("You applied a composite upgrade."))
+			if(notify_user && user)
+				to_chat(user, SPAN_NOTICE("You applied a composite upgrade."))
 		else
 			return FALSE
 
 	upgraded = choice
-	user.count_niche_stat(STATISTICS_NICHE_UPGRADE_CADES)
+	user?.count_niche_stat(STATISTICS_NICHE_UPGRADE_CADES)
 	update_icon()
 	return TRUE
 

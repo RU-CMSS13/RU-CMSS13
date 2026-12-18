@@ -23,6 +23,12 @@
 		drone.start_build(recipe)
 		return
 	switch(type)
+		if(/datum/action/remote_fob/move_plan)
+			drone.move_plan()
+			return
+		if(/datum/action/remote_fob/remove_plan)
+			drone.remove_plan()
+			return
 		if(/datum/action/remote_fob/upgrade)
 			INVOKE_ASYNC(drone, TYPE_PROC_REF(/obj/effect/fob_builder, choose_upgrade))
 			return
@@ -35,22 +41,22 @@
 	drone.report_stock()
 
 /datum/action/remote_fob/metal
-	name = "Build metal barricade (4 metal)"
+	name = "Plan metal barricade (4 metal)"
 	action_icon_state = "metal_0"
 	recipe = /obj/structure/barricade/metal
 
 /datum/action/remote_fob/folding_metal
-	name = "Build folding metal barricade (6 metal)"
+	name = "Plan folding metal barricade (6 metal)"
 	action_icon_state = "folding_metal_0"
 	recipe = /obj/structure/barricade/plasteel/metal
 
 /datum/action/remote_fob/plasteel
-	name = "Build plasteel barricade (6 plasteel)"
+	name = "Plan plasteel barricade (6 plasteel)"
 	action_icon_state = "new_plasteel_0"
 	recipe = /obj/structure/barricade/metal/plasteel
 
 /datum/action/remote_fob/folding_plasteel
-	name = "Build folding plasteel barricade (8 plasteel)"
+	name = "Plan folding plasteel barricade (8 plasteel)"
 	action_icon_state = "plasteel_0"
 	recipe = /obj/structure/barricade/plasteel
 
@@ -72,6 +78,16 @@
 	name = "Eject remaining plasteel at console"
 	icon_file = 'icons/obj/items/stacks.dmi'
 	action_icon_state = "sheet-plasteel"
+
+/datum/action/remote_fob/move_plan
+	name = "Move facing plan (press again to place)"
+	icon_file = 'icons/mob/hud/actions.dmi'
+	action_icon_state = "order_move"
+
+/datum/action/remote_fob/remove_plan
+	name = "Remove facing plan and refund materials"
+	icon_file = 'icons/mob/hud/actions.dmi'
+	action_icon_state = "cancel_view"
 
 /datum/action/remote_fob/disconnect
 	name = "Disconnect construction drone"
