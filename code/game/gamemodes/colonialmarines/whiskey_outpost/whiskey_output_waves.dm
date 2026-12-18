@@ -19,13 +19,12 @@
 		xenos_to_spawn = wave_data.number_of_xenos * WO_SPAWN_MULTIPLIER
 */
 //RUCM START
-	// Keep the opening wave small, then scale small squads as ten defenders.
-	var/min_defenders = xeno_wave == 1 ? 5 : 10
-	var/defenders = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)), min_defenders)
+	// Account for the fixed gun emplacements even when only a few marines join.
+	var/defenders = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)), WO_AI_MIN_DEFENDERS)
 	if(wave_data.wave_type == WO_SCALED_WAVE)
 		xenos_to_spawn = ceil(defenders * wave_data.scaling_factor) + 1
 	else if(wave_data.wave_number == 7)
-		// Keep the reinforcement wave short for small squads.
+		// Keep the reinforcement wave short.
 		xenos_to_spawn = min(wave_data.number_of_xenos, ceil(defenders / 4) + 1)
 	else
 		// Scale the final waves together to preserve the relative size of each variant.
@@ -67,7 +66,7 @@
 		wo_ai_running = FALSE
 		return
 
-	// Four per half-second. Occupied tiles and a full AI registry do not consume spawns.
+	// Occupied tiles and a full AI registry do not consume spawns.
 	var/list/points = xeno_spawns.Copy()
 	var/budget = WO_AI_BATCH_SIZE
 	while(length(wo_ai_groups) && length(points) && budget > 0 && length(SSxeno_ai.ai_mobs) < SSxeno_ai.max_active_bots)
