@@ -180,6 +180,7 @@
 		"blunt" = 1.0,
 		"abstract" = 1.0, //abstract for when you just want to hurt it
 		)
+*/
 
 	// This is more important than you think.
 	// Explosive waves can propagate through the vehicle and hit it multiple times
@@ -542,7 +543,12 @@
 #define TIRES_JUST_SCREECHED 2
 
 /// Sets movement_sound based on whether functional & rubber wheels are installed(or has any).
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/update_movement_sound(side_push = FALSE, pushed = FALSE)
+*/
+//RUCM START
+/obj/vehicle/multitile/update_movement_sound(side_push = FALSE, pushed = FALSE)
+//RUCM END
 	if(uses_rubber_tires != FALSE && uses_rubber_tires != TRUE)
 		movement_sound = initial(movement_sound)
 		uses_rubber_tires = TRUE

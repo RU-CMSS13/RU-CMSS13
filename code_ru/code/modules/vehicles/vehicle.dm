@@ -621,3 +621,7 @@
 
 /obj/vehicle/proc/get_dimensions()
 	return list("width" = (bound_width / world.icon_size), "height" = (bound_height / world.icon_size))
+
+
+/obj/vehicle/proc/update_movement_sound(side_push = FALSE, pushed = FALSE)
+	return
