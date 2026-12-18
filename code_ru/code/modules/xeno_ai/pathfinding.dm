@@ -162,6 +162,8 @@
 	return ..()
 
 /proc/xeno_ai_breakable(atom/obstacle)
+	if(istype(obstacle, /obj/structure/machinery) && istype(SSticker.mode, /datum/game_mode/whiskey_outpost) && wo_ai_turret(obstacle))
+		return TRUE
 	return istype(obstacle, /obj/structure/mineral_door/resin) || istype(obstacle, /obj/structure/fence) || istype(obstacle, /obj/structure/barricade) || istype(obstacle, /obj/structure/machinery/door) || istype(obstacle, /obj/structure/window) || istype(obstacle, /obj/structure/surface/table)
 
 /datum/xeno_ai_path/proc/advance()

@@ -42,6 +42,9 @@
 /datum/wo_ai_lane/proc/can_breach(atom/blocker)
 	if(!blocker || ismob(blocker))
 		return TRUE
+	// Mounted guns handle alien slashes in their own attack_alien override.
+	if(istype(blocker, /obj/structure/machinery/m56d_hmg/mg_turret/whiskey))
+		return wo_ai_turret(blocker)
 	if(!xeno_ai_breakable(blocker))
 		return FALSE
 	if(istype(blocker, /obj/structure))
@@ -112,6 +115,63 @@
 	var/wave_best = INFINITY
 	var/returning_to_lane = FALSE
 	var/wave_retry = 0
+	var/obj/structure/machinery/turret_target
+	var/next_turret_scan = 0
+	var/turret_timeout = 0
+
+/proc/wo_ai_turret(obj/structure/machinery/gun)
+	if(QDELETED(gun) || gun.health <= 0)
+		return FALSE
+	return istype(gun, /obj/structure/machinery/m56d_hmg/mg_turret/whiskey) || (istype(gun, /obj/structure/machinery/defenses/sentry) && !gun.unslashable)
+
+/datum/xeno_ai_brain/xeno/proc/clear_turret_target()
+	turret_target = null
+	current_path = null
+	QDEL_NULL(search)
+	next_path_generation = 0
+	next_scan = 0
+	last_progress = world.time
+	wave_progress = world.time
+
+/// Short diversions only. Rejoin the assault if the emplacement cannot be reached.
+/datum/xeno_ai_brain/xeno/proc/attack_wo_turret()
+	if(!turret_target && world.time < next_turret_scan)
+		return FALSE
+	if(!can_slash())
+		next_turret_scan = world.time + 1 SECONDS
+		if(turret_target)
+			clear_turret_target()
+		return FALSE
+	if(!turret_target)
+		next_turret_scan = world.time + rand(0.8 SECONDS, 1.2 SECONDS)
+		var/best_gap = WO_AI_TURRET_RANGE + 1
+		for(var/obj/structure/machinery/gun in view(WO_AI_TURRET_RANGE, actor))
+			if(!wo_ai_turret(gun))
+				continue
+			var/gap = get_dist(actor, gun)
+			if(gap < best_gap)
+				best_gap = gap
+				turret_target = gun
+		if(!turret_target)
+			return FALSE
+		current_path = null
+		QDEL_NULL(search)
+		next_path_generation = 0
+		turret_timeout = world.time + 6 SECONDS
+	if(!wo_ai_turret(turret_target) || actor.z != turret_target.z || get_dist(actor, turret_target) > WO_AI_TURRET_RANGE || world.time >= turret_timeout)
+		clear_turret_target()
+		next_turret_scan = world.time + 3 SECONDS
+		return FALSE
+	if(get_dist(actor, turret_target) <= 1)
+		var/atom/barrier = LinkBlocked(actor, actor.loc, turret_target.loc, list(actor, turret_target))
+		if(!barrier)
+			turret_timeout = world.time + 6 SECONDS
+			strike(turret_target)
+			return TRUE
+		if(handle_obstacle(barrier))
+			return TRUE
+	move_to_next_turf(get_turf(turret_target))
+	return TRUE
 
 /datum/xeno_ai_brain/xeno/proc/release_lane()
 	if(wave_lane)

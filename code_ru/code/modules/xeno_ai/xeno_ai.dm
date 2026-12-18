@@ -42,6 +42,7 @@
 
 /datum/xeno_ai_brain/xeno/Destroy()
 	release_lane()
+	turret_target = null
 	wave_mode = null
 	drop_hive_job()
 	if(assignment)
@@ -504,6 +505,8 @@
 		return
 	if(follow_pve_order())
 		drop_hive_job()
+		return
+	if(!assignment && istype(SSticker.mode, /datum/game_mode/whiskey_outpost) && attack_wo_turret())
 		return
 	if(wave_mode && !assignment && !isfacehugger(actor))
 		if(follow_wave_route())
