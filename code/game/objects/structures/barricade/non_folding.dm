@@ -103,13 +103,19 @@
 					if(upgraded)
 						to_chat(user, SPAN_NOTICE("This barricade is already upgraded."))
 						return
+					/* RUCM CHANGE
 					if(metal.get_amount() < 2)
+					*/
+					// RUCM START
+					if(metal.get_amount() < RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 						to_chat(user, SPAN_NOTICE("You lack the required metal."))
 						return
 					if((usr.get_active_hand()) != metal)
 						to_chat(user, SPAN_WARNING("You must be holding [metal] to upgrade [src]!"))
 						return
 
+					/* RUCM CHANGE
 					switch(choice)
 						if(BARRICADE_UPGRADE_BURN)
 							burn_multiplier = 0.75
@@ -131,6 +137,11 @@
 					metal.use(2)
 					user.count_niche_stat(STATISTICS_NICHE_UPGRADE_CADES)
 					update_icon()
+					*/
+					// RUCM START
+					if(apply_barricade_upgrade(choice, user))
+						metal.use(RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 					return
 				else
 					var/static/list/cade_types = list(
@@ -147,13 +158,19 @@
 					if(upgraded)
 						to_chat(user, SPAN_NOTICE("This barricade is already upgraded."))
 						return
+					/* RUCM CHANGE
 					if(metal.get_amount() < 2)
+					*/
+					// RUCM START
+					if(metal.get_amount() < RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 						to_chat(user, SPAN_NOTICE("You lack the required metal."))
 						return
 					if((usr.get_active_hand()) != metal)
 						to_chat(user, SPAN_WARNING("You must be holding [metal] to upgrade [src]!"))
 						return
 
+					/* RUCM CHANGE
 					switch(choice)
 						if(BARRICADE_UPGRADE_BURN)
 							burn_multiplier = 0.75
@@ -175,6 +192,11 @@
 					metal.use(2)
 					user.count_niche_stat(STATISTICS_NICHE_UPGRADE_CADES)
 					update_icon()
+					*/
+					// RUCM START
+					if(apply_barricade_upgrade(choice, user))
+						metal.use(RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 					return
 
 			if(HAS_TRAIT(item, TRAIT_TOOL_MULTITOOL))
