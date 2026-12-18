@@ -64,6 +64,8 @@
 	. = ..()
 	if(drone_image)
 		drone_image.dir = dir
+	if(moving_plan)
+		moving_plan.setDir(dir)
 
 /obj/effect/fob_builder/Destroy()
 	if(drone_image)
@@ -80,7 +82,7 @@
 		for(var/atom/movable/screen/remote_fob_plan/plan as anything in station.plans)
 			preview_client.images -= plan.projection
 	preview_client = null
-	moving_plan = null
+	cancel_plan_move()
 	menu_anchor = null
 	if(builder_user)
 		UnregisterSignal(builder_user, list(COMSIG_CLIENT_MOB_MOVE, COMSIG_MOB_PRE_CLICK, COMSIG_MOB_DEATH, COMSIG_MOB_LOGOUT, COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING))
@@ -160,7 +162,7 @@
 		qdel(src)
 	else if(!construction_busy && mods[LEFT_CLICK])
 		if(istype(clicked_atom, /atom/movable/screen/remote_fob_plan))
-			if(clicked_atom in station.plans)
+			if(clicked_atom != moving_plan && (clicked_atom in station.plans))
 				INVOKE_ASYNC(src, PROC_REF(choose_upgrade), clicked_atom)
 			return COMPONENT_INTERRUPT_CLICK
 		if(clicked_atom.z != z)
@@ -175,6 +177,9 @@
 
 /obj/effect/fob_builder/proc/start_build(obj/structure/barricade/recipe)
 	if(!connected() || construction_busy)
+		return
+	if(moving_plan)
+		to_chat(builder_user, SPAN_WARNING("Place the carried barricade before planning another one."))
 		return
 	var/turf/open/site = get_turf(src)
 	if(!station.can_place(site, dir) || station.plan_at(site, dir))
@@ -218,18 +223,25 @@
 	preview_client.images += plan.projection
 	report_stock()
 
+/obj/effect/fob_builder/proc/cancel_plan_move()
+	if(!QDELETED(moving_plan))
+		moving_plan.place_preview(moving_plan.site, moving_plan.placed_dir)
+	moving_plan = null
+
 /obj/effect/fob_builder/proc/move_plan()
 	if(!moving_plan)
 		moving_plan = station.plan_at(get_turf(src), dir)
 		if(!moving_plan)
 			to_chat(builder_user, SPAN_WARNING("Face a planned barricade first."))
 			return
-		to_chat(builder_user, SPAN_NOTICE("Move to the new edge and press Move again. The original plan stays until then."))
+		// Reuse the shared projection so observers see the same movement.
+		moving_plan.projection.loc = src
+		moving_plan.setDir(dir)
 		return
 	var/turf/site = get_turf(src)
 	var/atom/movable/screen/remote_fob_plan/existing = station.plan_at(site, dir)
 	if(existing == moving_plan)
-		moving_plan = null
+		cancel_plan_move()
 		to_chat(builder_user, SPAN_NOTICE("Move cancelled."))
 		return
 	if(existing || !station.can_place(site, dir))
@@ -240,12 +252,13 @@
 	to_chat(builder_user, SPAN_NOTICE("Barricade plan moved."))
 
 /obj/effect/fob_builder/proc/remove_plan()
+	if(moving_plan)
+		to_chat(builder_user, SPAN_WARNING("Place the carried barricade before removing a plan."))
+		return
 	var/atom/movable/screen/remote_fob_plan/plan = station.plan_at(get_turf(src), dir)
 	if(!plan)
 		to_chat(builder_user, SPAN_WARNING("Face a planned barricade first."))
 		return
-	if(plan == moving_plan)
-		moving_plan = null
 	preview_client.images -= plan.projection
 	station.plans -= plan
 	station.refund_plan(plan)
@@ -263,7 +276,7 @@
 		if(!(plan in station.plans) || !plan.site || !ispath(plan.recipe, /obj/structure/barricade/metal) || plan.selected_upgrade)
 			to_chat(builder_user, SPAN_WARNING("Select an unmodified, non-folding plan."))
 			return FALSE
-		if(plan.site != loc && get_step(plan.site, plan.dir) != loc)
+		if(plan.site != loc && get_step(plan.site, plan.placed_dir) != loc)
 			to_chat(builder_user, SPAN_WARNING("Move to either side of the planned edge."))
 			return FALSE
 		return station.reachable_tile(plan.site, for_construction = TRUE)

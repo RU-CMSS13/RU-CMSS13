@@ -19,6 +19,8 @@
 	var/datum/weakref/planner
 	var/datum/weakref/upgrader
 	var/turf/site
+	/// The reserved edge stays fixed while the projection follows the drone.
+	var/placed_dir
 	var/image/projection
 	var/has_wire = FALSE
 	var/selected_upgrade
@@ -36,6 +38,7 @@
 
 /atom/movable/screen/remote_fob_plan/proc/place_preview(turf/new_site, facing)
 	site = new_site
+	placed_dir = facing
 	setDir(facing)
 	if(!projection)
 		projection = image(icon = 'icons/effects/effects.dmi', loc = site, icon_state = "nothing", layer = ABOVE_FLY_LAYER)
@@ -68,9 +71,9 @@
 /obj/structure/machinery/computer/remote_fob/proc/plan_at(turf/tile, facing)
 	var/turf/neighbor = get_step(tile, facing)
 	for(var/atom/movable/screen/remote_fob_plan/plan as anything in plans)
-		if(plan.site == tile && plan.dir == facing)
+		if(plan.site == tile && plan.placed_dir == facing)
 			return plan
-		if(plan.site == neighbor && plan.dir == reverse_direction(facing))
+		if(plan.site == neighbor && plan.placed_dir == reverse_direction(facing))
 			return plan
 
 /obj/structure/machinery/computer/remote_fob/proc/refund_plan(atom/movable/screen/remote_fob_plan/plan)
@@ -100,14 +103,14 @@
 	eject_stock(use_plasteel = TRUE)
 
 /obj/structure/machinery/computer/remote_fob/proc/deploy_plan(atom/movable/screen/remote_fob_plan/plan)
-	if(!can_place(plan.site, plan.dir))
+	if(!can_place(plan.site, plan.placed_dir))
 		return FALSE
 
 	var/obj/structure/barricade/recipe = plan.recipe
 	var/obj/structure/barricade/barricade = new recipe(plan.site, plan.planner?.resolve())
 	if(QDELETED(barricade))
 		return FALSE
-	barricade.setDir(plan.dir)
+	barricade.setDir(plan.placed_dir)
 	if(istype(barricade, /obj/structure/barricade/plasteel))
 		var/obj/structure/barricade/plasteel/folding_barricade = barricade
 		folding_barricade.open()
