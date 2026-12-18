@@ -19,7 +19,9 @@
 		xenos_to_spawn = wave_data.number_of_xenos * WO_SPAWN_MULTIPLIER
 */
 //RUCM START
-	var/defenders = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)), 5)
+	// Keep the opening wave small, then scale small squads as ten defenders.
+	var/min_defenders = xeno_wave == 1 ? 5 : 10
+	var/defenders = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)), min_defenders)
 	if(wave_data.wave_type == WO_SCALED_WAVE)
 		xenos_to_spawn = ceil(defenders * wave_data.scaling_factor) + 1
 	else if(wave_data.wave_number == 7)
