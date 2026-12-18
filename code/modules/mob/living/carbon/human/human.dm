@@ -16,14 +16,13 @@
 	AddElement(/datum/element/strippable, GLOB.strippable_human_items, TYPE_PROC_REF(/mob/living/carbon/human, should_strip))
 	. = ..()
 
-	prev_gender = gender // Debug for plural genders
-
 	if(SSticker?.mode?.hardcore)
 		hardcore = TRUE //For WO disposing of corpses
 
 	if(MODE_HAS_MODIFIER(/datum/gamemode_modifier/more_crit))
 		health_threshold_dead = -150
 		health_threshold_crit = -100
+
 
 /mob/living/carbon/human/clicked(mob/user, list/mods)
 	if(..())
@@ -64,7 +63,7 @@
 	stamina = new /datum/stamina(src)
 
 /mob/living/carbon/human/Destroy()
-	SSround_recording.recorder.stop_tracking(src)
+	SSround_recording?.recorder?.stop_tracking(src)
 	remove_from_all_mob_huds()
 	despawn_fax_responder()
 	assigned_equipment_preset = null
@@ -149,11 +148,11 @@
 		var/eta_status = SShijack.get_evac_eta()
 		if(eta_status)
 			. += "Evacuation Goals: [eta_status]"
-		if(SShijack.sd_unlocked)
+		if(SShijack.sd_unlocked || SShijack.hijack_plan == HIJACK_ROUTE_SCUTTLE)
 			. += "Self Destruct Status: [SShijack.get_sd_eta()]"
 
 /mob/living/carbon/human/ex_act(severity, direction, datum/cause_data/cause_data, pierce=0, enviro=FALSE)
-	if(body_position == LYING_DOWN && direction)
+	if(body_position == LYING_DOWN && direction > 0)
 		severity *= EXPLOSION_PRONE_MULTIPLIER
 
 	var/b_loss = 0
@@ -324,18 +323,6 @@
 		observer.client.add_to_screen(s_active.storage_start)
 		observer.client.add_to_screen(s_active.storage_continue)
 		observer.client.add_to_screen(s_active.storage_end)
-
-// called when something steps onto a human
-// this handles mulebots and vehicles
-/mob/living/carbon/human/Crossed(atom/movable/AM)
-	if(istype(AM, /obj/structure/machinery/bot/mulebot))
-		var/obj/structure/machinery/bot/mulebot/MB = AM
-		MB.RunOver(src)
-
-	if(istype(AM, /obj/vehicle))
-		var/obj/vehicle/V = AM
-		V.RunOver(src)
-
 
 //gets assignment from ID or ID inside PDA or PDA itself
 //Useful when player do something with computers
@@ -1047,6 +1034,8 @@
 		number += cloth_item.eye_protection
 	if(glasses)
 		number += glasses.eye_protection
+	if(number == 0 && eyelids_status == EYELID_CLOSED_VOLUNTARILY)
+		return EYE_PROTECTION_FLAVOR
 
 	return clamp(number, EYE_PROTECTION_NEGATIVE, EYE_PROTECTION_WELDING)
 
@@ -1216,7 +1205,7 @@
 			if(target.check_tod() && target.is_revivable())
 				msg += "They're not breathing."
 			else
-				if(has_limb("head"))
+				if(target.has_limb("head"))
 					msg += "Their eyes have gone blank, there are no signs of life."
 				else
 					msg += "They are definitely dead."
@@ -1467,7 +1456,7 @@
 		TRACKER_DSL = /datum/squad/marine/delta,
 		TRACKER_ESL = /datum/squad/marine/echo,
 		TRACKER_FSL = /datum/squad/marine/cryo,
-		TRACKER_ISL = /datum/squad/marine/intel
+		TRACKER_ISL = /datum/squad/marine/intel,
 	)
 
 	hud_used.locate_leader.overlays.Cut()
@@ -1772,7 +1761,7 @@
 		visible_message(SPAN_DANGER("[src] rolls on the floor, trying to put themselves out!"),
 			SPAN_NOTICE("You stop, drop, and roll!"), null, 5)
 
-	if(istype(get_turf(src), /turf/open/gm/river) || (/obj/effect/blocker/water in loc) || istype(get_turf(src), /turf/open/beach/coastline) || istype(get_turf(src), /turf/open/gm/coast))
+	if(SSwater_overlays.is_water(get_turf(src)))
 		ExtinguishMob()
 
 	if(fire_stacks > 0)
@@ -1940,7 +1929,7 @@
 			return
 	. = ..()
 
-/mob/living/carbon/human/throw_atom(atom/target, range, speed = 0, atom/thrower, spin, launch_type = NORMAL_LAUNCH, pass_flags = NO_FLAGS, list/end_throw_callbacks, list/collision_callbacks, tracking = FALSE)
+/mob/living/carbon/human/throw_atom(atom/target, range, speed = 0, atom/thrower, spin, launch_type = NORMAL_LAUNCH, pass_flags = NO_FLAGS, list/end_throw_callbacks, list/collision_callbacks, tracking = FALSE, list/turf/route)
 	var/turf/above = SSmapping.get_turf_above(thrower)
 	if(above && above.z == target.z)
 		to_chat(thrower, SPAN_WARNING("You can't throw someone that high!"))
@@ -2044,3 +2033,10 @@
 		if(PULSE_THREADY)
 			return method ? ">250" : "extremely weak and fast, patient's artery feels like a thread"
 // output for machines^ ^^^^^^^output for people^^^^^^^^^
+
+/// If undefibbable is FALSE, this will set undefibbable TRUE and send the signal COMSIG_HUMAN_SET_UNDEFIBBABLE
+/mob/living/carbon/human/proc/set_undefibbable()
+	if(undefibbable)
+		return // Already set
+	undefibbable = TRUE
+	SEND_SIGNAL(src, COMSIG_HUMAN_SET_UNDEFIBBABLE)

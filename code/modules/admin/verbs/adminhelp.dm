@@ -83,8 +83,10 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			title = "Resolved Tickets"
 	if(!l2b)
 		return
-	var/list/dat = list("<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><link rel='stylesheet' type='text/css' href='[SSassets.transport.get_asset_url("common.css")]'><title>[title]</title></head>")
-	dat += "<A href='byond://?_src_=admin_holder;[HrefToken()];ahelp_tickets=[state]'>Refresh</A><br><br>"
+	var/list/dat = list(
+		"<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><link rel='stylesheet' type='text/css' href='[SSassets.transport.get_asset_url("common.css")]'><title>[title]</title></head>",
+		"<A href='byond://?_src_=admin_holder;[HrefToken()];ahelp_tickets=[state]'>Refresh</A><br><br>",
+		)
 	for(var/I in l2b)
 		var/datum/admin_help/AH = I
 		dat += "[SPAN_ADMINNOTICE("[SPAN_ADMINHELP("Ticket #[AH.id]")]: <A href='byond://?_src_=admin_holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket' style='word-break: break-all;'>[AH.initiator_key_name]: [AH.name]</A>")]<br>"
@@ -405,7 +407,7 @@ SET_PROTECTED_DATUM(/datum/admin_help)
 		"message" = html_encode(plain_text),
 		"html_message" = formatted_message,
 		"type" = message_type,
-		"islink" = link_data
+		"islink" = link_data,
 	)
 
 	ticket_interactions[html_message] = structured_data
@@ -417,8 +419,9 @@ SET_PROTECTED_DATUM(/datum/admin_help)
 
 //Removes the ahelp verb and returns it after 2 minutes
 /datum/admin_help/proc/TimeoutVerb()
-	remove_verb(initiator, /client/proc/adminhelp)
-	initiator.adminhelptimerid = addtimer(CALLBACK(initiator, /client/proc/giveadminhelpverb), 1200, TIMER_STOPPABLE) //2 minute cooldown of admin helps
+	if(istype(initiator, /client))
+		remove_verb(initiator, /client/proc/adminhelp)
+		initiator.adminhelptimerid = addtimer(CALLBACK(initiator, /client/proc/giveadminhelpverb), 1200, TIMER_STOPPABLE) //2 minute cooldown of admin helps
 
 //private
 /datum/admin_help/proc/FullMonty(ref_src)
@@ -714,9 +717,11 @@ SET_PROTECTED_DATUM(/datum/admin_help)
 
 //Show the ticket panel
 /datum/admin_help/proc/TicketPanel()
-	var/list/dat = list("<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><link rel='stylesheet' type='text/css' href='[SSassets.transport.get_asset_url("common.css")]'><title>Ticket #[id]</title></head>")
 	var/ref_src = "[REF(src)]"
-	dat += "<h4 style='word-break: break-all;'>Admin Help Ticket #[id]: [LinkedReplyName(ref_src)]</h4>"
+	var/list/dat = list(
+		"<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><link rel='stylesheet' type='text/css' href='[SSassets.transport.get_asset_url("common.css")]'><title>Ticket #[id]</title></head>",
+		"<h4 style='word-break: break-all;'>Admin Help Ticket #[id]: [LinkedReplyName(ref_src)]</h4>",
+		)
 	if(initiator_username && initiator_username != initiator_ckey)
 		dat += "<b>Username:</b> <span style='word-break: break-all;'>[initiator_username]</span> <b>| Ckey:</b> <span style='word-break: break-all;'>[initiator_ckey]</span><br>"
 	dat += "<b>State: [ticket_status()]</b>"
@@ -884,7 +889,7 @@ SET_PROTECTED_DATUM(/datum/admin_help)
 //
 
 /client/proc/giveadminhelpverb()
-	if(!src)
+	if(!src || !istype(src, /client)) // non-clients, like the dummy client, will cause a runtime if this is ran
 		return
 	add_verb(src, /client/proc/adminhelp)
 	deltimer(adminhelptimerid)
@@ -1125,7 +1130,7 @@ CLIENT_VERB(view_latest_ticket)
 				var/datum/datum_check = locate(word_with_brackets)
 				if(!istype(datum_check))
 					continue
-				msglist[i] = "<u><a href='byond://?_src_=vars;[HrefToken(forceGlobal = TRUE)];Vars=[word_with_brackets]'>[word]</A></u>"
+				msglist[i] = "<u><a href='byond://?_src_=vars;[HrefToken(forceGlobal = TRUE)];Vars=[word_with_brackets]'>[word]</a></u>"
 				modified = TRUE
 
 			if("#") // check if we're linking a ticket
@@ -1146,8 +1151,20 @@ CLIENT_VERB(view_latest_ticket)
 					if(AHELP_RESOLVED)
 						state_word = "Resolved"
 
-				msglist[i]= "<u><A href='byond://?_src_=admin_holder;[HrefToken(forceGlobal = TRUE)];ahelp=[REF(ahelp_check)];ahelp_action=ticket'>[word] ([state_word] | [ahelp_check.initiator_key_name])</A></u>"
+				msglist[i]= "<u><a href='byond://?_src_=admin_holder;[HrefToken(forceGlobal = TRUE)];ahelp=[REF(ahelp_check)];ahelp_action=ticket'>[word] ([state_word] | [ahelp_check.initiator_key_name])</a></u>"
 				modified = TRUE
+
+			if("~") // Check if we're linking an OpenSearch Query
+				var/possible_query_id = text2num(copytext(word, 2))
+				if(!possible_query_id)
+					continue
+				var/datum/opensearch_query/query = SSopensearch.queries[possible_query_id]
+				if(!query)
+					continue
+
+				msglist[i] = "<u><a href='byond://?_src_=admin_holder;[HrefToken(forceGlobal = TRUE)];osquery=[query.id]'>[word] ([query.name])</a></u>"
+				modified = TRUE
+
 
 	if(modified)
 		var/list/return_list = list()

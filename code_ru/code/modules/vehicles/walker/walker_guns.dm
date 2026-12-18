@@ -38,7 +38,7 @@
 	item_state = "redy_smartgun"
 
 	current_mag = /obj/item/ammo_magazine/walker/smartgun
-	fire_sound = list('sound/weapons/gun_smartgun1.ogg', 'sound/weapons/gun_smartgun2.ogg', 'sound/weapons/gun_smartgun3.ogg')
+	fire_sound = list('sound/weapons/heavy_weapon_firing_sounds/gun_smartgun1.ogg', 'sound/weapons/heavy_weapon_firing_sounds/gun_smartgun2.ogg', 'sound/weapons/heavy_weapon_firing_sounds/gun_smartgun3.ogg')
 
 	start_automatic = TRUE
 	start_semiauto = FALSE

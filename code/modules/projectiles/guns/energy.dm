@@ -125,7 +125,7 @@
 	item_state = "eva"
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/energy_weapons_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/energy_weapons_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/energy_weapons_righthand.dmi',
 	)
 	muzzle_flash = "muzzle_laser"
 	muzzle_flash_color = COLOR_LASER_RED
@@ -193,7 +193,7 @@
 		WEAR_WAIST = 'icons/mob/humans/onmob/clothing/belts/guns.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/clothing/suit_storage/guns_by_type/energy_weapons.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/energy_weapons_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/energy_weapons_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/energy_weapons_righthand.dmi',
 	)
 	muzzle_flash = "muzzle_laser"
 	muzzle_flash_color = COLOR_LASER_RED
@@ -232,7 +232,7 @@
 	fire_sound = 'sound/weapons/Taser.ogg'
 	w_class = SIZE_MEDIUM
 	ammo = /datum/ammo/energy/taser/precise
-	charge_cost = 625 // approx 16 shots.
+	charge_cost = 1000 // approx 10 shots
 	has_charge_meter = TRUE
 	charge_icon = "+taser"
 	black_market_value = 20

@@ -10,7 +10,7 @@
 	var/mob/living/carbon/xenomorph/crusher/crusher = A
 	if(!istype(crusher))
 		return
-	if(!crusher.throwing)
+	if(!HAS_TRAIT(crusher, TRAIT_LAUNCHED))
 		return
 	collision_result(250, crusher)
 

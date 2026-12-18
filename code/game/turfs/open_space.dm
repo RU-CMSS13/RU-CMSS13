@@ -44,11 +44,24 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 	return INITIALIZE_HINT_LATELOAD
 
-/turf/open_space/Enter(atom/movable/mover, atom/forget)
+/turf/open_space/Enter(atom/movable/mover, atom/old_loc)
 	. = ..()
-	if(. && !mover.throwing && isliving(mover) && check_blocked())
+
+	if(!isliving(mover))
+		return
+
+	if(. && mover.move_intentionally)
+		var/mob/living/climber = mover
+		if(climber.a_intent == INTENT_HARM)
+			. = TRUE
+		else
+			. = FALSE
+			climb_down(climber)
+
+	if(. && !HAS_TRAIT(mover, TRAIT_LAUNCHED) && check_blocked())
 		to_chat(mover, SPAN_WARNING("It would be too dangerous to go that way."))
-		return FALSE
+		. = FALSE
+
 
 /turf/open_space/Entered(atom/movable/entered_movable, atom/old_loc)
 	. = ..()
@@ -59,6 +72,9 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 /turf/open_space/update_vis_contents()
 	if(!istransparentturf(src))
+		return
+	if(SSatoms.initialized == INITIALIZATION_INSSATOMS)
+		SSatoms.late_loaders |= src
 		return
 
 	vis_contents.Cut()
@@ -154,6 +170,17 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 	if(kill_if_blocked && isliving(movable) && check_blocked())
 		var/mob/living/living_mob = movable
 		living_mob.death(create_cause_data("falling from a high place"))
+
+/turf/open_space/dropship_ramp/Enter(atom/movable/mover, atom/old_loc)
+	if(istype(mover, /obj/vehicle))
+		return FALSE
+	return ..()
+
+/turf/open_space/dropship_ramp/check_fall(atom/movable/movable, kill_if_blocked = TRUE)
+	var/mob/passenger = movable
+	if(movable.anchored || (istype(passenger) && passenger.buckled))
+		return
+	return ..()
 
 /// Returns a boolean whether the turf is closed and has no opening in any cardinal direction
 /turf/proc/check_blocked()
