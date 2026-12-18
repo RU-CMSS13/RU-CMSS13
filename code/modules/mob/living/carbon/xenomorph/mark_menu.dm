@@ -135,6 +135,7 @@
 			if(!mark_to_watch)
 				return
 			to_chat(X, SPAN_XENONOTICE("We psychically observe the [mark_to_watch.mark_meaning.name] resin mark in [get_area_name(mark_to_watch)]."))
+			to_chat(X, SPAN_XENONOTICE("We psychically observe the [mark_to_watch.mark_meaning.name] resin mark in [get_area_name(mark_to_watch)]."))
 			X.overwatch(mark_to_watch) //this is so scuffed, sorry if this causes errors
 			update_all_data()
 			. = TRUE
@@ -152,6 +153,7 @@
 				return
 			if(mark_to_destroy.createdby == X.nicknumber)
 				to_chat(X, SPAN_XENONOTICE("We psychically command the [mark_to_destroy.mark_meaning.name] resin mark to be destroyed."))
+				to_chat(X, SPAN_XENONOTICE("We psychically command the [mark_to_destroy.mark_meaning.name] resin mark to be destroyed."))
 				qdel(mark_to_destroy)
 				update_all_data()
 				. = TRUE
@@ -159,14 +161,16 @@
 			else if(isqueen(X))
 				var/mob/living/carbon/xenomorph/mark_to_destroy_owner
 				to_chat(X, SPAN_XENONOTICE("We psychically command the [mark_to_destroy.mark_meaning.name] resin mark to be destroyed."))
+				to_chat(X, SPAN_XENONOTICE("We psychically command the [mark_to_destroy.mark_meaning.name] resin mark to be destroyed."))
 				for(var/mob/living/carbon/xenomorph/XX in X.hive.totalXenos)
 					if(XX.nicknumber == mark_to_destroy.createdby)
 						mark_to_destroy_owner = XX
-				to_chat(mark_to_destroy_owner, SPAN_XENONOTICE("We [mark_to_destroy.mark_meaning.name] resin mark was commanded to be destroyed by [X.name]."))
+				to_chat(mark_to_destroy_owner, SPAN_XENONOTICE("Wer [mark_to_destroy.mark_meaning.name] resin mark was commanded to be destroyed by [X.name]."))
 				qdel(mark_to_destroy)
 				update_all_data()
 				. = TRUE
 				return
+			to_chat(X, SPAN_XENONOTICE("We lack the permissions to do this."))
 			to_chat(X, SPAN_XENONOTICE("We lack the permissions to do this."))
 			return
 		if("force")
@@ -174,6 +178,7 @@
 			if(!mark_to_force)
 				return
 			if(!isqueen(X))
+				to_chat(X, SPAN_XENONOTICE("We lack the permissions to do this."))
 				to_chat(X, SPAN_XENONOTICE("We lack the permissions to do this."))
 				return
 			var/FunkTownOhyea = "Force all to track"
@@ -189,6 +194,7 @@
 				for(var/mob/living/carbon/xenomorph/forced_xeno in X.hive.totalXenos)
 					forced_xeno.stop_tracking_resin_mark(FALSE, TRUE)
 					to_chat(forced_xeno, SPAN_XENOANNOUNCE("Hive! Our queen commands: [mark_to_force.mark_meaning.desc] in [get_area_name(mark_to_force)]. (<a href='byond://?src=\ref[X];overwatch=1;target=\ref[mark_to_force]'>Watch</a>) (<a href='byond://?src=\ref[X];track=1;target=\ref[mark_to_force]'>Track</a>)"))
+					to_chat(forced_xeno, SPAN_XENOANNOUNCE("Hive! Our queen commands: [mark_to_force.mark_meaning.desc] in [get_area_name(mark_to_force)]. (<a href='byond://?src=\ref[X];overwatch=1;target=\ref[mark_to_force]'>Watch</a>) (<a href='byond://?src=\ref[X];track=1;target=\ref[mark_to_force]'>Track</a>)"))
 					forced_xeno.start_tracking_resin_mark(mark_to_force)
 					forced_xeno.hud_used.locate_marker.overlays.Cut()
 					flick("marker_alert", forced_xeno.hud_used.locate_marker)
@@ -199,7 +205,7 @@
 				return
 			else
 				selected_xeno.stop_tracking_resin_mark(FALSE, TRUE)
-				to_chat(selected_xeno, SPAN_XENOBOLDNOTICE("Hive! Our queen commands us to follow: [mark_to_force.mark_meaning.desc] in [get_area_name(mark_to_force)]. (<a href='byond://?src=\ref[X];overwatch=1;target=\ref[mark_to_force]'>Watch</a>) (<a href='byond://?src=\ref[X];track=1;target=\ref[mark_to_force]'>Track</a>)"))
+				to_chat(selected_xeno, SPAN_XENOBOLDNOTICE("Hive! Our queen to follow: [mark_to_force.mark_meaning.desc] in [get_area_name(mark_to_force)]. (<a href='byond://?src=\ref[X];overwatch=1;target=\ref[mark_to_force]'>Watch</a>) (<a href='byond://?src=\ref[X];track=1;target=\ref[mark_to_force]'>Track</a>)"))
 				selected_xeno.start_tracking_resin_mark(mark_to_force)
 				update_all_data()
 				. = TRUE
