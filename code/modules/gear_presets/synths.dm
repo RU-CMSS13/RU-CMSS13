@@ -36,7 +36,7 @@
 	new_human.change_real_name(new_human, final_name)
 
 /datum/equipment_preset/synth/load_skills(mob/living/carbon/human/new_human)
-	new_human.allow_gun_usage = FALSE
+	ADD_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 	if(locked_generation)
 		new_human.set_skills(skills)
 		return
@@ -912,7 +912,7 @@
 
 /datum/equipment_preset/synth/working_joe/upp/load_skills(mob/living/carbon/human/new_human)
 	. = ..()
-	new_human.allow_gun_usage = TRUE
+	REMOVE_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 
 /datum/equipment_preset/synth/working_joe/upp/load_race(mob/living/carbon/human/new_human)
 	. = ..()
@@ -956,7 +956,7 @@
 
 /datum/equipment_preset/synth/working_joe/upp/colony/load_skills(mob/living/carbon/human/new_human)
 	. = ..()
-	new_human.allow_gun_usage = FALSE
+	ADD_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 
 /datum/equipment_preset/synth/working_joe/daniel
 	name = "Synthetic - Daniel"
@@ -1110,7 +1110,7 @@
 
 /datum/equipment_preset/synth/infiltrator/load_skills(mob/living/carbon/human/new_human)
 	new_human.set_skills(/datum/skills/infiltrator_synthetic)
-	new_human.allow_gun_usage = TRUE
+	REMOVE_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 
 /datum/equipment_preset/synth/infiltrator/load_gear(mob/living/carbon/human/new_human)
 	add_random_synth_infiltrator_equipment(new_human)
