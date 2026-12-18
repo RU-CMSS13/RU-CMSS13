@@ -75,7 +75,6 @@
 	move_turn_momentum_loss_factor = 0.8
 
 	vehicle_ram_multiplier = VEHICLE_TRAMPLE_DAMAGE_APC_REDUCTION
-	minimap_icon_state = "apc"
 	//Interior phone. For renaming
 	var/obj/structure/transmitter/interior_phone
 

@@ -208,6 +208,12 @@
 		vehicle_in_path.Collided(src)
 		. = FALSE
 
+//RUCM START
+	else if (istype(target, /obj/vehicle/walker))
+		var/obj/vehicle/walker/vessel_in_path = target
+		vessel_in_path.Collided(src)
+		. = FALSE
+//RUCM END
 	// Is it atleast an object?
 	if(!handled && isobj(target))
 		var/obj/object_in_path = target
