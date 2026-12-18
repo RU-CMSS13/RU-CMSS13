@@ -3,9 +3,7 @@
 	var/obj/structure/barricade/recipe
 
 /datum/action/remote_fob/New(Target, override_icon_state)
-	if(type == /datum/action/remote_fob/upgrade)
-		name = "[name] ([RUCM_BARRICADE_UPGRADE_COST] metal)"
-	else if(type == /datum/action/remote_fob/wire)
+	if(type == /datum/action/remote_fob/wire)
 		name = "[name] (+[REMOTE_FOB_WIRE_COST] metal)"
 	..()
 
@@ -28,9 +26,6 @@
 			return
 		if(/datum/action/remote_fob/remove_plan)
 			drone.remove_plan()
-			return
-		if(/datum/action/remote_fob/upgrade)
-			INVOKE_ASYNC(drone, TYPE_PROC_REF(/obj/effect/fob_builder, choose_upgrade))
 			return
 		if(/datum/action/remote_fob/wire)
 			drone.station.auto_wire = !drone.station.auto_wire
@@ -59,10 +54,6 @@
 	name = "Plan folding plasteel barricade (8 plasteel)"
 	action_icon_state = "plasteel_0"
 	recipe = /obj/structure/barricade/plasteel
-
-/datum/action/remote_fob/upgrade
-	name = "Upgrade facing barricade"
-	action_icon_state = "brute_obj"
 
 /datum/action/remote_fob/wire
 	name = "Toggle automatic razor wire"

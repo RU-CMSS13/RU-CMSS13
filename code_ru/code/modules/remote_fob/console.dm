@@ -29,12 +29,14 @@ GLOBAL_VAR(remote_fob_landing_id)
 		plasteel_remaining = 0
 	else
 		RegisterSignal(SSdcs, COMSIG_GLOB_REMOTE_FOB_CLOSED, PROC_REF(close_deployment))
-		RegisterSignal(SSdcs, COMSIG_GLOB_MOB_LOGGED_IN, PROC_REF(show_observer_plans))
+		RegisterSignal(SSdcs, COMSIG_GLOB_MOB_LOGGED_IN, PROC_REF(show_observer_previews))
 
-/obj/structure/machinery/computer/remote_fob/proc/show_observer_plans(datum/source, mob/viewer)
+/obj/structure/machinery/computer/remote_fob/proc/show_observer_previews(datum/source, mob/viewer)
 	SIGNAL_HANDLER
 	if(!isobserver(viewer) || !viewer.client)
 		return
+	if(active_builder?.drone_image)
+		viewer.client.images |= active_builder.drone_image
 	for(var/atom/movable/screen/remote_fob_plan/plan as anything in plans)
 		viewer.client.images |= plan.projection
 
@@ -63,8 +65,6 @@ GLOBAL_VAR(remote_fob_landing_id)
 
 /obj/structure/machinery/computer/remote_fob/proc/close_deployment()
 	SIGNAL_HANDLER
-	if(active_builder?.builder_user)
-		to_chat(active_builder.builder_user, SPAN_WARNING("Dropship in transit. Drone control terminated."))
 	QDEL_NULL(active_builder)
 	eject_stock(use_plasteel = FALSE)
 	eject_stock(use_plasteel = TRUE)
@@ -156,7 +156,6 @@ GLOBAL_VAR(remote_fob_landing_id)
 		return
 	if(!GLOB.remote_fob_landing_id)
 		GLOB.remote_fob_landing_id = port.id
-	to_chat(user, SPAN_NOTICE("FOB construction locked to [selection]."))
 	if(!landing_center)
 		landing_center = landing
 		landing_id = port.id

@@ -1,19 +1,17 @@
 /obj/effect/fob_builder
 	name = "remote construction drone"
 	desc = "A ship-controlled construction drone."
-	icon = 'code_ru/icons/obj/machines/fob.dmi'
-	icon_state = "drone"
+	icon = null
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	layer = ABOVE_FLY_LAYER
 	anchored = TRUE
 	density = FALSE
 	flags_atom = NO_ZFALL
-	light_system = MOVABLE_LIGHT
-	light_range = 6
-	light_power = 4
-	light_on = TRUE
 	var/obj/structure/machinery/computer/remote_fob/station
 	var/mob/living/carbon/human/builder_user
 	var/client/preview_client
+	var/image/drone_image
+	var/image/work_light
 	var/atom/movable/screen/remote_fob_plan/moving_plan
 	var/atom/menu_anchor
 	var/list/builder_actions = list()
@@ -25,6 +23,25 @@
 	station = terminal
 	builder_user = user
 	preview_client = user.client
+	drone_image = image(icon = 'code_ru/icons/obj/machines/fob.dmi', loc = src, icon_state = "drone", layer = ABOVE_FLY_LAYER, dir = dir)
+	drone_image.plane = GAME_PLANE
+	drone_image.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	preview_client.images |= drone_image
+	for(var/mob/dead/observer/ghost as anything in GLOB.observer_list)
+		ghost.client?.images |= drone_image
+
+	// Illuminate the operator's view without lighting the landing zone for other players.
+	work_light = image(icon = LIGHTING_ICON_BIG, loc = src, icon_state = "light_normalized", layer = LIGHTING_SECONDARY_LAYER)
+	work_light.plane = LIGHTING_PLANE
+	work_light.blend_mode = BLEND_ADD
+	work_light.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	// Scale the four-tile light mask to six tiles and center it on the drone.
+	var/matrix/light_transform = matrix()
+	light_transform.Scale(1.5)
+	light_transform.Translate(-112, -112)
+	work_light.transform = light_transform
+	preview_client.images |= work_light
+
 	for(var/atom/movable/screen/remote_fob_plan/plan as anything in station.plans)
 		preview_client.images += plan.projection
 	RegisterSignal(user, COMSIG_CLIENT_MOB_MOVE, PROC_REF(drive))
@@ -36,7 +53,6 @@
 		builder_actions += control
 		control.give_to(user)
 	user.set_focus(src)
-	to_chat(user, SPAN_NOTICE("Move with movement keys. Hold Ctrl to turn in place. Click a tile to face it. Only you and ghosts can see the plans. Click a plan to upgrade it. Face a plan to move or remove it. Plans deploy here on first landing, even if marines land elsewhere. Alt-click to exit."))
 	report_stock()
 	monitor_link()
 
@@ -44,7 +60,22 @@
 	SIGNAL_HANDLER
 	qdel(src)
 
+/obj/effect/fob_builder/setDir(newdir)
+	. = ..()
+	if(drone_image)
+		drone_image.dir = dir
+
 /obj/effect/fob_builder/Destroy()
+	if(drone_image)
+		preview_client?.images -= drone_image
+		for(var/mob/dead/observer/ghost as anything in GLOB.observer_list)
+			ghost.client?.images -= drone_image
+		drone_image.loc = null
+		drone_image = null
+	if(work_light)
+		preview_client?.images -= work_light
+		work_light.loc = null
+		work_light = null
 	if(preview_client && station)
 		for(var/atom/movable/screen/remote_fob_plan/plan as anything in station.plans)
 			preview_client.images -= plan.projection
@@ -221,20 +252,6 @@
 	qdel(plan)
 	report_stock()
 
-// A border may belong to either of the two tiles it separates.
-/obj/effect/fob_builder/proc/facing_barricade()
-	var/atom/movable/screen/remote_fob_plan/plan = station.plan_at(get_turf(src), dir)
-	if(plan)
-		return plan
-	for(var/obj/structure/barricade/barricade in loc)
-		if(barricade.dir == dir)
-			return barricade
-	var/turf/front = get_step(src, dir)
-	if(front)
-		for(var/obj/structure/barricade/barricade in front)
-			if(barricade.dir == reverse_direction(dir))
-				return barricade
-
 /obj/effect/fob_builder/proc/can_upgrade(atom/target_barricade)
 	if(QDELETED(target_barricade))
 		return FALSE
@@ -271,8 +288,6 @@
 /obj/effect/fob_builder/proc/choose_upgrade(atom/barricade)
 	if(!connected() || construction_busy)
 		return
-	if(!barricade)
-		barricade = facing_barricade()
 	if(!can_upgrade(barricade))
 		return
 	var/atom/movable/screen/remote_fob_plan/plan
