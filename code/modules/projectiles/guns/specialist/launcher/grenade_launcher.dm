@@ -219,9 +219,21 @@
 	fired.throw_atom(target, max_range, SPEED_VERY_FAST, user, null, NORMAL_LAUNCH, pass_flags)
 
 /obj/item/weapon/gun/launcher/grenade/Fire(atom/target, mob/living/user, list/modifiers, reflex, dual_wield)
+/* RUCM CHANGE
 	if(able_to_fire(user))
 		fire_grenade(target, user)
 	return NONE
+*/
+// RUCM START
+	if(!able_to_fire(user))
+		return NONE
+	if(callback_can_fire && !callback_can_fire.Invoke(user, target, modifiers))
+		return NONE
+	fire_grenade(target, user)
+	if(flags_mounted_gun_features & GUN_MOUNTED)
+		return AUTOFIRE_CONTINUE
+	return NONE
+// RUCM END
 
 //Doesn't use these. Listed for reference. - Really should just actually write these out so it can use Autofire
 /obj/item/weapon/gun/launcher/grenade/load_into_chamber()
