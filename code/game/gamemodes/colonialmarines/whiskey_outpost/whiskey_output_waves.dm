@@ -28,8 +28,9 @@
 	else
 		// Scale the final waves together to preserve the relative size of each variant.
 		xenos_to_spawn = ceil(wave_data.number_of_xenos * min(defenders + 2, 30) / 30)
-	// Preserve the opening wave and ramp up over the next three waves.
-	xenos_to_spawn = (xenos_to_spawn + 1) * min(xeno_wave, WO_AI_MAX_WAVE_MULTIPLIER)
+	xenos_to_spawn++
+	if(xeno_wave > 1)
+		xenos_to_spawn = round(xenos_to_spawn * WO_AI_WAVE_MULTIPLIER)
 //RUCM END
 
 	spawn_next_wave = wave_data.wave_delay
