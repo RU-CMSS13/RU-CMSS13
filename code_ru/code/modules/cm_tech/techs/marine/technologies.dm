@@ -186,6 +186,7 @@
 
 /obj/item/attachable/heavy_barrel/upgraded
 	name = "upgraded barrel charger"
+	icon = 'code_ru/icons/obj/items/weapons/guns/attachments/upgraded_barrel.dmi'
 	desc = "An upgraded barrel extender that increases damage at the cost of accuracy and fire rate."
 
 /obj/item/attachable/heavy_barrel/upgraded/New()
