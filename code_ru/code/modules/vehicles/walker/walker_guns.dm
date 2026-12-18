@@ -315,17 +315,6 @@
 
 	lineart_ru = TRUE
 
-// Official CMs shitcoded something, so yea, they work not the same like supposed, SHITCODE
-/obj/item/weapon/gun/launcher/grenade/mounted/handle_fire(atom/target, mob/living/user, params)
-	. = TRUE
-	afterattack(target, user, params, null, TRUE)
-
-/obj/item/weapon/gun/launcher/grenade/mounted/afterattack(atom/target, mob/user, proximity_flag, click_parameters, force = FALSE)
-	if(!force)
-		return
-	. = ..()
-// FUCK them ALIVE to DEATH
-
 /obj/item/weapon/gun/launcher/grenade/mounted/update_icon()
 	return
 
@@ -405,7 +394,7 @@
 	var/f_aiming_time = 3.5 SECONDS
 	var/aiming = FALSE
 
-/obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/handle_fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield, check_for_attachment_fire, akimbo, fired_by_akimbo)
+/obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/handle_fire(atom/target, mob/living/user, list/modifiers, reflex = FALSE, dual_wield, akimbo, fired_by_akimbo)
 	if(aiming)
 		return
 

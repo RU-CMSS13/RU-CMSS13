@@ -81,8 +81,7 @@
 	. = ..()
 	RegisterSignal(src, COMSIG_ARC_ANTENNA_TOGGLED, PROC_REF(on_antenna_toggle))
 
-/obj/vehicle/multitile/arc/crew_mousedown(datum/source, atom/object, turf/location, control, params)
-	var/list/modifiers = params2list(params)
+/obj/vehicle/multitile/arc/crew_mousedown(datum/source, atom/object, turf/location, control, list/modifiers)
 	if(modifiers[SHIFT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers[RIGHT_CLICK] || modifiers[BUTTON4] || modifiers[BUTTON5]) //don't step on examine, point, etc
 		return
 

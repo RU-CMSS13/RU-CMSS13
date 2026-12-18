@@ -40,12 +40,12 @@
 		data["max_value"] = 0
 
 /obj/item/hardpoint/walker/hand/check_modifiers(modifiers, button = FALSE)
-	if(slot == WALKER_HARDPOIN_LEFT_HAND ? !modifiers[LEFT_CLICK] : !modifiers[MIDDLE_CLICK])
+	var/fire_button = slot == WALKER_HARDPOIN_LEFT_HAND ? LEFT_CLICK : RIGHT_CLICK
+	if(button)
+		return modifiers[BUTTON] == fire_button
+	if(fire_button == RIGHT_CLICK && modifiers[SHIFT_CLICK])
 		return FALSE
-
-	if(button && (slot == WALKER_HARDPOIN_LEFT_HAND ? modifiers[BUTTON] != LEFT_CLICK : modifiers[BUTTON] != MIDDLE_CLICK))
-		return FALSE
-	return TRUE
+	return !!modifiers[fire_button]
 
 
 /obj/item/hardpoint/walker/hand/left
