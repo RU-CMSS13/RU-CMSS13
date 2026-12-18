@@ -264,6 +264,7 @@
 				user.visible_message(SPAN_NOTICE("[user] sets up [item.name] on [src]."),
 				SPAN_NOTICE("You set up [item.name] on [src]."))
 
+				/* RUCM CHANGE
 				maxhealth += 50
 				update_health(-50)
 				can_wire = FALSE
@@ -272,6 +273,10 @@
 				flags_can_pass_behind_temp &= ~PASS_FLAGS_UNWIRED
 				climbable = FALSE
 				update_icon()
+				*/
+				// RUCM START
+				attach_razor_wire()
+				// RUCM END
 		return
 
 	if(HAS_TRAIT(item, TRAIT_TOOL_WIRECUTTERS))
@@ -285,8 +290,14 @@
 				playsound(src.loc, 'sound/items/Wirecutter.ogg', 25, 1)
 				user.visible_message(SPAN_NOTICE("[user] removes the barbed wire on [src]."),
 				SPAN_NOTICE("You remove the barbed wire on [src]."))
+				/* RUCM CHANGE
 				maxhealth -= 50
 				update_health(50)
+				*/
+				// RUCM START
+				maxhealth -= RUCM_BARRICADE_WIRE_HEALTH
+				update_health(RUCM_BARRICADE_WIRE_HEALTH)
+				// RUCM END
 				can_wire = TRUE
 				is_wired = FALSE
 				flags_can_pass_front_temp |= PASS_FLAGS_UNWIRED
