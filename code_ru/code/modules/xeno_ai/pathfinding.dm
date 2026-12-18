@@ -146,7 +146,7 @@
 	src.finish = finish
 	src.avoid = avoid
 	start = get_turf(agent)
-	can_break = !islarva(agent) && !isfacehugger(agent) && !agent.cannot_slash && agent.melee_damage_upper > 0
+	can_break = !islarva(agent) && !isfacehugger(agent) && !HAS_TRAIT(agent, TRAIT_XENO_CANNOT_SLASH) && agent.melee_damage_upper > 0
 	visited_nodes = list(start)
 	distances = list()
 	distances[start] = 0

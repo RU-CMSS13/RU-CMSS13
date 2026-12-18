@@ -64,7 +64,7 @@
 	return !actor.can_not_harm(candidate) && !actor.hive?.is_ally(candidate)
 
 /datum/xeno_ai_brain/xeno/proc/can_slash()
-	return can_control() && !recovering && !low_health() && !islarva(actor) && !isfacehugger(actor) && !actor.cannot_slash && actor.melee_damage_upper > 0 && !HAS_TRAIT(actor, TRAIT_ABILITY_BURROWED)
+	return can_control() && !recovering && !low_health() && !islarva(actor) && !isfacehugger(actor) && !HAS_TRAIT(actor, TRAIT_XENO_CANNOT_SLASH) && actor.melee_damage_upper > 0 && !HAS_TRAIT(actor, TRAIT_ABILITY_BURROWED)
 
 // Larvae never enter target selection or receive combat orders. Move away from a nearby
 // threat without calling UnarmedAttack, including when the retreat path is blocked.
