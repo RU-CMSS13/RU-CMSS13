@@ -181,6 +181,13 @@
 	if(!can_slash())
 		return FALSE
 	if(xeno_ai_breakable(blocker))
+		// LinkBlocked may report the mount instead of the human standing on it.
+		if(istype(blocker, /obj/structure/machinery/m56d_hmg/mg_turret/whiskey))
+			var/mob/living/carbon/human/gunner = wo_gunner(blocker)
+			if(gunner)
+				current_target = gunner
+				strike(gunner)
+				return TRUE
 		strike(blocker)
 		return TRUE
 	if(ishuman(blocker))

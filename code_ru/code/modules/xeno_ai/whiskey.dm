@@ -124,6 +124,14 @@
 		return FALSE
 	return istype(gun, /obj/structure/machinery/m56d_hmg/mg_turret/whiskey) || (istype(gun, /obj/structure/machinery/defenses/sentry) && !gun.unslashable)
 
+/// A mounted marine shares the gun's turf. Recheck the operator before each swing.
+/datum/xeno_ai_brain/xeno/proc/wo_gunner(obj/structure/machinery/gun)
+	if(!istype(gun, /obj/structure/machinery/m56d_hmg/mg_turret/whiskey))
+		return
+	var/mob/living/carbon/human/gunner = gun.operator
+	if(ishuman(gunner) && gunner.loc == gun.loc && valid_target(gunner))
+		return gunner
+
 /datum/xeno_ai_brain/xeno/proc/clear_turret_target()
 	turret_target = null
 	current_path = null
@@ -145,11 +153,14 @@
 	if(!turret_target)
 		next_turret_scan = world.time + rand(0.8 SECONDS, 1.2 SECONDS)
 		var/best_gap = WO_AI_TURRET_RANGE + 1
+		var/prioritize_gunner = FALSE
 		for(var/obj/structure/machinery/gun in view(WO_AI_TURRET_RANGE, actor))
 			if(!wo_ai_turret(gun))
 				continue
 			var/gap = get_dist(actor, gun)
-			if(gap < best_gap)
+			var/manned = !!wo_gunner(gun)
+			if((manned && !prioritize_gunner) || (manned == prioritize_gunner && gap < best_gap))
+				prioritize_gunner = manned
 				best_gap = gap
 				turret_target = gun
 		if(!turret_target)
@@ -163,10 +174,18 @@
 		next_turret_scan = world.time + 3 SECONDS
 		return FALSE
 	if(get_dist(actor, turret_target) <= 1)
-		var/atom/barrier = LinkBlocked(actor, actor.loc, turret_target.loc, list(actor, turret_target))
+		var/mob/living/carbon/human/gunner = wo_gunner(turret_target)
+		var/list/ignore = list(actor, turret_target)
+		if(gunner)
+			ignore += gunner
+		var/atom/barrier = LinkBlocked(actor, actor.loc, turret_target.loc, ignore)
 		if(!barrier)
 			turret_timeout = world.time + 6 SECONDS
-			strike(turret_target)
+			if(gunner)
+				current_target = gunner
+				strike(gunner)
+			else
+				strike(turret_target)
 			return TRUE
 		if(handle_obstacle(barrier))
 			return TRUE
