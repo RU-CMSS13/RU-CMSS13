@@ -178,6 +178,11 @@
 		else
 			return handle_building_node(target, resin_construct)
 
+//RUCM START
+	// Remember the initiating controller across do_after, even if a ghost joins.
+	var/datum/xeno_ai_brain/xeno/resin_ai = server_xeno_ai
+	var/ai_placement = istype(resin_ai) && resin_ai.resin_site == current_turf
+//RUCM END
 	var/wait_time = resin_construct.build_time * caste.build_time_mult * add_build_mod
 
 	for(var/obj/effect/alien/resin/design/speed_node/sn in current_turf.contents)
@@ -215,6 +220,12 @@
 
 	if(!succeeded)
 		return SECRETE_RESIN_INTERRUPT
+
+//RUCM START
+	// Revalidate the exact AI plan before spending plasma or changing the map.
+	if(ai_placement && (QDELETED(resin_ai) || server_xeno_ai != resin_ai || !resin_ai.resin_commit_ok(current_turf, resin_construct.type)))
+		return SECRETE_RESIN_INTERRUPT
+//RUCM END
 
 	if(maybe_convert_to_weedbound(current_turf, resin_construct, thick))
 		if(use_plasma)

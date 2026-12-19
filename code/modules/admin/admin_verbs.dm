@@ -364,6 +364,10 @@ GLOBAL_LIST_INIT(mentor_verbs, list(
 		add_verb(src, GLOB.admin_verbs_sounds)
 	if(CLIENT_HAS_RIGHTS(src, R_SPAWN))
 		add_verb(src, GLOB.admin_verbs_spawn)
+//RUCM START
+	if(check_client_rights(src, XENO_AI_PANEL_RIGHTS, FALSE))
+		add_verb(src, /client/proc/open_xeno_ai_spawner_panel)
+//RUCM END
 	if(CLIENT_HAS_RIGHTS(src, R_STEALTH))
 		add_verb(src, GLOB.admin_verbs_stealth)
 	if(check_whitelist_status(WHITELIST_YAUTJA_LEADER))
@@ -385,6 +389,9 @@ GLOBAL_LIST_INIT(mentor_verbs, list(
 		GLOB.admin_verbs_color,
 		GLOB.admin_verbs_sounds,
 		GLOB.admin_verbs_spawn,
+//RUCM START
+		/client/proc/open_xeno_ai_spawner_panel,
+//RUCM END
 		GLOB.admin_verbs_teleport,
 		GLOB.admin_mob_event_verbs_hideable,
 		GLOB.admin_verbs_hideable,

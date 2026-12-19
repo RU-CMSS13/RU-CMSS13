@@ -11,8 +11,14 @@
 /datum/game_mode/whiskey_outpost
 	name = GAMEMODE_WHISKEY_OUTPOST
 	config_tag = GAMEMODE_WHISKEY_OUTPOST
+/* RUCM CHANGE
 	required_players = 120 // Ultimately controlled by /datum/config_entry/number/whiskey_required_players
 	required_ready_players = 60
+*/
+//RUCM START
+	required_players = 0
+	required_ready_players = 0
+//RUCM END
 	xeno_bypass_timer = 1
 	static_comms_amount = 0
 	flags_round_type = MODE_NEW_SPAWN
@@ -50,22 +56,34 @@
 	var/finished = 0
 	var/has_started_timer = 10 //This is a simple timer so we don't accidentally check win conditions right in post-game
 	var/randomovertime = 0 //This is a simple timer so we can add some random time to the game mode.
+/* RUCM CHANGE
 	var/spawn_next_wave = 12 MINUTES //Spawn first batch at ~12 minutes
 	var/last_wave_time = 0 // Stores the time the last wave (wave 15) started
+*/
 	var/xeno_wave = 1 //Which wave is it
 
+/* RUCM CHANGE
 	var/wave_ticks_passed = 0 //Timer for xeno waves
+*/
 
 	var/list/players = list()
 
 	var/list/turf/xeno_spawns = list()
 	var/list/turf/supply_spawns = list()
 
+/* RUCM CHANGE
 	//Who to spawn and how often which caste spawns
 		//The more entires with same path, the more chances there are to pick it
 			//This will get populated with spawn_xenos() proc
 	var/list/spawnxeno = list()
 	var/list/xeno_pool = list()
+*/
+//RUCM START
+	// Keep the wave number with each queued group, including when the server is at capacity.
+	var/list/wo_ai_groups = list()
+	var/wo_ai_running = FALSE
+	var/list/wo_transfers = list()
+//RUCM END
 
 	var/next_supply = 1 MINUTES //At which wave does the next supply drop come?
 
@@ -73,7 +91,9 @@
 	var/lobby_time = 0 //Lobby time does not count for marine 1h win condition
 
 	var/map_locale = 0 // 0 is Jungle Whiskey Outpost, 1 is Big Red Whiskey Outpost, 2 is Ice Colony Whiskey Outpost, 3 is space
+/* RUCM CHANGE
 	var/spawn_next_wo_wave = FALSE
+*/
 
 	var/list/whiskey_outpost_waves = list()
 
@@ -85,11 +105,13 @@
 
 	taskbar_icon = 'icons/taskbar/gml_wo.png'
 
+/* RUCM CHANGE
 /datum/game_mode/whiskey_outpost/New()
 	. = ..()
 	required_players = CONFIG_GET(number/whiskey_required_players)
 	if(!isnull(required_ready_players))
 		required_ready_players = min(required_ready_players, required_players) // Don't ever require more ready than voting
+*/
 
 /datum/game_mode/whiskey_outpost/get_roles_list()
 	return GLOB.ROLES_WO
@@ -121,6 +143,10 @@
 	update_controllers()
 	initialize_post_marine_gear_list()
 	lobby_time = world.time
+//RUCM START
+	wo_next_wave = lobby_time + WO_AI_PREPARATION
+	RegisterSignal(SSdcs, COMSIG_GLOB_MARINE_DEATH, PROC_REF(wo_record_death))
+//RUCM END
 
 	CONFIG_SET(flag/remove_gun_restrictions, TRUE)
 	sleep(10)
@@ -136,7 +162,12 @@
 	switch(map_locale) //Switching it up.
 		if(0)
 			marine_announcement("This is Captain Hans Naiche, commander of the 3rd Battalion 'Dust Raiders' forces here on LV-624. In our attempts to establish a base on this planet, several of our patrols were wiped out by hostile creatures. We're setting up a distress call, but we need you to hold [SSmapping.configs[GROUND_MAP].map_name] in order for our engineers to set up the relay. We're prepping several M402 mortar units to provide fire support. If they overrun your position, we will be wiped out with no way to call for help. Hold the line or we all die.", "Captain Naiche, 3rd Battalion Command, LV-624 Garrison")
+/* RUCM CHANGE
 	addtimer(CALLBACK(src, PROC_REF(story_announce), 0), 3 MINUTES)
+*/
+//RUCM START
+	addtimer(CALLBACK(src, PROC_REF(story_announce), 0), 2 MINUTES)
+//RUCM END
 	return ..()
 
 /datum/game_mode/whiskey_outpost/proc/story_announce(time)
@@ -148,8 +179,14 @@
 		if(2)
 			marine_announcement("Captain Naiche here. We've tracked the bulk of enemy forces on the move and [SSmapping.configs[GROUND_MAP].map_name] is likely to be hit before they reach the base. We need you to hold them off while we finish sending the distress call. Expect incoming within a few minutes. Godspeed, [SSmapping.configs[GROUND_MAP].map_name].", "Captain Naiche, 3rd Battalion Command, LV-624 Garrison")
 
+/* RUCM CHANGE
 	if(time <= 2)
 		addtimer(CALLBACK(src, PROC_REF(story_announce), time+1), 3 MINUTES)
+*/
+//RUCM START
+	if(time < 2)
+		addtimer(CALLBACK(src, PROC_REF(story_announce), time+1), 2 MINUTES)
+//RUCM END
 
 /datum/game_mode/whiskey_outpost/proc/update_controllers()
 	//Update controllers while we're on this mode
@@ -169,6 +206,7 @@
 	. = ..()
 	checkwin_counter++
 	ticks_passed++
+/* RUCM CHANGE
 	wave_ticks_passed++
 
 	if(wave_ticks_passed >= (spawn_next_wave/(delta_time SECONDS)))
@@ -176,6 +214,10 @@
 		spawn_next_wo_wave = TRUE
 
 	if(spawn_next_wo_wave)
+*/
+//RUCM START
+	if(!finished && wo_wave_due())
+//RUCM END
 		spawn_next_xeno_wave()
 
 	if(has_started_timer > 0) //Initial countdown, just to be safe, so that everyone has a chance to spawn before we check anything.
@@ -186,24 +228,45 @@
 		next_supply += 2 MINUTES
 
 	if(checkwin_counter >= 10) //Only check win conditions every 10 ticks.
+/* RUCM CHANGE
 		if(xeno_wave == WO_MAX_WAVE && last_wave_time == 0)
 			last_wave_time = world.time
 		if(!finished && GLOB.round_should_check_for_win && last_wave_time != 0)
+*/
+//RUCM START
+		if(!finished && GLOB.round_should_check_for_win && has_started_timer <= 0)
+//RUCM END
 			check_win()
 		checkwin_counter = 0
 	return 0
 
 /datum/game_mode/whiskey_outpost/proc/spawn_next_xeno_wave()
+/* RUCM CHANGE
 	spawn_next_wo_wave = FALSE
+*/
 	var/wave = pick(whiskey_outpost_waves[xeno_wave])
 	spawn_whiskey_outpost_xenos(wave)
 	announce_xeno_wave(wave)
+/* RUCM CHANGE
 	announce_dchat("A new xenomorph wave is available, use the Join as Xeno verb to take one of them.")
+*/
+//RUCM START
+	// Notify ghosts when the first bot actually spawns.
+//RUCM END
 	if(xeno_wave == 1)
 		xeno_announcement("It is time, dear Queen. Release the hive!", XENO_HIVE_NORMAL, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 	if(xeno_wave == 7)
 		//Wave when Marines get reinforcements!
+/* RUCM CHANGE
 		get_specific_call(/datum/emergency_call/wo, FALSE, TRUE) // "Marine Reinforcements (Squad)"
+*/
+//RUCM START
+		// Whiskey Outpost uses ground reinforcement landmarks and has no Almayer.
+		var/datum/emergency_call/wo/reinforcements = new
+		reinforcements.shuttle_id = ""
+		reinforcements.ert_message = "Whiskey Outpost needs marine reinforcements. Volunteer within 30 seconds"
+		reinforcements.activate(TRUE, FALSE)
+//RUCM END
 	if(xeno_wave == 14)
 		xeno_announcement("We sense that they are sending signals for help, we have little time left. We have granted you vision of all humans in the area, slaughter them all!", XENO_HIVE_NORMAL, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 		var/datum/hive_status/main_hive = GLOB.hive_datum[XENO_HIVE_NORMAL]
@@ -229,7 +292,12 @@
 
 	if(num_humans == 0)
 		finished = WO_XENOS_WON
+/* RUCM CHANGE
 	else if(world.time > last_wave_time + 15 MINUTES) // Around 1:12 hh:mm
+*/
+//RUCM START
+	else if(world.time >= lobby_time + WO_AI_DURATION)
+//RUCM END
 		finished = WO_MARINES_WON
 
 /datum/game_mode/whiskey_outpost/proc/disablejoining()
