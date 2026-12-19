@@ -159,6 +159,18 @@ I hope it's easier to tell what the heck this proc is even doing, unlike previou
 	unassigned_players = shuffle(unassigned_players, 1) //Shuffle the players.
 
 
+	// RUCM START
+	if(istype(G, /datum/game_mode/colonialmarines))
+		// Keep the original squad population estimate before either role assignment pass.
+		var/estimated_xenos = max(1, GLOB.readied_players * INITIAL_XENO_TO_MARINE_RATIO)
+		var/estimated_survivors = clamp(GLOB.readied_players / 10, 2, 8)
+		var/estimated_marines = length(GLOB.player_list) - estimated_xenos - estimated_survivors
+		for(var/datum/squad/marine/target_squad in squads)
+			if(!isnull(target_squad.active_at) && target_squad.active_at > estimated_marines)
+				target_squad.roundstart = FALSE
+				target_squad.usable = FALSE
+	// RUCM END
+
 	// How many positions do we open based on total pop
 	for(var/i in roles_by_name)
 		var/datum/job/J = roles_by_name[i]
