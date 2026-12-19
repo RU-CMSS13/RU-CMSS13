@@ -11,8 +11,14 @@
 /datum/game_mode/whiskey_outpost
 	name = GAMEMODE_WHISKEY_OUTPOST
 	config_tag = GAMEMODE_WHISKEY_OUTPOST
+/* RUCM CHANGE
 	required_players = 120 // Ultimately controlled by /datum/config_entry/number/whiskey_required_players
 	required_ready_players = 60
+*/
+//RUCM START
+	required_players = 0
+	required_ready_players = 0
+//RUCM END
 	xeno_bypass_timer = 1
 	static_comms_amount = 0
 	flags_round_type = MODE_NEW_SPAWN
@@ -99,11 +105,13 @@
 
 	taskbar_icon = 'icons/taskbar/gml_wo.png'
 
+/* RUCM CHANGE
 /datum/game_mode/whiskey_outpost/New()
 	. = ..()
 	required_players = CONFIG_GET(number/whiskey_required_players)
 	if(!isnull(required_ready_players))
 		required_ready_players = min(required_ready_players, required_players) // Don't ever require more ready than voting
+*/
 
 /datum/game_mode/whiskey_outpost/get_roles_list()
 	return GLOB.ROLES_WO
