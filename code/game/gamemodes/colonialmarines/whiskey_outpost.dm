@@ -145,6 +145,7 @@
 	lobby_time = world.time
 //RUCM START
 	wo_next_wave = lobby_time + WO_AI_PREPARATION
+	RegisterSignal(SSdcs, COMSIG_GLOB_MARINE_DEATH, PROC_REF(wo_record_death))
 //RUCM END
 
 	CONFIG_SET(flag/remove_gun_restrictions, TRUE)
@@ -256,7 +257,16 @@
 		xeno_announcement("It is time, dear Queen. Release the hive!", XENO_HIVE_NORMAL, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 	if(xeno_wave == 7)
 		//Wave when Marines get reinforcements!
+/* RUCM CHANGE
 		get_specific_call(/datum/emergency_call/wo, FALSE, TRUE) // "Marine Reinforcements (Squad)"
+*/
+//RUCM START
+		// Whiskey Outpost uses ground reinforcement landmarks and has no Almayer.
+		var/datum/emergency_call/wo/reinforcements = new
+		reinforcements.shuttle_id = ""
+		reinforcements.ert_message = "Whiskey Outpost needs marine reinforcements. Volunteer within 30 seconds"
+		reinforcements.activate(TRUE, FALSE)
+//RUCM END
 	if(xeno_wave == 14)
 		xeno_announcement("We sense that they are sending signals for help, we have little time left. We have granted you vision of all humans in the area, slaughter them all!", XENO_HIVE_NORMAL, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 		var/datum/hive_status/main_hive = GLOB.hive_datum[XENO_HIVE_NORMAL]

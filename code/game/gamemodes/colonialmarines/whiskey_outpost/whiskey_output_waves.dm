@@ -27,18 +27,14 @@
 //RUCM END
 /* RUCM CHANGE
 	spawn_next_wave = wave_data.wave_delay
-*/
 
 	if(wave_data.wave_number == 1)
-/* RUCM CHANGE
 		call(/datum/game_mode/whiskey_outpost/proc/disablejoining)()
 
 	while(xenos_to_spawn-- > 0)
 		xeno_pool += pick(wave_data.wave_castes) // Adds the wave's xenos to the current pool
 */
 //RUCM START
-		disablejoining()
-
 	if(!length(xeno_spawns) || !length(wave_data.wave_castes))
 		message_admins("Whiskey Outpost wave [xeno_wave] has no spawn points or castes.")
 		return

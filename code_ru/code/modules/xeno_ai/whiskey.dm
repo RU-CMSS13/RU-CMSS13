@@ -1,4 +1,5 @@
 /datum/game_mode/whiskey_outpost
+	var/list/wo_dead_players = list()
 	var/wo_next_wave = 0
 	var/wo_wave_total = 0
 	var/list/wo_wave_members = list()
@@ -7,15 +8,37 @@
 	var/list/wo_role_counts = list(0, 0, 0, 0)
 	var/wo_main_lane = 2
 
+/// Record the account even if the marine disconnected or ghosted before death.
+/datum/game_mode/whiskey_outpost/proc/wo_record_death(datum/source, mob/living/carbon/human/marine, gibbed)
+	SIGNAL_HANDLER
+	var/turf/location = get_turf(marine)
+	if(SSticker.mode != src || !ishuman(marine) || !location || !is_ground_level(location.z))
+		return
+	var/account = marine.persistent_ckey || marine.ckey
+	if(account)
+		wo_dead_players[account] = TRUE
+
+/datum/game_mode/whiskey_outpost/proc/wo_can_latejoin(mob/new_player/player)
+	return !finished && !round_finished && world.time < lobby_time + WO_AI_DURATION && player?.ckey && !wo_dead_players[player.ckey]
+
 /// Interpolate between the 3, 15 and 30 marine presets. The guns remain even on an empty front.
 /datum/game_mode/whiskey_outpost/proc/wo_wave_size(wave, marines)
-	var/static/list/small = list(15, 20, 25, 30, 35, 40, 15, 45, 45, 45, 50, 50, 50, 65, 70)
-	var/static/list/medium = list(18, 24, 30, 35, 40, 45, 20, 50, 50, 50, 60, 60, 60, 75, 85)
-	var/static/list/large = list(22, 28, 35, 40, 45, 50, 25, 60, 60, 60, 70, 70, 70, 90, 100)
+	var/static/list/small = list(10, 13, 16, 19, 22, 24, 8, 26, 26, 26, 28, 28, 28, 34, 32)
+	var/static/list/medium = list(13, 17, 21, 25, 29, 33, 12, 36, 36, 36, 40, 40, 40, 50, 48)
+	var/static/list/large = list(16, 21, 26, 31, 36, 41, 16, 46, 46, 46, 52, 52, 52, 65, 62)
 	marines = clamp(marines, 3, 30)
+	var/size
 	if(marines <= 15)
-		return round(small[wave] + (medium[wave] - small[wave]) * (marines - 3) / 12, 1)
-	return round(medium[wave] + (large[wave] - medium[wave]) * (marines - 15) / 15, 1)
+		size = round(small[wave] + (medium[wave] - small[wave]) * (marines - 3) / 12, 1)
+	else
+		size = round(medium[wave] + (large[wave] - medium[wave]) * (marines - 15) / 15, 1)
+
+	// A few stragglers never delay the next assault. Count pending spawns as well.
+	var/pressure = count_xenos()
+	for(var/list/group as anything in wo_ai_groups)
+		pressure += group[WO_AI_GROUP_LEFT]
+	var/reinforcements = clamp(ceil(size * 1.5) - pressure, ceil(size / 3), size)
+	return clamp(SSxeno_ai.max_active_bots - pressure, 0, reinforcements)
 
 /datum/game_mode/whiskey_outpost/proc/wo_wave_interval(wave)
 	switch(wave)
@@ -41,6 +64,8 @@
 			remaining++
 			if(remaining >= wo_wave_total * WO_AI_REMAINING_FRACTION)
 				return FALSE
+	if(count_xenos() >= wo_wave_total * WO_AI_REMAINING_FRACTION)
+		return FALSE
 	wo_next_wave = world.time + WO_AI_EARLY_DELAY
 	return FALSE
 
