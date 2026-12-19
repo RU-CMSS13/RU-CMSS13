@@ -1216,7 +1216,12 @@
 
 /mob/living/carbon/xenomorph/resist_fire()
 	adjust_fire_stacks(XENO_FIRE_RESIST_AMOUNT, min_stacks = 0)
-	apply_effect(4, WEAKEN)
+	//RUCM START
+	// apply_effect(4, WEAKEN)
+	var/datum/techtree/xeno_tree = GET_TREE(TREE_XENO)
+	var/datum/tech/xeno/fireres/fire_resistance = xeno_tree?.get_unlocked_node(/datum/tech/xeno/fireres)
+	apply_effect(fire_resistance && hivenumber == fire_resistance.hivenumber ? fire_resistance.resist_weaken_time : 4, WEAKEN)
+	//RUCM END
 	visible_message(SPAN_DANGER("[src] rolls on the floor, trying to put themselves out!"),
 		SPAN_NOTICE("You stop, drop, and roll!"), null, 5)
 
