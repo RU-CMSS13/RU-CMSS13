@@ -98,7 +98,12 @@
 	var/list/whiskey_outpost_waves = list()
 
 	hardcore = TRUE
+/* RUCM CHANGE
 	starting_round_modifiers = list(/datum/gamemode_modifier/permadeath, /datum/gamemode_modifier/more_crit, /datum/gamemode_modifier/disable_wj_spawns)
+*/
+//RUCM START
+	starting_round_modifiers = list(/datum/gamemode_modifier/more_crit, /datum/gamemode_modifier/disable_wj_spawns)
+//RUCM END
 
 	votable = TRUE
 	vote_cycle = 65 // approx. once every 5 days, if it wins the vote

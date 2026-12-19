@@ -16,8 +16,15 @@
 	AddElement(/datum/element/strippable, GLOB.strippable_human_items, TYPE_PROC_REF(/mob/living/carbon/human, should_strip))
 	. = ..()
 
+/* RUCM CHANGE
 	if(SSticker?.mode?.hardcore)
 		hardcore = TRUE //For WO disposing of corpses
+*/
+//RUCM START
+	// Whiskey keeps hardcore xenomorph rules, but medics need intact human bodies.
+	if(SSticker?.mode?.hardcore && !istype(SSticker.mode, /datum/game_mode/whiskey_outpost))
+		hardcore = TRUE
+//RUCM END
 
 	if(MODE_HAS_MODIFIER(/datum/gamemode_modifier/more_crit))
 		health_threshold_dead = -150
