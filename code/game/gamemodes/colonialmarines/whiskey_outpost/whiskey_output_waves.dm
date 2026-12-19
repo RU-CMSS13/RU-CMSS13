@@ -19,22 +19,15 @@
 		xenos_to_spawn = wave_data.number_of_xenos * WO_SPAWN_MULTIPLIER
 */
 //RUCM START
-	// Account for the fixed gun emplacements even when only a few marines join.
-	var/defenders = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)), WO_AI_MIN_DEFENDERS)
-	if(wave_data.wave_type == WO_SCALED_WAVE)
-		xenos_to_spawn = ceil(defenders * wave_data.scaling_factor) + 1
-	else if(wave_data.wave_number == 7)
-		// Keep the reinforcement wave short.
-		xenos_to_spawn = min(wave_data.number_of_xenos, ceil(defenders / 4) + 1)
-	else
-		// Scale the final waves together to preserve the relative size of each variant.
-		xenos_to_spawn = ceil(wave_data.number_of_xenos * min(defenders + 2, 30) / 30)
-	xenos_to_spawn++
-	if(xeno_wave > 1)
-		xenos_to_spawn = round(xenos_to_spawn * WO_AI_WAVE_MULTIPLIER)
+	xenos_to_spawn = wo_wave_size(xeno_wave, count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)))
+	wo_next_wave = world.time + wo_wave_interval(xeno_wave)
+	wo_wave_members.Cut()
+	wo_main_lane = pick(2, 3)
+	wo_wave_total = xenos_to_spawn
 //RUCM END
-
+/* RUCM CHANGE
 	spawn_next_wave = wave_data.wave_delay
+*/
 
 	if(wave_data.wave_number == 1)
 /* RUCM CHANGE
@@ -80,12 +73,21 @@
 		var/mob/living/carbon/xenomorph/alien = spawn_ai_xeno(spot, caste_name)
 		if(!alien)
 			continue
+		// Keep hardcore death rules and late-wave bonuses without cutting early caste HP.
+		var/base_health = alien.maxHealth
 		alien.nocrit(wave_id)
+		if(alien.maxHealth < base_health)
+			alien.maxHealth = base_health
+			alien.health = base_health
+		// The tail identifies the newest group even when wave 15 repeats.
+		if(length(wo_ai_groups) == 1)
+			wo_wave_members += alien
 		var/datum/xeno_ai_brain/xeno/brain = alien.server_xeno_ai
 		// Only wave bots seek distant defenders from the southern edge of the map.
 		brain.ai_range = max(world.maxx, world.maxy)
 		brain.path_budget = WO_AI_PATH_LIMIT
 		brain.wave_mode = src
+		brain.wave_role = wo_role(alien)
 		if(!group[WO_AI_GROUP_ANNOUNCED])
 			group[WO_AI_GROUP_ANNOUNCED] = TRUE
 			announce_dchat("Whiskey Outpost wave [wave_id] has arrived. Use Join as Xeno to take control of a living AI xenomorph.")

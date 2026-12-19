@@ -41,6 +41,8 @@
 	cleanup_skips = list()
 
 /datum/xeno_ai_brain/xeno/Destroy()
+	if(wave_mode && actor && actor.stat == DEAD)
+		record_wave_loss()
 	release_lane()
 	turret_target = null
 	wave_mode = null
@@ -166,7 +168,13 @@
 	var/mob/living/carbon/xenomorph/xeno = actor
 	next_strike = world.time + 0.5 SECONDS
 	xeno.face_atom(target)
+	var/obj/structure/obstacle = target
+	var/old_health
+	if(wave_mode && istype(obstacle))
+		old_health = obstacle.health
 	xeno.UnarmedAttack(target, TRUE, list())
+	if(!QDELETED(src) && wave_mode && !isnull(old_health) && (QDELETED(obstacle) || obstacle.health < old_health))
+		wave_made_progress()
 
 /datum/xeno_ai_brain/xeno/handle_obstacle(atom/blocker)
 	if(istype(blocker, /obj/structure/mineral_door/resin))
@@ -513,6 +521,12 @@
 	if(follow_pve_order())
 		drop_hive_job()
 		return
+	if(wave_mode && !assignment && !isfacehugger(actor))
+		check_wave_stall()
+		if(world.time >= ignore_distractions_until)
+			try_wave_breach()
+			if(!can_control() || using_ability || actor.launch_metadata || actor.action_busy || world.time < next_strike)
+				return
 	if(!assignment && istype(SSticker.mode, /datum/game_mode/whiskey_outpost) && attack_wo_turret())
 		return
 	if(wave_mode && !assignment && !isfacehugger(actor))
