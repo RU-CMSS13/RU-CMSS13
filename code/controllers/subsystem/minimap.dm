@@ -479,7 +479,6 @@ SUBSYSTEM_DEF(minimaps)
 
 /**
  * Adds an atom we want to track with blips to the subsystem. Be sure to remove first if there potentially already is one.
- * Adds an atom we want to track with blips to the subsystem. Be sure to remove first if there potentially already is one.
  * Arguments:
  * * target: atom we want to track
  * * hud_flags: tracked HUDs we want this atom to be displayed on
@@ -498,7 +497,7 @@ SUBSYSTEM_DEF(minimaps)
 		for(var/datum/callback/callback as anything in LAZYACCESS(earlyadds, "[target_turf.z]"))
 			if(callback.arguments[1] == target)
 				return
-		LAZYADDASSOCLIST(earlyadds, z, CALLBACK(src, PROC_REF(add_marker), target, hud_flags, blip, image_x, image_y, is_label))
+		LAZYADDASSOCLIST(earlyadds, "[target_turf.z]", CALLBACK(src, PROC_REF(add_marker), target, hud_flags, blip, image_x, image_y, is_label))
 		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(remove_earlyadd), override = TRUE) //Override required for late z-level loading to prevent hard dels where an atom is initiated during z load, but is qdel'd before it finishes
 		return
 
@@ -548,18 +547,11 @@ SUBSYSTEM_DEF(minimaps)
 	var/datum/hud_displays/new_z_map = minimaps_by_z["[newz]"]
 	var/datum/hud_displays/old_z_map = minimaps_by_z["[oldz]"]
 
-
-	var/image/blip = images_by_source[source]
-	if(!blip)
-		CRASH("Blip for [source] is lost (transition from [oldz] to [newz])!")
-
-	blip.minimap_on_move(source)
-
-	var/datum/hud_displays/new_z_map = minimaps_by_z["[newz]"]
-	var/datum/hud_displays/old_z_map = minimaps_by_z["[oldz]"]
-
 	// Assumption: Never would a label be attached to a moveable atom
 	for(var/flag in GLOB.all_minimap_flags)
+		if(!old_z_map?.images_assoc["[flag]"][source])
+			continue
+
 		// todo maybe make update_targets also sort by zlevel?
 		for(var/datum/minimap_updater/updater as anything in update_targets["[flag]"])
 			if(updater.ztarget == oldz)
@@ -570,9 +562,8 @@ SUBSYSTEM_DEF(minimaps)
 		if(new_z_map)
 			new_z_map.images_assoc["[flag]"][source] = blip
 			new_z_map.images_raw["[flag]"] += blip
-		if(old_z_map)
-			old_z_map.images_assoc["[flag]"] -= source
-			old_z_map.images_raw["[flag]"] -= blip
+		old_z_map.images_assoc["[flag]"] -= source
+		old_z_map.images_raw["[flag]"] -= blip
 
 /**
  * Updates overlay position on the map when an atom moves, even when inside another atom (1 depth)
@@ -590,12 +581,11 @@ SUBSYSTEM_DEF(minimaps)
 		pixel_y = MINIMAP_PIXEL_FROM_WORLD(source.y) + minimap.y_offset
 		return
 
+	// Inside some other atom handling (first call or on_z_change)
 	var/atom/movable/movable_loc = source.loc
-	source.override_minimap_tracking()
+	if(oldloc) // Edgecase for on_z_change calling us: We should already be registered because its moving the owner again when we're registered to the container already
+		RegisterSignal(movable_loc, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/image, minimap_on_move))
 	var/datum/hud_displays/minimap = SSminimaps.minimaps_by_z["[movable_loc.z]"]
-	if(minimap)
-		pixel_x = MINIMAP_PIXEL_FROM_WORLD(movable_loc.x) + minimap.x_offset
-		pixel_y = MINIMAP_PIXEL_FROM_WORLD(movable_loc.y) + minimap.y_offset
 	if(minimap)
 		pixel_x = MINIMAP_PIXEL_FROM_WORLD(movable_loc.x) + minimap.x_offset
 		pixel_y = MINIMAP_PIXEL_FROM_WORLD(movable_loc.y) + minimap.y_offset
@@ -1190,22 +1180,22 @@ SUBSYSTEM_DEF(minimaps)
 		clear_locator_override()
 	else
 		UnregisterSignal(tracking, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED))
+		locator.UnregisterSignal(tracking, COMSIG_MOVABLE_MOVED)
 
-	if(QDELETED(new_track))
+	var/turf/new_turf = get_turf(new_track)
+	if(!new_turf || QDELETED(new_track))
 		return
 
 	if(new_track != owner)
 		locator_override = new_track
 		RegisterSignal(new_track, COMSIG_PARENT_QDELETING, TYPE_PROC_REF(/datum/action/minimap, clear_locator_override))
-		if(owner.loc == new_track)
-			RegisterSignal(new_track, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/action/minimap, on_exit_check))
+		RegisterSignal(owner, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/action/minimap, on_exit_check))
 
 	RegisterSignal(new_track, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
 	var/turf/old_turf = get_turf(tracking)
-	if(old_turf?.z != new_track.z)
-		on_owner_z_change(new_track, old_turf?.z, new_track.z)
-
-	if(minimap_displayed)
+	if(old_turf?.z != new_turf.z)
+		on_owner_z_change(new_track, old_turf?.z, new_turf.z)
+	else if(minimap_displayed)
 		locator.RegisterSignal(new_track, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
 		locator.link_locator(map, new_track)
 		locator.update(new_track)
@@ -1220,16 +1210,18 @@ SUBSYSTEM_DEF(minimaps)
 	SIGNAL_HANDLER
 	if(!locator_override)
 		return
+	locator.UnregisterSignal(locator_override, COMSIG_MOVABLE_MOVED)
 	UnregisterSignal(locator_override, list(COMSIG_PARENT_QDELETING, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED))
 	if(!QDELETED(owner))
 		RegisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
 		var/turf/owner_turf = get_turf(owner)
-		if(owner_turf.z != locator_override.z)
-			on_owner_z_change(owner, locator_override.z, owner_turf.z)
-	if(minimap_displayed)
-		locator.RegisterSignal(owner, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
-		locator.link_locator(map, owner)
-		locator.update(owner)
+		var/turf/locator_turf = get_turf(locator_override)
+		if(owner_turf.z != locator_turf.z)
+			on_owner_z_change(owner, locator_turf.z, owner_turf.z)
+		else if(minimap_displayed)
+			locator.RegisterSignal(owner, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
+			locator.link_locator(map, owner)
+			locator.update(owner)
 	locator_override = null
 
 /datum/action/minimap/give_to(mob/mob)
