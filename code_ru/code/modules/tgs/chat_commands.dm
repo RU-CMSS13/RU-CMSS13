@@ -6,7 +6,9 @@
 
 /datum/tgs_chat_command/tgscheck/Run(datum/tgs_chat_user/sender, params)
 	var/status_tag = CONFIG_GET(string/tgs_status_channel)
-	if(!status_tag || !tgs_channel_has_tag(sender?.channel, status_tag))
+	if(!tgs_channel_has_tag(sender?.channel, status_tag) || tgs_channel_has_tag(sender?.channel, CONFIG_GET(string/new_round_alert_channel)))
+		return
+	if(istext(params) && length(trim(params)))
 		return
 	if(world.time < next_check_at)
 		return

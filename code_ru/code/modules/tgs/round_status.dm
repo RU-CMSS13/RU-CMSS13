@@ -1,4 +1,3 @@
-/// Match a configured TGS DMAPI tag, never a private message channel.
 /proc/tgs_channel_has_tag(datum/tgs_chat_channel/channel, tag)
 	if(!channel || channel.is_private_channel || !tag || !channel.custom_tag)
 		return FALSE
@@ -7,42 +6,36 @@
 			return TRUE
 	return FALSE
 
-/// Format public server information without exposing an unconfigured origin address.
 /proc/tgs_round_status_text(include_links = TRUE)
-	var/round_id = GLOB.round_id || "Unknown"
-	var/datum/map_config/ground_map
-	var/datum/map_config/ship_map
-	if(length(SSmapping?.configs))
-		ground_map = SSmapping.configs[GROUND_MAP]
-		ship_map = SSmapping.configs[SHIP_MAP]
+	if(!SSmapping?.configs || !SSticker)
+		return "Server initializing."
+	var/datum/world_topic/status/query = new
+	query.Run(list())
+	var/list/info = query.data
+	if(query.statuscode != 200 || !islist(info))
+		return "Status unavailable."
 
-	var/mode_name = GLOB.master_mode || "Unknown"
 	var/round_status = "Starting"
-	if(SSticker)
-		switch(SSticker.current_state)
-			if(GAME_STATE_PREGAME)
-				round_status = "Lobby"
-			if(GAME_STATE_SETTING_UP)
-				round_status = "Starting"
-			if(GAME_STATE_PLAYING)
-				round_status = "Active"
-			if(GAME_STATE_FINISHED)
-				round_status = "Finishing"
-		if(SSticker.HasRoundStarted() && SSticker.mode)
-			mode_name = SSticker.mode.name
+	switch(info["gamestate"])
+		if(GAME_STATE_PREGAME)
+			round_status = "Lobby"
+		if(GAME_STATE_PLAYING)
+			round_status = "Active"
+		if(GAME_STATE_FINISHED)
+			round_status = "Finishing"
 
-	// As in TGMC, round time includes the lobby and is measured from world startup.
-	var/hours = floor(world.time / (1 HOURS))
-	var/minutes = floor(world.time / (1 MINUTES)) % 60
+	var/duration = max(0, info["round_duration"])
+	var/hours = floor(duration / (1 HOURS))
+	var/minutes = floor(duration / (1 MINUTES)) % 60
 	var/round_time = "[hours < 10 ? "0" : ""][hours]:[minutes < 10 ? "0" : ""][minutes]"
-	var/message = "Round ID: [round_id] | Round Time: [round_time] | Players: [length(GLOB.clients)]"
-	message += " | Ground Map: [ground_map?.map_name || "Loading..."] | Ship Map: [ship_map?.map_name || "Loading..."]"
-	message += " | Mode: [mode_name] | Round Status: [round_status]"
+	var/datum/map_config/ship_map = SSmapping.configs[SHIP_MAP]
+	var/message = "Round ID: [info["round_id"] || "Unknown"] | Round Time: [round_time] | Players: [info["players"]]"
+	message += " | Ground Map: [info["map_name"]] | Ship Map: [ship_map?.map_name || "Loading..."]"
+	message += " | Mode: [info["mode"] || "Unknown"] | Round Status: [round_status]"
 	if(include_links)
 		message += "\nConnection links:\n[tgs_public_connection_links()]"
 	return message
 
-/// Use explicitly configured public URLs; SERVER is the fallback if configured.
 /proc/tgs_public_connection_links(max_length = 1300)
 	var/list/addresses = CONFIG_GET(keyed_list/public_address)
 	var/list/lines = list()
@@ -54,7 +47,6 @@
 		if(findtext(address, "byond://") != 1 && findtext(address, "https://") != 1 && findtext(address, "http://") != 1)
 			address = "byond://[address]"
 		var/line = address
-		// Leave room for the round information and role mention in Discord messages.
 		if(total_length + length_char(line) + 1 > max_length)
 			continue
 		lines += line
@@ -63,14 +55,13 @@
 		return lines.Join("\n")
 
 	var/server = CONFIG_GET(string/server)
-	if(server)
+	if(server && !findtext(server, "@"))
 		if(findtext(server, "byond://") != 1 && findtext(server, "https://") != 1 && findtext(server, "http://") != 1)
 			server = "byond://[server]"
 		if(length_char(server) <= max_length)
 			return server
 	return "Not configured."
 
-/// Discord snowflakes must remain strings to avoid numeric precision loss.
 /proc/tgs_valid_role_id(role_id)
 	if(!istext(role_id) || length(role_id) < 17 || length(role_id) > 20)
 		return FALSE
@@ -80,63 +71,55 @@
 			return FALSE
 	return TRUE
 
-/// Store the launch kind for this world; static state is local to the current world.
-/proc/tgs_capture_launch_kind(capture = TRUE)
-	var/static/round_reboot = FALSE
-	if(capture && world.TgsAvailable() && fexists(RUCM_TGS_ROUND_REBOOT_MARKER))
-		var/marker = trim(file2text(RUCM_TGS_ROUND_REBOOT_MARKER))
-		if(!fdel(RUCM_TGS_ROUND_REBOOT_MARKER))
-			log_world("TGS: Unable to consume the round reboot marker; treating this as a fresh launch.")
-			return FALSE
-		var/previous_time = text2num(marker)
-		var/current_time = text2num(rustg_unix_timestamp())
-		if(isnum(previous_time) && previous_time > 0 && isnum(current_time))
-			var/age = current_time - previous_time
-			round_reboot = age >= 0 && age <= RUCM_TGS_ROUND_REBOOT_MARKER_MAX_AGE
-	return round_reboot
-
-/// Write a one-shot marker only for an ordinary game-initiated round reboot.
-/// Explicit TGS shutdown/restart requests must not carry a round marker forward.
-/proc/tgs_prepare_round_reboot()
-	if(fexists(RUCM_TGS_ROUND_REBOOT_MARKER) && !fdel(RUCM_TGS_ROUND_REBOOT_MARKER))
-		log_world("TGS: Unable to clear the previous round reboot marker.")
-		return
-	// This build uses DMAPI v5 with TGS 6.x. Read its current reboot mode without modifying it.
-	var/datum/tgs_api/v5/api = GLOB.tgs
-	if(!istype(api) || api.reboot_mode != TGS_REBOOT_MODE_NORMAL)
-		return
-	if(!text2file(rustg_unix_timestamp(), RUCM_TGS_ROUND_REBOOT_MARKER))
-		log_world("TGS: Unable to persist the round reboot marker.")
-
-/// Announce a new round once per world, after TGS and map initialization.
 /proc/tgs_announce_new_round()
+	var/static/requested = FALSE
+	if(requested || !world.TgsAvailable() || !CONFIG_GET(string/new_round_alert_channel))
+		return
+	requested = TRUE
+	var/round_id = text2num("[GLOB.round_id]")
+	if(!SSentity_manager?.ready || !round_id || round_id < 1)
+		tgs_send_round_alert(null)
+		return
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(tgs_send_round_alert), null), RUCM_TGS_LOOKUP_TIMEOUT)
+	DB_FILTER(/datum/entity/statistic/round, DB_COMP("round_id", DB_EQUALS, round_id - 1), CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(tgs_send_round_alert)))
+
+/proc/tgs_send_round_alert(list/rounds)
 	var/static/announced = FALSE
 	if(announced || !world.TgsAvailable())
 		return
 	var/announcement_tag = CONFIG_GET(string/new_round_alert_channel)
-	if(!announcement_tag)
-		return
-	if(announcement_tag == CONFIG_GET(string/tgs_status_channel))
-		log_world("TGS: Round announcement and status channel tags must be different.")
+	var/status_tag = CONFIG_GET(string/tgs_status_channel)
+	if(!announcement_tag || announcement_tag == status_tag)
 		return
 
 	var/list/channels = list()
 	for(var/datum/tgs_chat_channel/channel in world.TgsChatChannelInfo())
-		if(tgs_channel_has_tag(channel, announcement_tag))
+		if(tgs_channel_has_tag(channel, announcement_tag) && !tgs_channel_has_tag(channel, status_tag))
 			channels += channel
 	if(!length(channels))
 		log_world("TGS: No channel matches the configured round announcement tag.")
 		return
 
-	var/is_round_reboot = tgs_capture_launch_kind(FALSE)
-	var/startup_role_ids = CONFIG_GET(string/server_start_alert_role_id)
-	var/role_ids = CONFIG_GET(string/new_round_alert_role_id)
-	// Preserve the existing behavior when no separate startup roles are configured.
-	if(!is_round_reboot && startup_role_ids)
-		role_ids = startup_role_ids
+	var/is_round_reboot = FALSE
+	if(length(rounds))
+		var/datum/entity/statistic/round/previous = rounds[1]
+		var/ended_at = previous.real_time_end
+		if(istext(ended_at))
+			ended_at = text2num(ended_at)
+		if(isnum(ended_at) && ended_at > 0)
+			var/age = world.realtime - ended_at
+			is_round_reboot = age >= 0 && age <= RUCM_TGS_ROUND_WINDOW
+
+	var/role_ids
+	if(islist(rounds))
+		role_ids = CONFIG_GET(string/new_round_alert_role_id)
+		if(!is_round_reboot && CONFIG_GET(string/server_start_alert_role_id))
+			role_ids = CONFIG_GET(string/server_start_alert_role_id)
 	var/list/mentions = list()
 	if(role_ids)
 		for(var/role_id in splittext(role_ids, ","))
+			if(length(mentions) >= 10)
+				break
 			role_id = trim(role_id)
 			if(!tgs_valid_role_id(role_id))
 				log_world("TGS: Invalid round announcement role ID; skipping.")
@@ -145,7 +128,9 @@
 	var/mention = length(mentions) ? "| [mentions.Join(" ")] |" : ""
 
 	var/message
-	if(is_round_reboot)
+	if(isnull(rounds))
+		message = tgs_round_status_text(FALSE)
+	else if(is_round_reboot)
 		message = mention ? "[mention] НОВЫЙ РАУНД" : "НОВЫЙ РАУНД"
 		message += "\n\n[tgs_round_status_text(FALSE)]"
 	else
@@ -153,14 +138,11 @@
 		message += tgs_startup_sequence_text()
 		message += "\n\nЗАПУСК"
 
-	// Keep the connection addresses inside Discord's message limit.
 	message += "\n\n[tgs_public_connection_links(min(1300, 2000 - length_char(message) - 2))]"
 
-	// Mark before sending to prevent duplicate announcements during controller recovery.
 	announced = TRUE
 	world.TgsChatBroadcast(new /datum/tgs_message_content(message), channels)
 
-/// Format the fictional startup sequence as a Discord diff code block.
 /proc/tgs_startup_sequence_text()
 	var/list/lines = list(
 		"```diff",

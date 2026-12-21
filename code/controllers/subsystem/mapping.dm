@@ -79,9 +79,6 @@ SUBSYSTEM_DEF(mapping)
 	else
 		send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/new_round_alert_role_id)]> Round started!"), CONFIG_GET(string/new_round_alert_channel))
 	*/
-	//RUCM START
-	// Round announcements are sent after TGS initialization.
-	//RUCM END
 
 	return SS_INIT_SUCCESS
 
