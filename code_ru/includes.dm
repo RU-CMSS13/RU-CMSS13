@@ -1,6 +1,5 @@
 #include "code\_globalvars\misc.dm"
 #include "code\supplyshuttle.dm"
-#include "code\controllers\configuration\entries\tgs.dm"
 #include "code\controllers\subsystem\playtime.dm"
 #include "code\controllers\subsystem\tts.dm"
 #include "code\datums\ammo.dm"
@@ -103,5 +102,3 @@
 #include "code\modules\vehicles\walker\hardpoints\reactor.dm"
 #include "code\modules\vehicles\walker\hardpoints\shield.dm"
 #include "code\modules\vehicles\walker\hardpoints\spinal.dm"
-#include "code\modules\tgs\chat_commands.dm"
-#include "code\modules\tgs\round_status.dm"

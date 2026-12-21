@@ -269,15 +269,8 @@ GLOBAL_REAL(Master, /datum/controller/master) = new
 	world.change_fps(CONFIG_GET(number/fps))
 	var/initialized_tod = REALTIMEOFDAY
 
-	/* RUCM CHANGE
 	if(tgs_prime)
 		world.TgsInitializationComplete()
-	*/
-	//RUCM START
-	if(tgs_prime)
-		world.TgsInitializationComplete()
-		tgs_announce_new_round()
-	//RUCM END
 
 	if(sleep_offline_after_initializations)
 		world.sleep_offline = TRUE

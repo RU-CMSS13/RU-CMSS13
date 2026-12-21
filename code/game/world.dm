@@ -237,9 +237,7 @@ GLOBAL_LIST_INIT(reboot_sfx, file2list("config/reboot_sfx.txt"))
 		shutdown_logging()
 
 		if(TgsAvailable())
-			/* RUCM CHANGE
 			send_tgs_restart()
-			*/
 			TgsReboot()
 			TgsEndProcess()
 		else

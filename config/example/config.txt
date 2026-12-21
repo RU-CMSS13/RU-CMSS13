@@ -95,22 +95,6 @@ GUEST_BAN
 ## set a server location for world reboot. Don't include the byond://, just give the address and port.
 #SERVER server.net:port
 
-## RUCM START
-## TGS Discord integration. Tags must match the DMAPI Tag fields in TGS Webpanel.
-## Use different channels for public commands and new round announcements.
-#TGS_STATUS_CHANNEL server-status
-#NEW_ROUND_ALERT_CHANNEL roundstart
-## Discord role IDs (comma-separated, digits only).
-## Fresh server launch roles. If unset, use the new round roles for every launch.
-#SERVER_START_ALERT_ROLE_ID 111111111111111111
-## Ordinary round reboot roles. Leave unset for round announcements without a ping.
-#NEW_ROUND_ALERT_ROLE_ID 123456789012345678,987654321098765432
-## Repeat PUBLIC_ADDRESS for each public connection. Use unique display names.
-## Accepts BYOND links, host:port, or HTTP(S) connection pages.
-#PUBLIC_ADDRESS Direct|byond://example.com:7777
-#PUBLIC_ADDRESS Relay|https://example.com/connect
-## RUCM END
-
 ## forum address
 FORUMURL https://forum.cm-ss13.com/
 

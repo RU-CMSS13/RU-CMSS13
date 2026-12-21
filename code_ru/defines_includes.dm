@@ -7,4 +7,3 @@
 #include "code\__DEFINES\synth_bracer.dm"
 #include "code\__DEFINES\xeno.dm"
 #include "code\__DEFINES\remote_fob.dm"
-#include "code\__DEFINES\tgs.dm"
