@@ -11,6 +11,7 @@ SUBSYSTEM_DEF(mapping)
 	///Name of all shuttles
 	var/list/shuttle_templates = list()
 	var/list/all_shuttle_templates = list()
+	var/list/shuttle_roof_templates = list()
 	///map_id of all tents
 	var/list/tent_type_templates = list()
 
@@ -63,6 +64,7 @@ SUBSYSTEM_DEF(mapping)
 				to_chat(world, SPAN_BOLDANNOUNCE("Unable to load next or default map config, defaulting."))
 				configs[i] = old_config
 
+	SSticker.load_mode()
 	loadWorld()
 	repopulate_sorted_areas()
 	preloadTemplates()
@@ -71,10 +73,15 @@ SUBSYSTEM_DEF(mapping)
 	initialize_reserved_level(base_transit.z_value)
 	repopulate_sorted_areas()
 
+	/* RUCM CHANGE
 	if(configs[GROUND_MAP])
 		send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/new_round_alert_role_id)]> Round restarted! Map is [configs[GROUND_MAP].map_name]"), CONFIG_GET(string/new_round_alert_channel))
 	else
 		send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/new_round_alert_role_id)]> Round started!"), CONFIG_GET(string/new_round_alert_channel))
+	*/
+	//RUCM START
+	// Round announcements are sent after TGS initialization.
+	//RUCM END
 
 	return SS_INIT_SUCCESS
 
@@ -165,7 +172,9 @@ SUBSYSTEM_DEF(mapping)
 		for (var/i in 1 to total_z)
 			traits += list(default_traits)
 	else if (total_z != length(traits))  // mismatch
-		INIT_ANNOUNCE("WARNING: [length(traits)] trait sets specified for [total_z] z-levels in [path]!")
+		var/warning = "WARNING: [length(traits)] trait sets specified for [total_z] z-levels in [path]!"
+		INIT_ANNOUNCE(warning)
+		stack_trace(warning)
 		if (total_z < length(traits))  // ignore extra traits
 			traits.Cut(total_z + 1)
 		while (total_z > length(traits))  // fall back to defaults on extra levels
@@ -224,13 +233,15 @@ SUBSYSTEM_DEF(mapping)
 	ground_start = world.maxz + 1
 
 	var/datum/map_config/ground_map = configs[GROUND_MAP]
+	if(GLOB.master_mode == GAMEMODE_FORWARD_BASE)
+		ground_map.environment_traits[ZTRAIT_FOG] = TRUE
 	INIT_ANNOUNCE("Loading [ground_map.map_name]...")
 	var/ground_base_path = "maps/"
 	if(ground_map.override_map)
 		ground_base_path = "data/"
 	Loadground(FailedZs, ground_map.map_name, ground_map.map_path, ground_map.map_file, ground_map.traits, ZTRAITS_GROUND, override_map_path = ground_base_path)
 
-	if(!ground_map.disable_ship_map)
+	if(!ground_map.disable_ship_map && !(GLOB.master_mode in list(GAMEMODE_SURVIVE, GAMEMODE_FORWARD_BASE)))
 		var/datum/map_config/ship_map = configs[SHIP_MAP]
 		var/ship_base_path = "maps/"
 		if(ship_map.override_map)
@@ -242,9 +253,11 @@ SUBSYSTEM_DEF(mapping)
 	if(trim(file2text("data/mode.txt")) == GAMEMODE_FACTION_CLASH_UPP_CM)
 		Loadship(FailedZs, "ssv_rostock", "templates/", list("ssv_rostock.dmm") , list(),ZTRAITS_MAIN_SHIP , override_map_path = "maps/")
 
+	#ifndef RUNTIME_MAP
 	var/datum/map_config/hunter_map = new
 	hunter_map.LoadConfig("maps/huntership.json", TRUE)
 	Loadship(FailedZs, hunter_map.map_name, hunter_map.map_path, hunter_map.map_file, hunter_map.traits, ZTRAITS_ADMIN, override_map_path = "maps/")
+	#endif
 
 	if(LAZYLEN(FailedZs)) //but seriously, unless the server's filesystem is messed up this will never happen
 		var/msg = "RED ALERT! The following map files failed to load: [FailedZs[1]]"
@@ -279,11 +292,14 @@ SUBSYSTEM_DEF(mapping)
 	for(var/path in paths)
 		var/list/filelist = flist(path)
 		for(var/map in filelist)
+			if(!findtext(map, ".dmm", -4))
+				continue
 			var/datum/map_template/T = new(path = "[path][map]", rename = "[map]")
 			map_templates[T.name] = T
 
 	preloadShuttleTemplates()
 	preload_tent_templates()
+	preload_shuttle_roof_templates()
 
 /proc/generateMapList(filename)
 	. = list()
@@ -324,6 +340,11 @@ SUBSYSTEM_DEF(mapping)
 		shuttle_templates[S.shuttle_id] = S
 		all_shuttle_templates[item] = S
 		map_templates[S.shuttle_id] = S
+
+/datum/controller/subsystem/mapping/proc/preload_shuttle_roof_templates()
+	for(var/template in subtypesof(/datum/map_template/shuttle_roof))
+		var/datum/map_template/shuttle_roof/new_shuttle_roof = new template()
+		shuttle_roof_templates[new_shuttle_roof.roof_id] = new_shuttle_roof
 
 /datum/controller/subsystem/mapping/proc/preload_tent_templates()
 	for(var/template in subtypesof(/datum/map_template/tent))

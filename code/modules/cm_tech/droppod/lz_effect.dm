@@ -11,6 +11,12 @@
 	name = "droppod landing-zone"
 	icon_state = "techpod_lz_marker"
 
+/obj/effect/warning/dropship_ramp
+	name = "dropship ramp warning"
+	color = "#ff0000"
+	plane = GAME_PLANE
+	flags_atom = NO_ZFALL
+
 /obj/effect/warning/alien
 	name = "alien warning"
 	color = "#a800ff"
@@ -38,3 +44,7 @@
 /obj/effect/warning/explosive/gas
 	name = "gas warning"
 	color = "#42acd6"
+
+/obj/effect/warning/yautja_leap
+	name = "leap warning"
+	color = "#0b5226"

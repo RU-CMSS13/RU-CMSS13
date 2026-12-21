@@ -11,7 +11,7 @@
 		WEAR_BACK = 'icons/mob/humans/onmob/clothing/back/guns_by_type/grenade_launchers.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/clothing/suit_storage/guns_by_type/grenade_launchers.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/grenade_launchers_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/grenade_launchers_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/grenade_launchers_righthand.dmi',
 	)
 
 	fire_sound = 'sound/weapons/armbomb.ogg'
@@ -25,20 +25,22 @@
 	internal_max_w_class = SIZE_MEDIUM //MEDIUM = M15.
 
 	aim_slowdown = SLOWDOWN_ADS_SPECIALIST
-	wield_delay = WIELD_DELAY_SLOW
+	wield_delay = WEAPON_DELAY_SLOW
 	flags_gun_features = GUN_UNUSUAL_DESIGN|GUN_SPECIALIST|GUN_WIELDED_FIRING_ONLY
 	///Can you access the storage by clicking it, put things into it, or take things out? Meant for break-actions mostly but useful for any state where you want access to be toggleable. Make sure to call cylinder.close(user) so they don't still have the screen open!
 	var/open_chamber = TRUE
 	///Does it launch its grenades in a low arc or a high? Do they strike people in their path, or fly beyond?
 	var/is_lobbing = FALSE
 	///Verboten munitions. This is a blacklist. Anything in this list isn't loadable.
-	var/disallowed_grenade_types = list(/obj/item/explosive/grenade/spawnergrenade,
-										/obj/item/explosive/grenade/alien,
-										/obj/item/explosive/grenade/nerve_gas,
-										/obj/item/explosive/grenade/incendiary/bursting_pipe,
-										/obj/item/explosive/grenade/xeno_acid_grenade,
-										/obj/item/explosive/grenade/incendiary/molotov,
-										/obj/item/explosive/grenade/flashbang)
+	var/disallowed_grenade_types = list(
+		/obj/item/explosive/grenade/spawnergrenade,
+		/obj/item/explosive/grenade/alien,
+		/obj/item/explosive/grenade/nerve_gas,
+		/obj/item/explosive/grenade/incendiary/bursting_pipe,
+		/obj/item/explosive/grenade/xeno_acid_grenade,
+		/obj/item/explosive/grenade/incendiary/molotov,
+		/obj/item/explosive/grenade/flashbang,
+	)
 	///What is this weapon permitted to fire? This is a whitelist. Anything in this list can be fired. Anything.
 	var/valid_munitions = list(/obj/item/explosive/grenade)
 
@@ -168,13 +170,12 @@
 
 
 /obj/item/weapon/gun/launcher/grenade/afterattack(atom/target, mob/user, flag) //Not actually after the attack. After click, more like.
-	if(able_to_fire(user))
-		if(get_dist(target,user) <= 2)
-			var/obj/item/explosive/grenade/nade = cylinder.contents[1]
-			if(nade.dangerous)
-				to_chat(user, SPAN_WARNING("The grenade launcher beeps a warning noise. You are too close!"))
-				return
-		fire_grenade(target,user)
+	if(get_dist(target,user) <= 2)
+		var/obj/item/explosive/grenade/nade = cylinder.contents[1]
+		if(nade.dangerous)
+			to_chat(user, SPAN_WARNING("The grenade launcher beeps a warning noise. You are too close!"))
+			return
+	fire_grenade(target,user)
 
 
 /obj/item/weapon/gun/launcher/grenade/proc/fire_grenade(atom/target, mob/user)
@@ -200,7 +201,7 @@
 			if(ishuman(user))
 				var/mob/living/carbon/human/human_user = user
 				human_user.remember_dropped_object(fired)
-				fired.fingerprintslast = key_name(user)
+				fired.fingerprintslast = user.ckey
 			pass_flags |= PASS_MOB_THRU_HUMAN|PASS_MOB_IS_OTHER|PASS_OVER
 		else
 			pass_flags |= PASS_MOB_THRU|PASS_HIGH_OVER
@@ -214,9 +215,10 @@
 	fired.forceMove(get_turf(src))
 	fired.throw_atom(target, 20, SPEED_VERY_FAST, user, null, NORMAL_LAUNCH, pass_flags)
 
+/obj/item/weapon/gun/launcher/grenade/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE)
+	return FALSE
 
-
-//Doesn't use these. Listed for reference.
+//Doesn't use these. Listed for reference. - Really should just actually write these out so it can use Autofire
 /obj/item/weapon/gun/launcher/grenade/load_into_chamber()
 	return
 /obj/item/weapon/gun/launcher/grenade/reload_into_chamber()

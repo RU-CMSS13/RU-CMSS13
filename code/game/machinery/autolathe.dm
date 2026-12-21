@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(autolathe_wire_descriptions, flatten_numeric_alist(alist(
 		/obj/item/stock_parts/matter_bin,
 		/obj/item/stock_parts/matter_bin,
 		/obj/item/stock_parts/manipulator,
-		/obj/item/stock_parts/console_screen
+		/obj/item/stock_parts/console_screen,
 	)
 
 	var/panel_open = FALSE
@@ -427,7 +427,7 @@ GLOBAL_LIST_INIT(autolathe_wire_descriptions, flatten_numeric_alist(alist(
 
 	currently_making_data = list(
 		"name" = making.name,
-		"multiplier" = multiplier
+		"multiplier" = multiplier,
 	)
 	SStgui.update_uis(src)
 
@@ -598,7 +598,7 @@ GLOBAL_LIST_INIT(autolathe_wire_descriptions, flatten_numeric_alist(alist(
 	spawn_full = TRUE
 
 /obj/structure/machinery/autolathe/armylathe/attack_hand(mob/user)
-	if(!skillcheck(user, SKILL_ENGINEER, SKILL_ENGINEER_TRAINED))
+	if(!(user.job in list(JOB_ORDNANCE_TECH,JOB_WO_ORDNANCE_TECH)))
 		to_chat(user, SPAN_WARNING("You have no idea how to operate the [name]."))
 		return FALSE
 	. = ..()

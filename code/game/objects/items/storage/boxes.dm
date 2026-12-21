@@ -69,7 +69,6 @@
 	new /obj/item/clothing/mask/breath( src )
 	new /obj/item/tank/emergency_oxygen/engi( src )
 
-
 /obj/item/storage/box/gloves
 	name = "box of latex gloves"
 	desc = "Contains white gloves."
@@ -77,7 +76,6 @@
 	item_state = "latex"
 	can_hold = list(/obj/item/clothing/gloves/latex)
 	w_class = SIZE_SMALL
-
 
 /obj/item/storage/box/gloves/fill_preset_inventory()
 	new /obj/item/clothing/gloves/latex(src)
@@ -96,14 +94,6 @@
 	can_hold = list(/obj/item/clothing/mask/surgical)
 	w_class = SIZE_SMALL
 
-/obj/item/storage/box/bloodbag
-	name = "empty box of blood bags"
-	desc = "This box can hold all kinds of blood bags."
-	icon_state = "blood"
-	item_state = "blood"
-	can_hold = list(/obj/item/reagent_container/blood/)
-	w_class = SIZE_MEDIUM
-
 /obj/item/storage/box/masks/fill_preset_inventory()
 	new /obj/item/clothing/mask/surgical(src)
 	new /obj/item/clothing/mask/surgical(src)
@@ -113,6 +103,22 @@
 	new /obj/item/clothing/mask/surgical(src)
 	new /obj/item/clothing/mask/surgical(src)
 
+/obj/item/storage/box/bloodbag
+	name = "box of blood bags"
+	desc = "This box can hold all kinds of blood bags."
+	icon_state = "blood"
+	item_state = "blood"
+	can_hold = list(/obj/item/reagent_container/blood)
+	w_class = SIZE_MEDIUM
+
+/obj/item/storage/box/bloodbag/fill_preset_inventory()
+	new /obj/item/reagent_container/blood(src)
+	new /obj/item/reagent_container/blood(src)
+	new /obj/item/reagent_container/blood(src)
+	new /obj/item/reagent_container/blood(src)
+	new /obj/item/reagent_container/blood(src)
+	new /obj/item/reagent_container/blood(src)
+	new /obj/item/reagent_container/blood(src)
 
 /obj/item/storage/box/syringes
 	name = "box of syringes"
@@ -131,7 +137,6 @@
 	new /obj/item/reagent_container/syringe(src)
 	new /obj/item/reagent_container/syringe(src)
 	new /obj/item/reagent_container/syringe(src)
-
 
 /obj/item/storage/box/beakers
 	name = "box of beakers"
@@ -488,6 +493,7 @@
 	name = "box of zip cuffs"
 	desc = "A box full of zip cuffs."
 	w_class = SIZE_MEDIUM
+	max_w_class = SIZE_TINY
 	icon_state = "handcuff"
 	item_state = "handcuff"
 
@@ -510,7 +516,6 @@
 /obj/item/storage/box/zipcuffs/small
 	name = "small box of zip cuffs"
 	desc = "A small box full of zip cuffs."
-	w_class = SIZE_MEDIUM
 	max_storage_space = 7
 
 /obj/item/storage/box/zipcuffs/small/fill_preset_inventory()
@@ -599,7 +604,7 @@
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/items/smoking_lefthand.dmi',
 		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/items/smoking_righthand.dmi',
-		WEAR_AS_GARB = 'icons/mob/humans/onmob/clothing/helmet_garb/smoking.dmi'
+		WEAR_AS_GARB = 'icons/mob/humans/onmob/clothing/helmet_garb/smoking.dmi',
 		)
 	icon_state = "matchbox"
 	item_state = "matchbox"
@@ -776,7 +781,7 @@
 	flags_atom = FPRINT|CONDUCT|MAP_COLOR_INDEX
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/items_by_map/jungle_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/items_by_map/jungle_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/items_by_map/jungle_righthand.dmi',
 	)
 
 /obj/item/storage/box/nade_box/Initialize()

@@ -7,7 +7,76 @@
 	key = "1"
 	flags = RESTRICTED
 
-	syllables = list("al", "an", "ar", "as", "at", "ea", "ed", "en", "er", "es", "ha", "he", "hi", "in", "is", "it", "le", "me", "nd", "ne", "ng", "nt", "on", "or", "ou", "re", "se", "st", "te", "th", "ti", "to", "ve", "wa", "all", "and", "are", "but", "ent", "era", "ere", "eve", "for", "had", "hat", "hen", "her", "hin", "his", "ing", "ion", "ith", "not", "ome", "oul", "our", "sho", "ted", "ter", "tha", "the", "thi", "tio", "uld", "ver", "was", "wit", "you")
+	syllables = list(
+		"al",
+		"an",
+		"ar",
+		"as",
+		"at",
+		"ea",
+		"ed",
+		"en",
+		"er",
+		"es",
+		"ha",
+		"he",
+		"hi",
+		"in",
+		"is",
+		"it",
+		"le",
+		"me",
+		"nd",
+		"ne",
+		"ng",
+		"nt",
+		"on",
+		"or",
+		"ou",
+		"re",
+		"se",
+		"st",
+		"te",
+		"th",
+		"ti",
+		"to",
+		"ve",
+		"wa",
+		"all",
+		"and",
+		"are",
+		"but",
+		"ent",
+		"era",
+		"ere",
+		"eve",
+		"for",
+		"had",
+		"hat",
+		"hen",
+		"her",
+		"hin",
+		"his",
+		"ing",
+		"ion",
+		"ith",
+		"not",
+		"ome",
+		"oul",
+		"our",
+		"sho",
+		"ted",
+		"ter",
+		"tha",
+		"the",
+		"thi",
+		"tio",
+		"uld",
+		"ver",
+		"was",
+		"wit",
+		"you",
+		)
 
 /datum/language/generated //parent type for languages with custom sound generation methods like chinese and japanese
 	space_chance = 100 //uses a unique system
@@ -22,7 +91,65 @@
 	color = "scandinavian"
 	key = "0"
 
-	syllables = list("de", "vin", "meg", "og", "vi", "en", "nei", "ing", "gen", "et", "pur", "ke", "er", "nei", "hjort", "tysk", "de", "kjae", "en", "stein", "ja", "ull", "sil", "pa", "hun", "kjo", "erg", "ba", "re", "ol", "kyll", "menn", "esk", "gul", "gronn", "natt", "makt", "to", "fi", "re", "dag", "god", "jul", "ild", "fem", "jeg", "deg", "bjor", "en", "russ", "land", "sve", "rig", "nor", "ge", "dan", "is")
+	syllables = list(
+		"de",
+		"vin",
+		"meg",
+		"og",
+		"vi",
+		"en",
+		"nei",
+		"ing",
+		"gen",
+		"et",
+		"pur",
+		"ke",
+		"er",
+		"nei",
+		"hjort",
+		"tysk",
+		"de",
+		"kjae",
+		"en",
+		"stein",
+		"ja",
+		"ull",
+		"sil",
+		"pa",
+		"hun",
+		"kjo",
+		"erg",
+		"ba",
+		"re",
+		"ol",
+		"kyll",
+		"menn",
+		"esk",
+		"gul",
+		"gronn",
+		"natt",
+		"makt",
+		"to",
+		"fi",
+		"re",
+		"dag",
+		"god",
+		"jul",
+		"ild",
+		"fem",
+		"jeg",
+		"deg",
+		"bjor",
+		"en",
+		"russ",
+		"land",
+		"sve",
+		"rig",
+		"nor",
+		"ge",
+		"dan",
+		"is",
+		)
 
 /datum/language/generated/japanese
 	name = LANGUAGE_JAPANESE
@@ -38,7 +165,70 @@
 	color = "soghun"
 	key = "3"
 
-	syllables = list("al", "an", "bi", "vye", "vo", "go", "dye", "yel", "en", "yer", "yet", "ka", "ko", "la", "ly", "lo", "l", "na", "nye", "ny", "no", "ov", "ol", "on", "or", "slog", "ot", "po", "pr", "ra", "rye", "ro", "st", "ta", "tye", "to", "t", "at", "bil", "vyer", "yego", "yeny", "yenn", "yest", "kak", "ln", "ova", "ogo", "oro", "ost", "oto", "pry", "pro", "sta", "stv", "tor", "chto", "eto", "rus", "nar", "arya", "mol")
+	syllables = list(
+		"al",
+		"an",
+		"bi",
+		"vye",
+		"vo",
+		"go",
+		"dye",
+		"yel",
+		"en",
+		"yer",
+		"yet",
+		"ka",
+		"ko",
+		"la",
+		"ly",
+		"lo",
+		"l",
+		"na",
+		"nye",
+		"ny",
+		"no",
+		"ov",
+		"ol",
+		"on",
+		"or",
+		"slog",
+		"ot",
+		"po",
+		"pr",
+		"ra",
+		"rye",
+		"ro",
+		"st",
+		"ta",
+		"tye",
+		"to",
+		"t",
+		"at",
+		"bil",
+		"vyer",
+		"yego",
+		"yeny",
+		"yenn",
+		"yest",
+		"kak",
+		"ln",
+		"ova",
+		"ogo",
+		"oro",
+		"ost",
+		"oto",
+		"pry",
+		"pro",
+		"sta",
+		"stv",
+		"tor",
+		"chto",
+		"eto",
+		"rus",
+		"nar",
+		"arya",
+		"mol",
+		)
 
 /datum/language/german
 	name = LANGUAGE_GERMAN
@@ -49,7 +239,48 @@
 	color = "german"
 	key = "4"
 
-	syllables = list("die", "das", "wein", "mir", "und", "wir", "ein", "nein", "gen", "en", "sauen", "bin", "nein", "rhein", "deut", "der", "lieb", "en", "stein", "nein", "ja", "wolle", "sil", "bei", "der", "sie", "sch", "kein", "nur", "ach", "kann", "volk", "vau", "gelb", "grun", "macht", "zwei", "vier", "nacht", "tag")
+	syllables = list(
+		"die",
+		"das",
+		"wein",
+		"mir",
+		"und",
+		"wir",
+		"ein",
+		"nein",
+		"gen",
+		"en",
+		"sauen",
+		"bin",
+		"nein",
+		"rhein",
+		"deut",
+		"der",
+		"lieb",
+		"en",
+		"stein",
+		"nein",
+		"ja",
+		"wolle",
+		"sil",
+		"bei",
+		"der",
+		"sie",
+		"sch",
+		"kein",
+		"nur",
+		"ach",
+		"kann",
+		"volk",
+		"vau",
+		"gelb",
+		"grun",
+		"macht",
+		"zwei",
+		"vier",
+		"nacht",
+		"tag",
+		)
 
 /datum/language/spanish
 	name = LANGUAGE_SPANISH
@@ -60,7 +291,45 @@
 	color = "spanish"
 	key = "5"
 
-	syllables = list("ha", "pana", "ja", "blo", "que", "spa", "di", "ga", "na", "ces", "si", "mo", "so", "de", "el", "to", "ro", "mi", "ca", "la", "di", "ah", "mio", "tar", "ion", "gran", "van", "jo", "cie", "qie", "las", "locho", "mas", "no", "gui", "es", "mal")
+	syllables = list(
+		"ha",
+		"pana",
+		"ja",
+		"blo",
+		"que",
+		"spa",
+		"di",
+		"ga",
+		"na",
+		"ces",
+		"si",
+		"mo",
+		"so",
+		"de",
+		"el",
+		"to",
+		"ro",
+		"mi",
+		"ca",
+		"la",
+		"di",
+		"ah",
+		"mio",
+		"tar",
+		"ion",
+		"gran",
+		"van",
+		"jo",
+		"cie",
+		"qie",
+		"las",
+		"locho",
+		"mas",
+		"no",
+		"gui",
+		"es",
+		"mal",
+		)
 
 /datum/language/event_hivemind
 	name = LANGUAGE_TELEPATH
@@ -90,7 +359,76 @@
 	color = "french"
 	key = "9"
 
-	syllables = list("le", "en", "es", "de", "re", "ai", "an", "ar", "au", "ou", "nt", "on", "er", "ur", "an", "it", "te", "me", "la", "is", "ou", "nt", "on", "er", "ur", "an", "it", "te", "et", "me", "is", "qu", "se", "il", "ent", "que", "ait", "les", "lle", "our", "men", "ais", "est", "tre", "mai", "ous", "par", "ant", "ion", "eme", "tai", "ans", "pas", "ell", "vou", "tou", "pou", "eur", "ont", "res", "dan", "une", "ien", "sur", "son", "mme", "tio", "des")
+	syllables = list(
+		"le",
+		"en",
+		"es",
+		"de",
+		"re",
+		"ai",
+		"an",
+		"ar",
+		"au",
+		"ou",
+		"nt",
+		"on",
+		"er",
+		"ur",
+		"an",
+		"it",
+		"te",
+		"me",
+		"la",
+		"is",
+		"ou",
+		"nt",
+		"on",
+		"er",
+		"ur",
+		"an",
+		"it",
+		"te",
+		"et",
+		"me",
+		"is",
+		"qu",
+		"se",
+		"il",
+		"ent",
+		"que",
+		"ait",
+		"les",
+		"lle",
+		"our",
+		"men",
+		"ais",
+		"est",
+		"tre",
+		"mai",
+		"ous",
+		"par",
+		"ant",
+		"ion",
+		"eme",
+		"tai",
+		"ans",
+		"pas",
+		"ell",
+		"vou",
+		"tou",
+		"pou",
+		"eur",
+		"ont",
+		"res",
+		"dan",
+		"une",
+		"ien",
+		"sur",
+		"son",
+		"mme",
+		"tio",
+		"des",
+		)
 
 /datum/language/forgotten
 	name = LANGUAGE_FORGOTTEN
@@ -101,7 +439,66 @@
 	color = "tajaran_signlang"
 	key = "f"
 
-	syllables = list("le", "en", "es", "de", "re", "ai", "an", "ar", "au", "di", "ga", "na", "ces", "si", "mo", "so", "de", "el", "to", "ro", "mi", "he", "hi", "in", "is", "it", "me", "nd", "ne", "ng", "nt", "on", "or", "ou", "re", "se", "st", "te", "th", "ti", "to", "ve", "pas", "ell", "vou", "tou", "pou", "eur", "ont", "res", "dan", "une", "ien", "sur", "son", "mme", "tio", "des")
+	syllables = list(
+		"le",
+		"en",
+		"es",
+		"de",
+		"re",
+		"ai",
+		"an",
+		"ar",
+		"au",
+		"di",
+		"ga",
+		"na",
+		"ces",
+		"si",
+		"mo",
+		"so",
+		"de",
+		"el",
+		"to",
+		"ro",
+		"mi",
+		"he",
+		"hi",
+		"in",
+		"is",
+		"it",
+		"me",
+		"nd",
+		"ne",
+		"ng",
+		"nt",
+		"on",
+		"or",
+		"ou",
+		"re",
+		"se",
+		"st",
+		"te",
+		"th",
+		"ti",
+		"to",
+		"ve",
+		"pas",
+		"ell",
+		"vou",
+		"tou",
+		"pou",
+		"eur",
+		"ont",
+		"res",
+		"dan",
+		"une",
+		"ien",
+		"sur",
+		"son",
+		"mme",
+		"tio",
+		"des",
+		)
 
 /datum/language/hellhound
 	name = LANGUAGE_HELLHOUND
@@ -124,7 +521,75 @@
 	color = "commando"
 	key = "l"
 
-	syllables = list("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "!", "?", "@", "#" ,"*")
+	syllables = list(
+		"A",
+		"B",
+		"C",
+		"D",
+		"E",
+		"F",
+		"G",
+		"H",
+		"I",
+		"J",
+		"K",
+		"L",
+		"M",
+		"N",
+		"O",
+		"P",
+		"Q",
+		"R",
+		"S",
+		"T",
+		"U",
+		"V",
+		"W",
+		"X",
+		"Y",
+		"Z",
+		"a",
+		"b",
+		"c",
+		"d",
+		"e",
+		"f",
+		"g",
+		"h",
+		"i",
+		"j",
+		"k",
+		"l",
+		"m",
+		"n",
+		"o",
+		"p",
+		"q",
+		"r",
+		"s",
+		"t",
+		"u",
+		"v",
+		"w",
+		"x",
+		"y",
+		"z",
+		"1",
+		"2",
+		"3",
+		"4",
+		"5",
+		"6",
+		"7",
+		"8",
+		"9",
+		"0",
+		"!",
+		"?",
+		"@",
+		"#",
+		"*",
+		)
 	sentence_chance = 50
 	space_chance = 50
 
@@ -182,6 +647,16 @@
 	key = "6"
 	flags = RESTRICTED|HIVEMIND
 
+/datum/language/artemis
+	name = LANGUAGE_ARTEMIS
+	desc = "The ARTEMIS Link is an AI subprocessor based on APOLLO Link. Its signal is stronger than APOLLO Link to accomidate the ground it must travel through for an underground AI core."
+	color = "skrell"
+	speech_verb = "states"
+	ask_verb = "queries"
+	exclaim_verb = "declares"
+	key = "z"
+	flags = RESTRICTED|HIVEMIND
+
 /datum/language/apollo/broadcast(mob/living/speaker, message, speaker_mask)
 	if(!speaker.hear_apollo())
 		return
@@ -218,10 +693,51 @@
 	var/list/listening = hearers(1, src)
 	listening -= src
 
-	for (var/mob/living/M in listening)
-		if(isSilicon(M) || M.hear_apollo())
+	for (var/mob/living/listener in listening)
+		if(isSilicon(listener) || listener.hear_apollo())
 			continue
-		M.show_message("<i><span class='game say'><span class='name'>synthesised voice</span> <span class='message'>beeps, \"beep beep beep\"</span></span></i>",2)
+		listener.show_message("<i><span class='game say'><span class='name'>synthesised voice</span> <span class='message'>beeps, \"beep beep beep\"</span></span></i>",2)
+
+/datum/language/artemis/broadcast(mob/living/speaker, message, speaker_mask)
+	if(!speaker.hear_artemis())
+		return
+
+	if (!message)
+		return
+
+	///Font size
+	var/scale = "message"
+	if(isARES(speaker))
+		scale = "large"
+
+	var/message_start = "<i><span class='game say'>[name], <span class='name'>[speaker.name]</span>"
+	var/message_body = "<span class='message'>broadcasts, \"[message]\"</span></span></i>"
+	var/full_message = "<span class='[scale]'><span class='[color]'>[message_start] [message_body]</span></span>"
+
+
+	GLOB.STUI.game.Add("\[[time_stamp()]]<font color='#FFFF00'>APOLLO: [key_name(speaker)] : [message]</font><br>")
+	GLOB.STUI.processing |= STUI_LOG_GAME_CHAT
+	log_say("[speaker.name != "Unknown" ? speaker.name : "([speaker.real_name])"] \[APOLLO\]: [message] (CKEY: [speaker.key]) (JOB: [speaker.job]) (AREA: [get_area_name(speaker)])")
+	log_ares_apollo(speaker.real_name, message)
+	for (var/mob/dead in GLOB.dead_mob_list)
+		if(!istype(dead,/mob/new_player) && !istype(dead,/mob/living/brain)) //No meta-evesdropping
+			var/dead_message = "<span class='[scale]'><span class='[color]'>[message_start](<a href='byond://?src=\ref[dead];track=\ref[speaker]'>F</a>) [message_body]</span></span>"
+			dead.show_message(dead_message, SHOW_MESSAGE_VISIBLE)
+
+	for (var/mob/living/listener in GLOB.alive_mob_list)
+
+		if (!listener.hear_artemis())
+			continue
+
+		listener.show_message(full_message, SHOW_MESSAGE_VISIBLE)
+
+	var/list/listening = hearers(1, src)
+	listening -= src
+
+	for (var/mob/living/listener in listening)
+		if(isSilicon(listener) || listener.hear_artemis())
+			continue
+		listener.show_message("<i><span class='game say'><span class='name'>synthesised voice</span> <span class='message'>beeps, \"beep beep beep\"</span></span></i>",2)
 
 /datum/language/primitive
 	name = LANGUAGE_MONKEY

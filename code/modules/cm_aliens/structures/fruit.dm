@@ -62,6 +62,20 @@
 	// Need to do it here because baseline initialize override the icon through config.
 	icon = 'icons/mob/xenos/fruits.dmi'
 
+/obj/effect/alien/resin/fruit/clicked(mob/user, list/mods)
+	var/mob/living/carbon/xenomorph/xeno = user
+	if(mods[ALT_CLICK])
+		if(!istype(xeno) || !Adjacent(xeno) || xeno != usr || xeno.is_mob_incapacitated() || xeno.body_position == LYING_DOWN)
+			return
+		xeno.pickup_fruit(src)
+		return TRUE
+	..()
+
+/obj/effect/alien/resin/fruit/get_examine_text(mob/user)
+	. = ..()
+	if(isxeno(user) || isobserver(user))
+		. += "[SPAN_HELPFUL("Press Alt + Click to pick up fruit.")]"
+
 /obj/effect/alien/resin/fruit/proc/on_weed_expire()
 	SIGNAL_HANDLER
 	qdel(src)
@@ -144,7 +158,11 @@
 		to_chat(affected_xeno, SPAN_XENODANGER("This fruit is already being picked!"))
 		return
 
-	if(affected_xeno.a_intent != INTENT_HARM && (affected_xeno.can_not_harm(bound_xeno) || affected_xeno.hivenumber == hivenumber))
+	if(affected_xeno.a_intent == INTENT_GRAB)
+		affected_xeno.pickup_fruit(src)
+		return
+
+	else if(affected_xeno.a_intent != INTENT_HARM && (affected_xeno.can_not_harm(bound_xeno) || affected_xeno.hivenumber == hivenumber))
 		var/cant_consume = prevent_consume(affected_xeno)
 		if(cant_consume)
 			return cant_consume
@@ -163,7 +181,7 @@
 		else
 			to_chat(affected_xeno, SPAN_XENOWARNING("[name] isn't ripe yet. We need to wait a little longer."))
 
-	if(affected_xeno.a_intent == INTENT_HARM && isxeno_builder(affected_xeno) || (!affected_xeno.can_not_harm(bound_xeno) && affected_xeno.hivenumber != hivenumber))
+	else if(affected_xeno.a_intent == INTENT_HARM && isxeno_builder(affected_xeno) || (!affected_xeno.can_not_harm(bound_xeno) && affected_xeno.hivenumber != hivenumber))
 		affected_xeno.animation_attack_on(src)
 		affected_xeno.visible_message(SPAN_XENODANGER("[affected_xeno] removes [name]!"),
 		SPAN_XENODANGER("You remove [name]!"))

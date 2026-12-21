@@ -10,7 +10,7 @@
 	item_state = "flametank"
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/ammo_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/ammo_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/ammo_righthand.dmi',
 		)
 	max_rounds = 100
 	default_ammo = /datum/ammo/flamethrower //doesn't actually need bullets. But we'll get null ammo error messages if we don't
@@ -309,3 +309,13 @@
 	caliber = "Napalm EX"
 	flamer_chem = "napalmex"
 	stripe_icon = TRUE
+
+/obj/item/ammo_magazine/flamer_tank/flammenwerfer/survivor
+	name = "Modified FW3 heavy incinerator tank"
+	desc = "A heavy, high capacity tank utilized by the Flammenwerfer 3 Heavy Incineration Unit. Someone has done the due diligence of somehow scrubbing out the heat-resistant WY logo, and removing the complement propellant gas tank- massively reducing its internal capacity for most use-cases. \n\nNo telling what's inside now...\n"
+	flamer_chem = "stablefoam"
+	icon_state = "fl3_survivor"
+	item_state = "fl3_survivor"
+
+	max_rounds = 150
+	current_rounds = 80

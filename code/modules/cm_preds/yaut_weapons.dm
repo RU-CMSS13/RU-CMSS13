@@ -2,6 +2,27 @@
 #define FLAY_STAGE_STRIP 2
 #define FLAY_STAGE_SKIN 3
 
+#define ABILITY_MAX_CHARGE_COMBI 2
+#define ABILITY_MAX_CHARGE_CHAIN 4
+#define ABILITY_MAX_CHARGE_SCYTHE 5
+#define ABILITY_MAX_CHARGE_SWORD 1
+#define ABILITY_MAX_CHARGE_GLAIVE 5
+#define ABILITY_MAX_CHARGE_NO_ABILITY 0
+
+#define ABILITY_COST_COMBI 1
+#define ABILITY_COST_CHAIN 3
+#define ABILITY_COST_SCYTHE 3
+#define ABILITY_COST_SWORD 1
+#define ABILITY_COST_GLAIVE 4
+#define ABILITY_COST_NO_ABILITY 0
+
+#define ABILITY_CHARGE_SMALL 0.5
+#define ABILITY_CHARGE_NORMAL 1
+#define ABILITY_CHARGE_LARGE 2
+
+#define ABILITY_FILTER_NAME "ability_charge"
+#define ABILITY_UPHIT_NAME "ability_uphit"
+
 /*#########################################
 ########### Weapon Reused Procs ###########
 #########################################*/
@@ -26,7 +47,7 @@
 	icon_state = "spike"
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
 	)
 	item_state = "harpoon"
 	flags_item = ADJACENT_CLICK_DELAY
@@ -46,7 +67,7 @@
 
 /obj/item/weapon/bracer_attachment
 	name = "bracer attachment"
-	desc = "How did you get these?."
+	desc = "How did you get these?"
 	var/plural_name = "wrist blades"
 
 	icon = 'icons/obj/items/hunter/pred_gear.dmi'
@@ -54,7 +75,7 @@
 	item_state = "wristblade"
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
 	)
 
 	w_class = SIZE_HUGE
@@ -236,7 +257,7 @@
 		if(!has_chain)
 			var/obj/item/yautja/chain/chain_to_wrap = chain_wrapper
 			has_chain = TRUE
-			to_chat(user, SPAN_NOTICE("You wrap the [chain_to_wrap] around [src]"))
+			to_chat(user, SPAN_NOTICE("You wrap [chain_to_wrap] around [src]"))
 			playsound(user, 'sound/weapons/chain_whip.ogg', 50, 1)
 			qdel(chain_to_wrap)
 		else
@@ -295,7 +316,7 @@
 		if(door.heavy)
 			to_chat(usr, SPAN_DANGER("[door] is too heavy to be forced open."))
 			return FALSE
-		user.visible_message(SPAN_DANGER("[user] grips [door] with their [name] and strains to smash it open..."), SPAN_DANGER("You grip the [door] by the gap and strain to force it open..."))
+		user.visible_message(SPAN_DANGER("[user] grips [door] with their [name] and strains to smash it open..."), SPAN_DANGER("You grip [door] by the gap and strain to force it open..."))
 		if(do_after(user, 3 SECONDS, INTERRUPT_ALL, BUSY_ICON_HOSTILE) && door.density)
 			user.visible_message(SPAN_DANGER("[user] forces [door] open with the [name]!"), SPAN_DANGER("You force [door] open with the [name]."))
 			door.open(TRUE)
@@ -307,7 +328,7 @@
 		if(door.isSwitchingStates || user.a_intent == INTENT_HARM)
 			return
 		if(door.density)
-			user.visible_message(SPAN_DANGER("[user] grips [door] with their [name] and strains to smash it open..."), SPAN_DANGER("You grip the [door] by the gap and strain to force it open..."))
+			user.visible_message(SPAN_DANGER("[user] grips [door] with their [name] and strains to smash it open..."), SPAN_DANGER("You grip [door] by the gap and strain to force it open..."))
 			playsound(user, 'sound/weapons/wristblades_hit.ogg', 15, TRUE)
 			if(do_after(user, 1.5 SECONDS, INTERRUPT_ALL, BUSY_ICON_HOSTILE) && door.density)
 				user.visible_message(SPAN_DANGER("[user] forces [door] open using the [name]!"), SPAN_DANGER("You force [door] open with your [name]."))
@@ -344,6 +365,7 @@
 	attack_verb = list("sliced", "slashed", "jabbed", "torn", "gored")
 	force = MELEE_FORCE_TIER_5
 	speed_bonus_amount = -0.4 SECONDS
+	flags_item = NODROP|ITEM_PREDATOR
 
 /obj/item/weapon/bracer_attachment/scimitar/alt
 	name = "wrist scimitar"
@@ -364,7 +386,7 @@
 		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
 	)
 	flags_item = ITEM_PREDATOR|ADJACENT_CLICK_DELAY
 	var/human_adapted = FALSE
@@ -373,6 +395,68 @@
 	shield_chance = SHIELD_CHANCE_LOW
 	shield_sound = 'sound/items/parry.ogg'
 	shield_flags = CAN_SHIELD_BASH
+
+	///The amount of charges towards use of special abilities.
+	var/ability_charge = 0
+	var/ability_charge_max = ABILITY_MAX_CHARGE_NO_ABILITY
+	var/ability_charge_rate = ABILITY_CHARGE_NORMAL
+	var/ability_cost = ABILITY_COST_NO_ABILITY
+	///Whether the ability is ready to trigger
+	var/ability_primed = FALSE
+
+/obj/item/weapon/yautja/dropped()
+	if(ability_primed)
+		ability_primed = FALSE
+	..()
+
+/obj/item/weapon/yautja/attack(mob/living/target, mob/living/carbon/human/user)
+	. = ..()
+	if(!.)
+		return
+	if((human_adapted || isspeciesyautja(user)) && isxeno(target))
+		var/mob/living/carbon/xenomorph/xenomorph = target
+		xenomorph.AddComponent(/datum/component/status_effect/interference, 30, 30)
+
+	if(ability_cost)
+		progress_ability(target, user)
+
+/obj/item/weapon/yautja/proc/progress_ability(mob/living/target, mob/living/carbon/human/user)
+	if(target == user || target.stat == DEAD || isanimal(target))
+		to_chat(user, SPAN_DANGER("You think you're smart?")) //very funny
+		return FALSE
+
+	if(ability_charge < ability_charge_max)
+		ability_charge = min(ability_charge_max, ability_charge + ability_charge_rate)
+		to_chat(user, SPAN_DANGER("[src]'s reservoir fills up with your opponent's blood!"))
+
+	if(ability_charge >= ability_cost)
+		ready_ability(target, user)
+	return TRUE
+
+/obj/item/weapon/yautja/get_examine_text(mob/user)
+	. = ..()
+	if(isyautja(user) && ability_cost)
+		. += SPAN_WARNING("It currently has <b>[ability_charge]/[ability_charge_max]</b> blood charge(s).")
+		. += SPAN_ORANGE("It requires <b>[ability_cost]</b> blood charge(s) to use its ability.")
+
+/obj/item/weapon/yautja/proc/ready_ability(mob/living/target as mob, mob/living/carbon/human/user as mob)
+	if(ability_charge >= ability_cost)
+		var/color = target.get_blood_color()
+		var/alpha = 70
+		color += num2text(alpha, 2, 16)
+		add_filter(ABILITY_FILTER_NAME, 1, list("type" = "outline", "color" = color, "size" = 2))
+		return TRUE
+	else
+		remove_filter(ABILITY_FILTER_NAME)
+	return FALSE
+
+/obj/item/weapon/yautja/verb/use_weapon_ability()
+	set category = "Weapons"
+	set name = "Use weapon ability"
+	set desc = "Make shoo and whoo"
+	set src = usr.contents
+
+	weapon_ability(usr)
 
 /obj/item/weapon/yautja/chain
 	name = "chainwhip"
@@ -420,6 +504,146 @@
 
 	shield_chance = SHIELD_CHANCE_MED
 
+	ability_cost = ABILITY_COST_SWORD
+	ability_charge_max = ABILITY_MAX_CHARGE_SWORD
+	ability_charge_rate = ABILITY_CHARGE_NORMAL
+	var/parrying
+	var/parrying_duration = 1 SECONDS
+	var/cur_parrying_cooldown
+	var/parrying_delay = 3 SECONDS
+
+/obj/item/weapon/yautja/sword/attack(mob/living/target, mob/living/carbon/human/user, riposte)
+	if(parrying && !riposte)
+		to_chat(user, SPAN_WARNING("You're a bit busy concentrating to hit something."))
+		return
+	. = ..()
+
+	if(!.)
+		return
+	if((human_adapted || isyautja(user)) && isxeno(target))
+		var/mob/living/carbon/xenomorph/xenomorph = target
+		xenomorph.AddComponent(/datum/component/status_effect/interference, 15, 15)
+
+
+/obj/item/weapon/yautja/sword/attack_self(mob/living/carbon/human/user)
+	..()
+	if(ability_charge < ability_cost)
+		to_chat(user, SPAN_WARNING("The blood reservoir is not full enough to do this! You need [ability_cost - ability_charge] more blood in your reservoir"))
+		return FALSE
+	if(!human_adapted && !HAS_TRAIT(user, TRAIT_SUPER_STRONG))
+		if(do_after(user, 0.5 SECONDS, INTERRUPT_INCAPACITATED, BUSY_ICON_HOSTILE, src, INTERRUPT_MOVED, BUSY_ICON_HOSTILE))
+			var/wield_chance = 50 * max(1, user.skills.get_skill_level(SKILL_MELEE_WEAPONS))
+			if(!prob(wield_chance))
+				user.visible_message(SPAN_DANGER("[user] tries to hold \the [src] steadily but drops it!"),SPAN_DANGER("You focus on \the [src], attempting to hold it steadily, but its heavy weight makes you lose your grip!"))
+				user.hand ? user.drop_l_hand() : user.drop_r_hand()
+				return
+	if(cur_parrying_cooldown > world.time)
+		to_chat(user, SPAN_WARNING("You've attempted to parry too soon, you must wait [(cur_parrying_cooldown - world.time) / 10] seconds before regaining your focus."))
+		return
+	cur_parrying_cooldown = world.time + parrying_delay
+	ability_charge -= ability_cost
+	ready_ability()
+	parry(user)
+
+/obj/item/weapon/yautja/sword/proc/parry(mob/living/carbon/human/user)
+	user.visible_message(SPAN_HIGHDANGER("[user] starts holding \the [src] steadily..."),SPAN_DANGER("You focus on \the [src], holding it to parry any incoming attacks."))
+	flags_item |= NODROP
+	parrying = TRUE
+
+	var/filt_color = COLOR_WHITE
+	var/filt_alpha = 70
+	filt_color += num2text(filt_alpha, 2, 16)
+	user.add_filter("parry_sword", 1, list("type" = "outline", "color" = filt_color, "size" = 2))
+
+	RegisterSignal(user, COMSIG_HUMAN_BULLET_ACT, PROC_REF(deflect_bullet))
+	RegisterSignal(user, COMSIG_HUMAN_XENO_ATTACK, PROC_REF(riposte_slash))
+	RegisterSignal(user, COMSIG_ITEM_ATTEMPT_ATTACK, PROC_REF(riposte_melee))
+	addtimer(CALLBACK(src, PROC_REF(end_parry), user), parrying_duration)
+
+/obj/item/weapon/yautja/sword/proc/deflect_bullet(mob/living/carbon/human/user, x, y, obj/projectile/P,)
+	SIGNAL_HANDLER
+	var/parry_chance = 100
+	if(!HAS_TRAIT(user, TRAIT_SUPER_STRONG))
+		parry_chance = 50 * max(1, user.skills.get_skill_level(SKILL_MELEE_WEAPONS))
+
+	if(P.ammo.flags_ammo_behavior & AMMO_NO_DEFLECT || P.projectile_override_flags & AMMO_NO_DEFLECT)
+		return
+
+	if(!prob(parry_chance))
+		user.visible_message(SPAN_DANGER("[user] fails to deflect \the [P]!"),SPAN_DANGER("You fail to deflect \the [P]!"))
+		return
+
+	if(!P.runtime_iff_group)
+		user.visible_message(SPAN_DANGER("[user] blocks \the [P] and deflects it back at [P.firer]!"),SPAN_DANGER("You parry \the [P] and deflect it at [P.firer]!"))
+
+		playsound(src.loc, "core_ru/sound/effects/parry.ogg", 60, 1)
+		var/obj/projectile/new_proj = new(src)
+		new_proj.generate_bullet(P.ammo, special_flags = P.projectile_override_flags | AMMO_NO_DEFLECT)
+		new_proj.firer = user
+
+		// Move back to who fired you.
+		new_proj.jank_wrapper()
+
+		new_proj.fire_at(P.firer, user, src, 10, speed = P.ammo.shell_speed)
+	return COMPONENT_CANCEL_BULLET_ACT
+
+/obj/item/weapon/yautja/sword/proc/riposte_slash(mob/living/carbon/human/user, list/slashdata, mob/living/carbon/xenomorph/xenomorph)
+	SIGNAL_HANDLER
+	if(user.is_mob_incapacitated())
+		return
+
+	var/parry_chance = 100
+	if(!HAS_TRAIT(user, TRAIT_SUPER_STRONG))
+		parry_chance = 50 * max(1, user.skills.get_skill_level(SKILL_MELEE_WEAPONS))
+
+	if(!prob(parry_chance))
+		user.visible_message(SPAN_DANGER("[user] fails to block the slash!"),SPAN_DANGER("You fail to parry the slash!"))
+		return
+
+	user.visible_message(SPAN_DANGER("[user] blocks the slash and counterattacks!"),SPAN_DANGER("You parry the slash and initiate a riposte attack!"))
+	playsound(src.loc, "core_ru/sound/effects/parry.ogg", 60, 1)
+	slashdata["n_damage"] = 0
+	attack(xenomorph, user, riposte = TRUE)
+
+/obj/item/weapon/yautja/sword/proc/riposte_melee(mob/living/carbon/human/user, mob/living/carbon/human/target)
+	SIGNAL_HANDLER
+	if(user.is_mob_incapacitated())
+		return
+
+	if(user == target)
+		return
+
+	var/parry_chance = 100
+	if(!HAS_TRAIT(user, TRAIT_SUPER_STRONG))
+		parry_chance = 50 * max(1, user.skills.get_skill_level(SKILL_MELEE_WEAPONS))
+
+	if(!prob(parry_chance))
+		user.visible_message(SPAN_DANGER("[user] fails to block the slash!"),SPAN_DANGER("You fail to parry the slash!"))
+		return
+
+	target.animation_attack_on(user)
+	user.visible_message(SPAN_DANGER("[user] blocks the slash and counterattacks!"),SPAN_DANGER("You parry the slash and initiate a riposte attack!"))
+	playsound(src.loc, "core_ru/sound/effects/parry.ogg", 60, 1)
+	attack(target, user, riposte = TRUE)
+	return COMPONENT_CANCEL_ATTACK
+
+/obj/item/weapon/yautja/sword/proc/end_parry(mob/living/carbon/human/user)
+	user.visible_message(SPAN_HIGHDANGER("[user] lowers \the [src]."),SPAN_DANGER("You lower \the [src], no longer parrying."))
+	flags_item &= ~NODROP
+	parrying = FALSE
+
+	user.remove_filter("parry_sword")
+
+	UnregisterSignal(user, list(COMSIG_HUMAN_XENO_ATTACK, COMSIG_HUMAN_BULLET_ACT, COMSIG_ITEM_ATTEMPT_ATTACK))
+
+/obj/projectile/proc/jank_wrapper()
+	RegisterSignal(src, COMSIG_BULLET_PRE_HANDLE_MOB, PROC_REF(bullet_ignore_mob))
+
+/obj/projectile/proc/bullet_ignore_mob(mob/M, obj/projectile/P)
+	SIGNAL_HANDLER
+	if(M == firer)
+		return COMPONENT_BULLET_PASS_THROUGH
+
 /obj/item/weapon/yautja/sword/alt_1
 	name = "rending sword"
 	desc = "An expertly crafted Yautja blade carried by hunters who wish to fight up close. Razor sharp and capable of cutting flesh into ribbons. Commonly carried by aggressive and lethal hunters."
@@ -438,12 +662,6 @@
 	icon_state = "clansword_alt3"
 	item_state = "clansword_alt3"
 
-/obj/item/weapon/yautja/sword/attack(mob/target, mob/living/user)
-	. = ..()
-	if((human_adapted || isyautja(user)) && isxeno(target))
-		var/mob/living/carbon/xenomorph/xenomorph = target
-		xenomorph.AddComponent(/datum/component/status_effect/interference, 30, 30)
-
 /obj/item/weapon/yautja/scythe
 	name = "dual war scythe"
 	desc = "A huge, incredibly sharp dual blade used for hunting dangerous prey. This weapon is commonly carried by Yautja who wish to disable and slice apart their foes."
@@ -461,6 +679,9 @@
 	attack_verb = list("slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	unacidable = TRUE
 	shield_flags = CAN_BLOCK_POUNCE|CAN_SHIELD_BASH
+	ability_cost = ABILITY_COST_SCYTHE
+	ability_charge_max = ABILITY_MAX_CHARGE_SCYTHE
+	ability_charge_rate = ABILITY_CHARGE_NORMAL
 
 /obj/item/weapon/yautja/scythe/attack(mob/living/target as mob, mob/living/carbon/human/user as mob)
 	. = ..()
@@ -473,13 +694,40 @@
 		user.spin(5, 1)
 		..() //Do it again! CRIT! This will be replaced by a bleed effect.
 
+/obj/item/weapon/yautja/scythe/weapon_ability(mob/living/user)
+	. = ..()
+	if(ability_charge < ability_cost)
+		to_chat(user, SPAN_WARNING("The blood reservoir is not full enough to do this! You need [ability_cost - ability_charge] more blood in your reservoir"))
+		return FALSE
+	user.spin_circle(2)
+	for(var/mob/living/carbon/target in orange(1, user) - user)
+		if(target.stat == DEAD)
+			continue
+
+		if(!check_clear_path_to_target(user, target))
+			continue
+
+		user.visible_message(SPAN_WARNING("[user] slices open the guts of [target]!"), SPAN_WARNING("You slice open the guts of [target]!"))
+		target.spawn_gibs()
+		playsound(get_turf(target), 'sound/weapons/alien_tail_attack.ogg', 30, 1)
+		user.flick_attack_overlay(target, "slam")
+		target.Slow(get_xeno_stun_duration(target, 3))
+		target.apply_armoured_damage(get_xeno_damage_slash(target, (force * 1.5)), ARMOR_MELEE, BRUTE, user.zone_selected, 25)
+
+		user.attack_log += text("\[[time_stamp()]\] <font color='red'>[key_name(user)] sliced [key_name(target)] with their whirling scythe.</font>")
+		target.attack_log += text("\[[time_stamp()]\] <font color='orange'>[key_name(target)] was sliced by [key_name(user)] whirling their scythe.</font>")
+		log_attack("[key_name(target)] was sliced by [key_name(user)] whirling their scythe.")
+
+	ability_charge -= ability_cost
+	ready_ability()
+	return TRUE
+
 /obj/item/weapon/yautja/scythe/alt
 	name = "double war scythe"
 	desc = "A huge, incredibly sharp double blade used for hunting dangerous prey. This weapon is commonly carried by Yautja who wish to disable and slice apart their foes."
 	icon_state = "predscythe_alt"
 	item_state = "scythe_dual"
 
-	shield_chance = SHIELD_CHANCE_MED
 
 /obj/item/weapon/yautja/sword/staff
 	name = "cruel staff"
@@ -493,7 +741,7 @@
 	name = "combi-stick"
 	desc = "A compact yet deadly personal weapon. Can be concealed when folded. Functions well as a throwing weapon or defensive tool. A common sight in Yautja packs due to its versatility."
 	icon_state = "combistick"
-	flags_atom = FPRINT|QUICK_DRAWABLE|CONDUCT
+	flags_atom = FPRINT|QUICK_DRAWABLE|CONDUCT|ITEM_UNCATCHABLE
 	flags_equip_slot = SLOT_BACK
 	flags_item = TWOHANDED|ITEM_PREDATOR|ADJACENT_CLICK_DELAY
 	w_class = SIZE_LARGE
@@ -518,6 +766,9 @@
 	var/force_wielded = MELEE_FORCE_TIER_6
 	var/force_unwielded = MELEE_FORCE_TIER_2
 	var/force_storage = MELEE_FORCE_TIER_1
+	ability_cost = ABILITY_COST_COMBI
+	ability_charge_max = ABILITY_MAX_CHARGE_COMBI
+	ability_charge_rate = ABILITY_CHARGE_SMALL
 
 /obj/item/weapon/yautja/chained
 	var/on = TRUE
@@ -538,12 +789,13 @@
 		setup_chain(user)
 
 /obj/item/weapon/yautja/chained/try_to_throw(mob/living/user)
-	if(!charged)
+	if(ability_charge < ability_cost)
 		to_chat(user, SPAN_WARNING("Your [src] refuses to leave your hand. You must charge it with blood from prey before throwing it."))
 		return FALSE
-	charged = FALSE
-	remove_filter("combistick_charge")
 	unwield(user) //Otherwise stays wielded even when thrown
+	ability_charge -= ability_cost
+
+	ready_ability()
 	return TRUE
 
 /obj/item/weapon/yautja/chained/proc/setup_chain(mob/living/user)
@@ -707,20 +959,6 @@
 		var/mob/living/carbon/xenomorph/xenomorph = target
 		xenomorph.AddComponent(/datum/component/status_effect/interference, 30, 30)
 
-	if(target == user || target.stat == DEAD)
-		to_chat(user, SPAN_DANGER("You think you're smart?")) //very funny
-		return
-	if(isanimal(target))
-		return
-
-	if(!charged)
-		to_chat(user, SPAN_DANGER("Your [src]'s reservoir fills up with your opponent's blood! You may now throw it!"))
-		charged = TRUE
-		var/color = target.get_blood_color()
-		var/alpha = 70
-		color += num2text(alpha, 2, 16)
-		add_filter("combistick_charge", 1, list("type" = "outline", "color" = color, "size" = 2))
-
 /obj/item/weapon/yautja/chained/attack_hand(mob/user) //Prevents marines from instantly picking it up via pickup macros.
 	if(!HAS_TRAIT(user, TRAIT_YAUTJA_TECH) && !isthrall(user))
 		user.visible_message(SPAN_DANGER("[user] starts to untangle the chain on \the [src]..."), SPAN_NOTICE("You start to untangle the chain on \the [src]..."))
@@ -741,7 +979,7 @@
 	name = "war axe"
 	desc = "A swift weapon designed to gouge and gore the hunter's prey. A chain is attached to the hilt, allowing for a quick retrieval."
 	icon_state = "war_axe"
-	flags_atom = FPRINT|QUICK_DRAWABLE|CONDUCT
+	flags_atom = FPRINT|QUICK_DRAWABLE|CONDUCT|ITEM_UNCATCHABLE
 	flags_equip_slot = SLOT_BACK
 	flags_item = ITEM_PREDATOR|ADJACENT_CLICK_DELAY
 	w_class = SIZE_LARGE
@@ -889,7 +1127,9 @@
 					if(user.hunter_data.prey == target)
 						to_chat(src, SPAN_YAUTJABOLD("You have claimed the scalp of [target] as your trophy."))
 						user.emote("roar2")
-						message_all_yautja("[user.real_name] has claimed the scalp of [target] as their trophy.")
+						var/obj/item/clothing/gloves/yautja/hunter/bracer = user.gloves
+						if(istype(bracer))
+							message_all_yautja("[user.real_name] has claimed the scalp of [target] as their trophy.", broadcast_networks = bracer.received_networks)
 						user.hunter_data.prey = null
 
 		if(FLAY_STAGE_STRIP)
@@ -915,8 +1155,17 @@
 				victim.apply_damage(22, BRUTE, limb, sharp = TRUE)
 			for(var/obj/item/item in victim)
 				victim.drop_inv_item_to_loc(item, victim.loc, FALSE, TRUE)
-				victim.status_flags |= PERMANENTLY_DEAD
+			victim.status_flags |= PERMANENTLY_DEAD
+			victim.mob_flags |= MOB_FLAYED
+			victim.name = "???"
 			victim.add_flay_overlay(stage = 3)
+
+			// Force eyelids permanently open — no skin left to close them
+			if(target.species.flags & HAS_EYELIDS)
+				if(target.eyelid_timer)
+					deltimer(target.eyelid_timer)
+					target.eyelid_timer = null
+				target.apply_eyelid_state(EYELID_FLAYED)
 
 			//End the loop and remove all references to the datum.
 			current_flayer = null
@@ -978,7 +1227,7 @@
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
 		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
-		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi'
+		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 	)
 	item_state = "shield"
 	flags_item = ITEM_PREDATOR
@@ -1027,7 +1276,7 @@
 	item_icons = list(
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/melee/shields_lefthand.dmi',
 		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/melee/shields_righthand.dmi',
-		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi'
+		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 	)
 	item_state = "ancient_shield"
 
@@ -1064,7 +1313,7 @@
 		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
 	)
 
 	flags_item = UNBLOCKABLE|TWOHANDED|ITEM_PREDATOR|ADJACENT_CLICK_DELAY
@@ -1076,6 +1325,68 @@
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	shield_flags = CAN_SHIELD_BASH
 	var/human_adapted = FALSE
+	///The amount of charges towards use of special abilities.
+	var/ability_charge = 0
+	var/ability_charge_max = ABILITY_MAX_CHARGE_NO_ABILITY
+	var/ability_charge_rate = ABILITY_CHARGE_NORMAL
+	var/ability_cost = ABILITY_COST_NO_ABILITY
+	///Whether the ability is ready to trigger
+
+/obj/item/weapon/twohanded/yautja/attack(mob/living/target, mob/living/carbon/human/user)
+	. = ..()
+	if(!.)
+		return
+	if((human_adapted || isspeciesyautja(user)) && isxeno(target))
+		var/mob/living/carbon/xenomorph/xenomorph = target
+		xenomorph.AddComponent(/datum/component/status_effect/interference, 30, 30)
+
+	if(!ability_cost || !(HAS_TRAIT(user, TRAIT_YAUTJA_TECH)))
+		return
+
+	progress_ability(target, user)
+
+/obj/item/weapon/twohanded/yautja/proc/progress_ability(mob/living/target, mob/living/carbon/human/user)
+	if(target == user || target.stat == DEAD || isanimal(target))
+		to_chat(user, SPAN_DANGER("You think you're smart?")) //very funny
+		return FALSE
+
+	if(ability_charge < ability_charge_max)
+		ability_charge = min(ability_charge_max, ability_charge + ability_charge_rate)
+		to_chat(user, SPAN_DANGER("[src]'s reservoir fills up with your opponent's blood!"))
+
+	if(ability_charge >= ability_cost)
+		ready_ability(target, user)
+	return TRUE
+
+/obj/item/weapon/twohanded/yautja/weapon_ability(mob/living/user)
+	if(user.get_active_hand() != src)
+		return
+	return TRUE
+
+/obj/item/weapon/twohanded/yautja/get_examine_text(mob/user)
+	. = ..()
+	if(isyautja(user) && ability_cost)
+		. += SPAN_WARNING("It currently has <b>[ability_charge]/[ability_charge_max]</b> blood charge(s).")
+		. += SPAN_ORANGE("It requires <b>[ability_cost]</b> blood charge(s) to use its ability.")
+
+/obj/item/weapon/twohanded/yautja/proc/ready_ability(mob/living/target as mob, mob/living/carbon/human/user as mob)
+	if(ability_charge >= ability_cost)
+		var/color = target.get_blood_color()
+		var/alpha = 70
+		color += num2text(alpha, 2, 16)
+		add_filter(ABILITY_FILTER_NAME, 1, list("type" = "outline", "color" = color, "size" = 2))
+		return TRUE
+	else
+		remove_filter(ABILITY_FILTER_NAME)
+	return FALSE
+
+/obj/item/weapon/twohanded/yautja/verb/use_weapon_ability()
+	set category = "Weapons"
+	set name = "Use weapon ability"
+	set desc = "Make shoo and whoo"
+	set src = usr.contents
+
+	weapon_ability(usr)
 
 /obj/item/weapon/twohanded/yautja/spear
 	name = "hunter spear"
@@ -1150,6 +1461,55 @@
 	attack_speed = 14 //Default is 7.
 	shield_flags = CAN_BLOCK_POUNCE|CAN_SHIELD_BASH
 	var/skull_attached = FALSE
+	var/time_to_uphit = 3 SECONDS
+	var/uphit = FALSE
+	ability_cost = ABILITY_COST_GLAIVE
+	ability_charge_max = ABILITY_MAX_CHARGE_GLAIVE
+	ability_charge_rate = ABILITY_CHARGE_NORMAL
+
+/obj/item/weapon/twohanded/yautja/glaive/attack_self(mob/living/user)
+	..()
+	if(WIELDED)
+		uphit = FALSE
+		user.remove_filter(ABILITY_UPHIT_NAME)
+		force = force_wielded
+
+/obj/item/weapon/twohanded/yautja/glaive/weapon_ability(mob/living/user)
+	. = ..()
+	if(ability_charge < ability_cost)
+		to_chat(user, SPAN_WARNING("The blood reservoir is not full enough to do this! You need [ability_cost - ability_charge] more blood in your reservoir"))
+		return
+	if(user.get_active_hand() != src)
+		to_chat(user, SPAN_WARNING("You need hold [src] in your hand!"))
+		return
+	if(user.get_active_hand() != src)
+		to_chat(user, SPAN_WARNING("You need hold [src] in two hands!"))
+		return
+	to_chat(user, SPAN_WARNING("You up your [src] above your head!"))
+	if(!do_after(user, time_to_uphit, INTERRUPT_NEEDHAND, BUSY_ICON_HOSTILE))
+		to_chat(user, SPAN_WARNING("You cancel your action."))
+		return
+	uphit = TRUE
+	force = force_wielded * 2
+	user.emote("roar")
+	to_chat(user, SPAN_WARNING("You ready to strong hit!"))
+	user.add_filter(ABILITY_UPHIT_NAME, priority = 1, params = list("type" = "outline", "color" = "#be020265", "size" = 1))
+	ability_charge -= ability_cost
+	ready_ability()
+	return TRUE
+
+/obj/item/weapon/twohanded/yautja/glaive/dropped(mob/living/user)
+	. = ..()
+	if(uphit)
+		uphit = FALSE
+		user.remove_filter(ABILITY_UPHIT_NAME)
+		force = MELEE_FORCE_TIER_3
+
+/obj/item/weapon/twohanded/yautja/glaive/try_to_throw(mob/living/user)
+	. = ..()
+	if(uphit)
+		to_chat(user, SPAN_WARNING("You cant throw your [src] in tight grab!"))
+		return
 
 /obj/item/weapon/twohanded/yautja/glaive/attack(mob/living/target, mob/living/carbon/human/user)
 	. = ..()
@@ -1158,6 +1518,10 @@
 	if((human_adapted || isyautja(user)) && isxeno(target))
 		var/mob/living/carbon/xenomorph/xenomorph = target
 		xenomorph.AddComponent(/datum/component/status_effect/interference, 30, 30)
+	if(uphit)
+		uphit = FALSE
+		user.remove_filter(ABILITY_UPHIT_NAME)
+		force = MELEE_FORCE_TIER_9
 
 /obj/item/weapon/twohanded/yautja/glaive/alt
 	name = "cleaving glaive"
@@ -1183,13 +1547,13 @@
 
 	var/obj/item/clothing/accessory/limb/skeleton/head/skull = attacking_item
 	if(skull_attached)
-		to_chat(user, SPAN_WARNING("You already have a [skull] mounted on [src]."))
+		to_chat(user, SPAN_WARNING("You already have \a [skull] mounted on [src]."))
 		return
 
 	if(!HAS_TRAIT(user, TRAIT_YAUTJA_TECH))
-		to_chat(user, SPAN_WARNING("Why would you want to do this!?."))
+		to_chat(user, SPAN_WARNING("Why would you want to do this!?"))
 		return
-	user.visible_message(SPAN_NOTICE("[user] mounts the [skull] with [src]."), SPAN_NOTICE("You mount [skull] to [src]."))
+	user.visible_message(SPAN_NOTICE("[user] mounts \the [skull] with [src]."), SPAN_NOTICE("You mount \the [skull] to [src]."))
 	user.drop_inv_item_to_loc(skull, src)
 	skull_attached = TRUE
 	update_icon()
@@ -1305,7 +1669,7 @@
 		WEAR_BACK = 'icons/mob/humans/onmob/clothing/back/guns_by_type/pred_guns.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/clothing/back/guns_by_type/pred_guns.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/pred_guns_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/pred_guns_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/pred_guns_righthand.dmi',
 	)
 
 	muzzle_flash = null // TO DO, add a decent one.
@@ -1403,7 +1767,7 @@
 		WEAR_BACK = 'icons/mob/humans/onmob/clothing/back/guns_by_type/pred_guns.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/clothing/back/guns_by_type/pred_guns.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/pred_guns_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/pred_guns_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/pred_guns_righthand.dmi',
 	)
 
 /obj/item/weapon/gun/energy/yautja/plasmarifle
@@ -1624,7 +1988,7 @@
 		WEAR_BACK = 'icons/mob/humans/onmob/hunter/suit_storage.dmi',
 		WEAR_J_STORE = 'icons/mob/humans/onmob/hunter/suit_storage.dmi',
 		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi'
+		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
 	)
 	fire_sound = 'sound/weapons/pred_plasmacaster_fire.ogg'
 	ammo = /datum/ammo/energy/yautja/caster/bolt/single_stun
@@ -1780,190 +2144,6 @@
 		var/mob/living/carbon/human/user = usr //Hacky...
 		user.update_power_display(perc)
 	return TRUE
-
-/obj/item/weapon/gun/bow
-	name = "hunting bow"
-	desc = "An abnormal-sized weapon with an exceptionally tight string. Requires extraordinary strength to draw."
-	icon = 'icons/obj/items/hunter/pred_gear.dmi'
-	icon_state = "bow"
-	item_state = "bow"
-	item_icons = list(
-		WEAR_L_HAND = 'icons/mob/humans/onmob/hunter/items_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/hunter/items_righthand.dmi',
-		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi'
-	)
-	current_mag = /obj/item/ammo_magazine/internal/bow
-	reload_sound = 'sound/weapons/gun_shotgun_shell_insert.ogg'
-	fire_sound = 'sound/weapons/bow_shot.ogg'
-	aim_slowdown = 0
-	flags_equip_slot = SLOT_BACK
-	flags_gun_features = GUN_INTERNAL_MAG|GUN_CAN_POINTBLANK|GUN_WIELDED_FIRING_ONLY|GUN_UNUSUAL_DESIGN
-	gun_category = GUN_CATEGORY_HEAVY
-	muzzle_flash = null
-	w_class = SIZE_LARGE
-	explo_proof = TRUE
-	unacidable = TRUE
-	flags_item = TWOHANDED|ITEM_PREDATOR
-
-/obj/item/weapon/gun/bow/Initialize(mapload, spawn_empty)
-	spawn_empty = TRUE
-	. = ..()
-
-/obj/item/weapon/gun/bow/set_gun_config_values()
-	..()
-	set_fire_delay(FIRE_DELAY_TIER_7)
-	accuracy_mult = BASE_ACCURACY_MULT
-	scatter = 0
-	recoil = RECOIL_AMOUNT_TIER_4
-
-/obj/item/weapon/gun/bow/reload_into_chamber(mob/user)
-	. = ..()
-	update_icon()
-	update_item_state(user)
-
-/obj/item/weapon/gun/bow/unload(mob/user)
-	if(!current_mag || !current_mag.current_rounds)
-		return
-	var/obj/item/arrow/unloaded_arrow = new ammo.handful_type(get_turf(src))
-	playsound(user, reload_sound, 25, TRUE)
-	current_mag.current_rounds--
-	if(user)
-		to_chat(user, SPAN_NOTICE("You unload [unloaded_arrow] from [src]."))
-		user.put_in_hands(unloaded_arrow)
-	update_icon()
-	update_item_state(user)
-
-/obj/item/weapon/gun/bow/update_icon()
-	..()
-	if (!current_mag || current_mag.current_rounds == 0 || !istype(ammo, /datum/ammo/arrow))
-		item_state = "bow"
-		if(flags_item & WIELDED)
-			item_state += "_w"
-		return
-	var/datum/ammo/arrow/arrow = ammo
-	if (arrow.activated)
-		icon_state = "bow_expl"
-		item_state = "bow_expl"
-	else
-		icon_state = "bow_loaded"
-		item_state = "bow_loaded"
-	if(flags_item & WIELDED)
-		item_state += "_w"
-
-/obj/item/weapon/gun/bow/attackby(obj/item/attacking_item, mob/user)
-	if(!istype(attacking_item, /obj/item/arrow))
-		to_chat(user, SPAN_WARNING("That's not an arrow!"))
-		return
-	if(!current_mag || current_mag.current_rounds == 1)
-		to_chat(user, SPAN_WARNING("[src] is already loaded!"))
-		return
-	var/obj/item/arrow/attacking_arrow = attacking_item
-	if (user.r_hand != src && user.l_hand != src)
-		to_chat(user, SPAN_WARNING("You need to hold [src] in your hand in order to nock [attacking_arrow]!"))
-		return
-	if (!isyautja(user))
-		to_chat(user, SPAN_WARNING("You're not nearly strong enough to pull back [src]'s drawstring!"))
-		return
-	ammo = GLOB.ammo_list[attacking_arrow.ammo_datum]
-	playsound(user, reload_sound, 25, 1)
-	to_chat(user, SPAN_NOTICE("You nock [attacking_arrow] onto [src]."))
-	current_mag.current_rounds++
-	qdel(attacking_arrow)
-	update_icon()
-	update_item_state(user)
-
-/obj/item/weapon/gun/bow/proc/update_item_state(mob/user)
-	if(!user)
-		return
-	var/hand = user.hand
-	if(user.get_inactive_hand() == src)
-		hand = !hand
-	if(hand)
-		user.update_inv_l_hand()
-	else
-		user.update_inv_r_hand()
-
-/obj/item/weapon/gun/bow/dropped(mob/user)
-	. = ..()
-	if(!current_mag || !current_mag.current_rounds)
-		return
-	to_chat(user, SPAN_WARNING("The projectile falls out of [src]!"))
-	unload()
-
-/obj/item/weapon/gun/bow/click_empty(mob/user)
-	update_icon()
-	update_item_state(user)
-	return
-
-/obj/item/ammo_magazine/internal/bow
-	name = "bow internal magazine"
-	caliber = "arrow"
-	max_rounds = 1
-	default_ammo = /datum/ammo/arrow
-
-/obj/item/arrow
-	name = "arrow"
-	w_class = SIZE_SMALL
-	icon = 'icons/obj/items/hunter/pred_gear.dmi'
-	icon_state = "arrow"
-	item_state = "arrow"
-	sharp = IS_SHARP_ITEM_ACCURATE
-	edge = TRUE
-	force = 20
-	explo_proof = TRUE
-	unacidable = TRUE
-
-	var/activated = FALSE
-	var/ammo_datum = /datum/ammo/arrow
-
-/obj/item/arrow/expl
-	name = "\improper activated arrow"
-	activated = TRUE
-	icon_state = "arrow_expl"
-	ammo_datum = /datum/ammo/arrow/expl
-
-/obj/item/arrow/attack_self(mob/user)
-	. = ..()
-	if (!isyautja(user))
-		to_chat(user, SPAN_NOTICE("You attempt to [activated ? "deactivate" : "activate"] [src], but nothing happens."))
-		return
-	if (activated)
-		activated = FALSE
-		icon_state = "arrow"
-		ammo_datum = /datum/ammo/arrow
-		to_chat(user, SPAN_NOTICE("You deactivate [src]."))
-		return
-	activated = TRUE
-	icon_state = "arrow_expl"
-	ammo_datum = /datum/ammo/arrow/expl
-	to_chat(user, SPAN_NOTICE("You activate [src]."))
-
-/obj/item/storage/belt/gun/quiver
-	name = "quiver strap"
-	desc = "A strap that can hold a bow with a quiver for arrows."
-	storage_slots = 8
-	max_storage_space = 20
-	icon_state = "quiver"
-	item_state = "s_marinebelt"
-	flags_equip_slot = SLOT_WAIST|SLOT_SUIT_STORE|SLOT_BACK // it's a quiver, quivers go on your back
-	max_w_class = SIZE_LARGE
-	icon = 'icons/obj/items/hunter/pred_gear.dmi'
-	item_icons = list(
-		WEAR_BACK = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
-		WEAR_WAIST = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
-		WEAR_J_STORE = 'icons/mob/humans/onmob/hunter/pred_gear.dmi'
-	)
-	can_hold = list(
-		/obj/item/weapon/gun/bow,
-		/obj/item/arrow,
-	)
-	explo_proof = TRUE
-	unacidable = TRUE
-
-/obj/item/storage/belt/gun/quiver/full/fill_preset_inventory()
-	handle_item_insertion(new /obj/item/weapon/gun/bow())
-	for(var/i = 1 to storage_slots - 1)
-		new /obj/item/arrow(src)
 
 #undef FLAY_STAGE_SCALP
 #undef FLAY_STAGE_STRIP

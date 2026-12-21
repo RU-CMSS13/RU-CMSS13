@@ -19,7 +19,10 @@
 //Radio channels
 #define RADIO_CHANNEL_BLANK "UNSET"
 #define RADIO_CHANNEL_ALMAYER "Almayer"
+#define RADIO_CHANNEL_BUNKER "Bunker"
 #define RADIO_CHANNEL_ALAMO "Alamo"
+#define RADIO_CHANNEL_OMAHA "Omaha"
+#define RADIO_CHANNEL_MIDWAY "Midway"
 #define RADIO_CHANNEL_COMMAND "Command"
 #define RADIO_CHANNEL_COLONY "Colony"
 #define RADIO_CHANNEL_DEPARTMENT "department"
@@ -87,6 +90,8 @@
 #define RADIO_CHANNEL_YAUTJA "Yautja"
 #define RADIO_CHANNEL_YAUTJA_OVERSEER "Overseer"
 #define RADIO_CHANNEL_YAUTJA_SPECOPS "Military"
+#define RADIO_CHANNEL_YAUTJA_STRANDED "Stranded"
+#define RADIO_CHANNEL_YAUTJA_BADBLOOD "Bad Blood"
 
 
 // Listening bug broadcast setting. Whether or not it plays only to ghosts with preferences, or doesn't show to ghosts at all.

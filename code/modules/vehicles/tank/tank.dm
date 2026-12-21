@@ -22,7 +22,7 @@
 	xenos_slots = 4
 
 	entrances = list(
-		"back" = list(0, 2)
+		"back" = list(0, 2),
 	)
 
 	movement_sound = 'sound/vehicles/tank_driving.ogg'
@@ -70,7 +70,7 @@
 		"bullet" = 0.4,
 		"explosive" = 0.8,
 		"blunt" = 0.8,
-		"abstract" = 1
+		"abstract" = 1,
 	)
 
 	explosive_resistance = 400
@@ -91,7 +91,7 @@
 /obj/vehicle/multitile/tank/load_role_reserved_slots()
 	var/datum/role_reserved_slots/RRS = new
 	RRS.category_name = "Crewmen"
-	RRS.roles = list(JOB_TANK_CREW, JOB_WO_CREWMAN, JOB_UPP_CREWMAN, JOB_PMC_CREWMAN)
+	RRS.roles = list(JOB_TANK_CREW, JOB_UPP_CREWMAN, JOB_PMC_CREWMAN, JOB_ARMY_TANK)
 	RRS.total = 2
 	role_reserved_slots += RRS
 

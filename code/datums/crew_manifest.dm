@@ -12,7 +12,7 @@ GLOBAL_DATUM_INIT(crew_manifest, /datum/crew_manifest, new)
 		"Engineering" = GLOB.ROLES_ENGINEERING,
 		"Requisitions" = GLOB.ROLES_REQUISITION,
 		"Medical" = GLOB.ROLES_MEDICAL,
-		"Miscellaneous" = GLOB.ROLES_MISC
+		"Miscellaneous" = GLOB.ROLES_MISC,
 	)
 
 /datum/crew_manifest/ui_static_data(mob/user)
@@ -39,19 +39,22 @@ GLOBAL_DATUM_INIT(crew_manifest, /datum/crew_manifest, new)
 	for(var/datum/data/record/record_entry in GLOB.data_core.general)
 		var/name = record_entry.fields["name"]
 		var/rank = record_entry.fields["rank"]
+		var/paygrade_prefix = record_entry.fields["paygrade_prefix"]
 		var/squad = record_entry.fields["squad"]
 		if(isnull(name) || isnull(rank))
 			continue
 
-		if(record_entry.fields["mob_faction"] != FACTION_MARINE && !(rank in USCM_SHARED_JOBS))
-			continue
+		if(!MODE_HAS_FLAG(MODE_SURVIVE))
+			if(record_entry.fields["mob_faction"] != FACTION_MARINE && !(rank in USCM_SHARED_JOBS))
+				continue
 
 		var/entry_dept = null
 		var/list/entry = list(
+			"paygrade_prefix" = paygrade_prefix,
 			"name" = name,
 			"rank" = rank,
 			"squad" = squad,
-			"is_active" = record_entry.fields["p_stat"]
+			"is_active" = record_entry.fields["p_stat"],
 		)
 
 		for(var/iterated_dept in departments)

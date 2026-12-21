@@ -162,7 +162,7 @@
 			cur_x = min(cur_x, width_inside)
 		if(cur_y == height_inside)
 			break
-		cur_x = half_chunk_size
+		cur_x = half_chunk_size + offset_x
 		cur_y += chunk_size
 		cur_y = min(cur_y, height_inside)
 
@@ -183,7 +183,7 @@
 		mob.hud_used.show_hud(HUD_STYLE_STANDARD)
 	mob.animate_movement = SLIDE_STEPS // Initial is incorrect
 
-	to_chat(usr, "Provide these values when asked for the MapTileImageTool: [width] [height] [half_chunk_size] [world.icon_size]")
+	to_chat(mob, "Provide these values when asked for the MapTileImageTool: [width] [height] [half_chunk_size] [world.icon_size]")
 
 //TODO: merge the vievars version into this or something maybe mayhaps
 /client/proc/cmd_debug_del_all()
@@ -191,7 +191,21 @@
 	set name = "Delete Instance"
 
 	// to prevent REALLY stupid deletions
-	var/blocked = list(/obj, /obj/item, /obj/effect, /obj/structure/machinery, /mob, /mob/living, /mob/living/carbon, /mob/living/carbon/xenomorph, /mob/living/carbon/human, /mob/dead, /mob/dead/observer, /mob/living/silicon, /mob/living/silicon/ai)
+	var/blocked = list(
+		/obj,
+		/obj/item,
+		/obj/effect,
+		/obj/structure/machinery,
+		/mob,
+		/mob/living,
+		/mob/living/carbon,
+		/mob/living/carbon/xenomorph,
+		/mob/living/carbon/human,
+		/mob/dead,
+		/mob/dead/observer,
+		/mob/living/silicon,
+		/mob/living/silicon/ai,
+		)
 	var/chosen_deletion = input(usr, "Type the path of the object you want to delete", "Delete:") as null|text
 	if(chosen_deletion)
 		chosen_deletion = text2path(chosen_deletion)

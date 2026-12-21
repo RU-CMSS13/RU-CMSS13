@@ -36,7 +36,7 @@
 	new_human.change_real_name(new_human, final_name)
 
 /datum/equipment_preset/synth/load_skills(mob/living/carbon/human/new_human)
-	new_human.allow_gun_usage = FALSE
+	ADD_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 	if(locked_generation)
 		new_human.set_skills(skills)
 		return
@@ -79,7 +79,7 @@
 		WEAR_WAIST = /obj/item/storage/belt/utility/full,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/maintenance_jack
+		WEAR_L_HAND = /obj/item/maintenance_jack,
 	)
 
 	var/survivor_variant = CIVILIAN_SURVIVOR
@@ -134,7 +134,7 @@
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/white,
 		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
-		WEAR_R_HAND = /obj/item/device/healthanalyzer
+		WEAR_R_HAND = /obj/item/device/healthanalyzer,
 	)
 
 	survivor_variant = MEDICAL_SURVIVOR
@@ -155,7 +155,7 @@
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/dress,
 		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
-		WEAR_R_HAND = /obj/item/device/healthanalyzer
+		WEAR_R_HAND = /obj/item/device/healthanalyzer,
 	)
 
 	survivor_variant = MEDICAL_SURVIVOR
@@ -177,7 +177,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/latex,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe
+		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
 	)
 
 	survivor_variant = MEDICAL_SURVIVOR
@@ -216,7 +216,7 @@
 		WEAR_R_HAND = /obj/item/device/motiondetector,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/dress,
-		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe
+		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
 	)
 
 	survivor_variant = SCIENTIST_SURVIVOR
@@ -236,7 +236,7 @@
 		WEAR_R_HAND = /obj/item/device/motiondetector,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/white,
-		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe
+		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
 	)
 
 	survivor_variant = SCIENTIST_SURVIVOR
@@ -254,7 +254,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/latex,
 		WEAR_R_HAND = /obj/item/stack/sandbags_empty/half,
 		WEAR_FEET = /obj/item/clothing/shoes/laceup/brown,
-		WEAR_L_HAND = /obj/item/tool/pickaxe
+		WEAR_L_HAND = /obj/item/tool/pickaxe,
 	)
 
 	survivor_variant = SCIENTIST_SURVIVOR
@@ -275,7 +275,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/yellow,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/maintenance_jack
+		WEAR_L_HAND = /obj/item/maintenance_jack,
 	)
 
 	survivor_variant = ENGINEERING_SURVIVOR
@@ -292,7 +292,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/yellow,
 		WEAR_R_HAND = /obj/item/storage/pouch/electronics/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/maintenance_jack
+		WEAR_L_HAND = /obj/item/maintenance_jack,
 	)
 
 	survivor_variant = ENGINEERING_SURVIVOR
@@ -310,7 +310,7 @@
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
 		WEAR_L_HAND = /obj/item/maintenance_jack,
-		WEAR_R_HAND = /obj/item/reagent_container/glass/watertank/atmos
+		WEAR_R_HAND = /obj/item/reagent_container/glass/watertank/atmos,
 	)
 
 	survivor_variant = ENGINEERING_SURVIVOR
@@ -329,7 +329,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/brown,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/brown,
-		WEAR_L_HAND = /obj/item/tool/pickaxe/hammer
+		WEAR_L_HAND = /obj/item/tool/pickaxe/hammer,
 	)
 
 	survivor_variant = ENGINEERING_SURVIVOR
@@ -369,7 +369,7 @@
 		WEAR_R_HAND = /obj/item/tool/mop,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/galoshes,
-		WEAR_L_HAND = /obj/item/weapon/twohanded/spear
+		WEAR_L_HAND = /obj/item/weapon/twohanded/spear,
 	)
 
 /datum/equipment_preset/synth/survivor/fisher_synth
@@ -385,7 +385,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/brown,
 		WEAR_R_HAND = /obj/item/fishing_pole,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/brown,
-		WEAR_L_HAND = /obj/item/reagent_container/food/snacks/fishable/crab
+		WEAR_L_HAND = /obj/item/reagent_container/food/snacks/fishable/crab,
 	)
 
 /datum/equipment_preset/synth/survivor/hydro_synth
@@ -400,7 +400,7 @@
 		WEAR_JACKET = /obj/item/clothing/suit/storage/jacket/marine/vest,
 		WEAR_HANDS = /obj/item/clothing/gloves/brown,
 		WEAR_R_HAND = /obj/item/tool/hatchet,
-		WEAR_FEET = /obj/item/clothing/shoes/brown
+		WEAR_FEET = /obj/item/clothing/shoes/brown,
 	)
 
 /datum/equipment_preset/synth/survivor/chef_synth
@@ -416,7 +416,7 @@
 		WEAR_JACKET = /obj/item/clothing/suit/chef/classic,
 		WEAR_HANDS = /obj/item/clothing/gloves/latex,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/tool/kitchen/knife/butcher
+		WEAR_L_HAND = /obj/item/tool/kitchen/knife/butcher,
 	)
 
 /datum/equipment_preset/synth/survivor/teacher_synth
@@ -432,7 +432,7 @@
 		WEAR_WAIST = /obj/item/reagent_container/spray/cleaner,
 		WEAR_R_HAND = /obj/item/storage/fancy/crayons,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/weapon/butterfly/switchblade
+		WEAR_L_HAND = /obj/item/weapon/butterfly/switchblade,
 	)
 
 /datum/equipment_preset/synth/survivor/freelancer_synth
@@ -450,7 +450,7 @@
 		WEAR_R_HAND = /obj/item/storage/pouch/flare/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/upp/knife,
 		WEAR_L_HAND = /obj/item/storage/large_holster/katana/full,
-		WEAR_ACCESSORY = /obj/item/clothing/accessory/patch/freelancer_patch
+		WEAR_ACCESSORY = /obj/item/clothing/accessory/patch/freelancer_patch,
 	)
 
 /datum/equipment_preset/synth/survivor/surveyor_synth
@@ -468,7 +468,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/marine/veteran,
 		WEAR_R_HAND = /obj/item/storage/box/lightstick,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/storage/large_holster/machete/full
+		WEAR_L_HAND = /obj/item/storage/large_holster/machete/full,
 	)
 
 /datum/equipment_preset/synth/survivor/trucker_synth
@@ -480,7 +480,7 @@
 		WEAR_IN_BACK = /obj/item/pamphlet/upgradeable/powerloader,
 		WEAR_R_HAND = /obj/item/hardpoint/locomotion/van_wheels,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/weapon/baseballbat/metal
+		WEAR_L_HAND = /obj/item/weapon/baseballbat/metal,
 	)
 
 /datum/equipment_preset/synth/survivor/bartender_synth
@@ -496,7 +496,7 @@
 		WEAR_R_HAND = /obj/item/storage/beer_pack,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/weapon/baseballbat
+		WEAR_L_HAND = /obj/item/weapon/baseballbat,
 	)
 
 /datum/equipment_preset/synth/survivor/atc_synth
@@ -514,7 +514,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/marine/veteran,
 		WEAR_R_HAND = /obj/item/storage/box/lightstick/red,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/storage/large_holster/machete/full
+		WEAR_L_HAND = /obj/item/storage/large_holster/machete/full,
 	)
 
 /datum/equipment_preset/synth/survivor/journalist_synth
@@ -530,7 +530,7 @@
 		WEAR_WAIST = /obj/item/device/camera/oldcamera,
 		WEAR_R_HAND = /obj/item/device/broadcasting,
 		WEAR_FEET = /obj/item/clothing/shoes/dress,
-		WEAR_L_HAND = /obj/item/weapon/butterfly/switchblade
+		WEAR_L_HAND = /obj/item/weapon/butterfly/switchblade,
 	)
 
 /datum/equipment_preset/synth/survivor/detective_synth
@@ -578,7 +578,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/marine/veteran,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/storage/large_holster/machete/full
+		WEAR_L_HAND = /obj/item/storage/large_holster/machete/full,
 	)
 
 	survivor_variant = SECURITY_SURVIVOR
@@ -605,7 +605,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/black,
 		WEAR_R_STORE = /obj/item/storage/pouch/tools/full,
 		WEAR_FEET = /obj/item/clothing/shoes/marine/knife,
-		WEAR_L_HAND = /obj/item/weapon/classic_baton
+		WEAR_L_HAND = /obj/item/weapon/classic_baton,
 	)
 
 	survivor_variant = SECURITY_SURVIVOR
@@ -630,7 +630,7 @@
 		WEAR_HANDS = /obj/item/clothing/gloves/botanic_leather,
 		WEAR_FEET = /obj/item/clothing/shoes/dress,
 		WEAR_R_HAND = /obj/item/clipboard,
-		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe
+		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
 	)
 
 	survivor_variant = CORPORATE_SURVIVOR
@@ -639,6 +639,9 @@
 /datum/equipment_preset/synth/survivor/icc_synth
 	name = "Survivor - Synthetic - Interstellar Commerce Commission Synthetic"
 	idtype = /obj/item/card/id/silver/cl
+	assignment = "Interstellar Commerce Commission Synthetic"
+	faction = FACTION_MARSHAL
+	faction_group = list(FACTION_MARSHAL, FACTION_SURVIVOR)
 	role_comm_title = "ICC Syn"
 	minimap_background = "background_cmb"
 	equipment_to_spawn = list(
@@ -655,7 +658,7 @@
 		WEAR_IN_JACKET = /obj/item/device/taperecorder,
 		WEAR_FEET = /obj/item/clothing/shoes/dress,
 		WEAR_R_HAND = /obj/item/device/camera,
-		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe
+		WEAR_L_HAND = /obj/item/weapon/twohanded/fireaxe,
 	)
 
 	survivor_variant = CORPORATE_SURVIVOR
@@ -685,7 +688,7 @@
 		WEAR_WAIST = /obj/item/clipboard,
 		WEAR_JACKET = /obj/item/clothing/suit/storage/hybrisa/wy_Pilot,
 		WEAR_FEET = /obj/item/clothing/shoes/dress,
-		WEAR_L_HAND = /obj/item/weapon/telebaton
+		WEAR_L_HAND = /obj/item/weapon/telebaton,
 	)
 	survivor_variant = CORPORATE_SURVIVOR
 
@@ -708,14 +711,16 @@
 	languages = list(LANGUAGE_ENGLISH, LANGUAGE_APOLLO, LANGUAGE_JAPANESE, LANGUAGE_SPANISH)
 	/// Used to set species when loading race
 	var/joe_type = SYNTH_WORKING_JOE
+	var/corp_label = /datum/element/corp_label/seegson
 
 /datum/equipment_preset/synth/working_joe/New()
 	. = ..()
 	access = get_access(ACCESS_LIST_MARINE_ALL)
 
 /datum/equipment_preset/synth/working_joe/load_race(mob/living/carbon/human/new_human)
-	. = ..()
 	new_human.set_species(joe_type)
+	if(corp_label)
+		new_human.AddElement(corp_label)
 	new_human.bubble_icon = "robot"
 	new_human.gender = MALE
 	new_human.flavor_text = ""
@@ -735,6 +740,7 @@
 	return
 
 /datum/equipment_preset/synth/working_joe/load_skills(mob/living/carbon/human/new_human)
+	. = ..()
 	new_human.set_skills(skills)
 
 /datum/equipment_preset/synth/working_joe/load_gear(mob/living/carbon/human/new_human)
@@ -747,6 +753,43 @@
 	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset/almayer/mt(new_human), WEAR_L_EAR)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/sling(new_human), WEAR_L_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/device/working_joe_pda(new_human.back), WEAR_IN_L_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/construction(new_human), WEAR_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/spray/cleaner(new_human.back), WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/spray/cleaner(new_human.back), WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/glass/bucket(new_human.back), WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/mop(new_human.back), WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/bag/trash(new_human), WEAR_L_HAND)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/accessory/storage/droppouch(new_human), WEAR_ACCESSORY)
+	new_human.equip_to_slot_or_del(new /obj/item/circuitboard/apc(new_human.back), WEAR_IN_ACCESSORY)
+	new_human.equip_to_slot_or_del(new /obj/item/circuitboard/airlock(new_human.back), WEAR_IN_ACCESSORY)
+	new_human.equip_to_slot_or_del(new /obj/item/cell(new_human.back), WEAR_IN_ACCESSORY)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/wet_sign(new_human.back), WEAR_IN_ACCESSORY)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/metal/medium_stack(new_human.back), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/glass/reinforced/medium_stack(new_human.back), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/maintenance_jack(new_human), WEAR_J_STORE)
+
+/datum/equipment_preset/synth/working_joe/colony
+	name = "Synthetic - Colony Working Joe"
+	faction = FACTION_COLONIST
+	faction_group = FACTION_LIST_ARES_ALONE
+	assignment = JOB_COLONY_JOE
+	job_title = JOB_COLONY_JOE
+
+	languages = list(LANGUAGE_ENGLISH, LANGUAGE_ARTEMIS, LANGUAGE_JAPANESE, LANGUAGE_SPANISH)
+
+/datum/equipment_preset/synth/working_joe/colony/New()
+	. = ..()
+	access = get_access(ACCESS_LIST_COLONIAL_ALL) + get_region_accesses(2) + get_region_accesses(4) + ACCESS_MARINE_RESEARCH
+
+/datum/equipment_preset/synth/working_joe/colony/load_gear(mob/living/carbon/human/new_human)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/under/rank/synthetic/joe(new_human), WEAR_BODY)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/shoes/dress(new_human), WEAR_FEET) //don't remove shrap by yourself, go to android maintenance or have ARES call a human handler!
+	new_human.equip_to_slot_or_del(new /obj/item/storage/backpack/marine/satchel(new_human), WEAR_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/belt/utility/full(new_human), WEAR_WAIST)
+	new_human.equip_to_slot_or_del(new /obj/item/device/defibrillator/synthetic/seegson(new_human.belt), WEAR_IN_BELT)
+	new_human.equip_to_slot_or_del(new /obj/item/device/lightreplacer(new_human.belt), WEAR_IN_BELT)
+	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset(new_human), WEAR_L_EAR)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/survival/synth(new_human), WEAR_L_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/construction(new_human), WEAR_R_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/spray/cleaner(new_human.back), WEAR_IN_BACK)
 	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/spray/cleaner(new_human.back), WEAR_IN_BACK)
@@ -792,17 +835,60 @@
 	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/metal/large_stack(new_human.back), WEAR_IN_R_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/glass/reinforced/large_stack(new_human.back), WEAR_IN_R_STORE)
 
+
+/datum/equipment_preset/synth/working_joe/engi/colony
+	name = "Synthetic - Colony Hazmat Joe"
+	joe_type = SYNTH_HAZARD_JOE
+	faction = FACTION_COLONIST
+	faction_group = FACTION_LIST_ARES_ALONE
+	assignment = JOB_COLONY_JOE
+	job_title = JOB_COLONY_JOE
+	languages = list(LANGUAGE_ENGLISH, LANGUAGE_ARTEMIS, LANGUAGE_JAPANESE, LANGUAGE_SPANISH)
+
+/datum/equipment_preset/synth/working_joe/engi/colony/New()
+	. = ..()
+	access = get_access(ACCESS_LIST_COLONIAL_ALL) + get_region_accesses(2) + get_region_accesses(4) + ACCESS_MARINE_RESEARCH
+
+/datum/equipment_preset/synth/working_joe/engi/colony/load_gear(mob/living/carbon/human/new_human)
+	var/choice = rand(1,2)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/shoes/marine/joe(new_human), WEAR_FEET)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/backpack/marine/satchel(new_human), WEAR_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset(new_human), WEAR_L_EAR)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/gloves/marine/joe(new_human), WEAR_HANDS)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/weldingtool/hugetank, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/briefcase/inflatable/small(new_human), WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/extinguisher(new_human), WEAR_L_HAND)
+	new_human.equip_to_slot_or_del(new /obj/item/maintenance_jack(new_human), WEAR_J_STORE)
+
+	switch(choice)
+		if(1)
+			new_human.equip_to_slot_or_del(new /obj/item/clothing/under/rank/synthetic/joe/engi(new_human), WEAR_BODY)
+		if(2)
+			new_human.equip_to_slot_or_del(new /obj/item/clothing/under/rank/synthetic/joe/engi/overalls(new_human), WEAR_BODY)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/belt/utility/full(new_human), WEAR_WAIST)
+	new_human.equip_to_slot_or_del(new /obj/item/device/defibrillator/synthetic/seegson(new_human.belt), WEAR_IN_BELT)
+	new_human.equip_to_slot_or_del(new /obj/item/device/lightreplacer(new_human.back), WEAR_IN_BELT)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/survival/synth(new_human), WEAR_L_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/construction(new_human), WEAR_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/metal/medium_stack(new_human.back), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/glass/reinforced/medium_stack(new_human.back), WEAR_IN_R_STORE)
+
 /datum/equipment_preset/synth/working_joe/upp
 	name = "Synthetic - Dzho Automaton"
 	assignment = JOB_UPP_JOE
 	job_title = JOB_UPP_JOE
 	joe_type = SYNTH_UPP_JOE
-	idtype = /obj/item/card/id/dogtag
+	idtype = /obj/item/card/id/dogtag/upp
 	minimap_background = "background_upp"
 	skills = /datum/skills/dzho_automaton
 	faction_group = list(FACTION_UPP)
 	faction = FACTION_UPP
 	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_GERMAN, LANGUAGE_SPANISH, LANGUAGE_CHINESE, LANGUAGE_ENGLISH)
+	corp_label = /datum/element/corp_label/norcomm
+
+/datum/equipment_preset/synth/working_joe/upp/New()
+	. = ..()
+	access = get_access(ACCESS_LIST_UPP_ALL)
 
 /datum/equipment_preset/synth/working_joe/upp/load_gear(mob/living/carbon/human/new_human)
 	new_human.equip_to_slot_or_del(new /obj/item/clothing/under/rank/synthetic/upp_joe(new_human), WEAR_BODY)
@@ -826,7 +912,7 @@
 
 /datum/equipment_preset/synth/working_joe/upp/load_skills(mob/living/carbon/human/new_human)
 	. = ..()
-	new_human.allow_gun_usage = TRUE
+	REMOVE_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 
 /datum/equipment_preset/synth/working_joe/upp/load_race(mob/living/carbon/human/new_human)
 	. = ..()
@@ -835,8 +921,73 @@
 /datum/equipment_preset/synth/working_joe/load_name(mob/living/carbon/human/new_human, randomise)
 	if(faction == FACTION_UPP)
 		new_human.change_real_name(new_human, "Dzho Automaton №[rand(9)][rand(9)][ascii2text(rand(65, 90))][ascii2text(rand(65, 90))]")
+	else if(faction == FACTION_WY)
+		new_human.change_real_name(new_human, "Daniel [ascii2text(rand(65, 90))][ascii2text(rand(65, 90))][ascii2text(rand(65, 90))]/[rand(9)][rand(9)]")
 	else
 		new_human.change_real_name(new_human, "Working Joe #[rand(100)][rand(100)]")
+
+/datum/equipment_preset/synth/working_joe/upp/colony
+	name = "Synthetic - Colony Dzho Automaton"
+	assignment = JOB_UPP_COLONY_JOE
+	job_title = JOB_UPP_COLONY_JOE
+	faction_group = list(FACTION_UPP, FACTION_COLONIST)
+	faction = FACTION_UPP
+	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_GERMAN, LANGUAGE_SPANISH, LANGUAGE_CHINESE, LANGUAGE_ENGLISH, LANGUAGE_ARTEMIS)
+
+/datum/equipment_preset/synth/working_joe/upp/colony/load_gear(mob/living/carbon/human/new_human)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/under/rank/synthetic/upp_joe(new_human), WEAR_BODY)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(new_human), WEAR_FEET)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/backpack/lightpack/upp(new_human), WEAR_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/belt/utility/full(new_human), WEAR_WAIST)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/gloves/marine/veteran, WEAR_HANDS)
+	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset/distress/UPP/cct(new_human), WEAR_L_EAR)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/survival/synth(new_human), WEAR_L_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/construction(new_human), WEAR_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/spray/cleaner, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/glass/bucket, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/mop, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/weapon/baton, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/restraint/handcuffs/zip, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/restraint/handcuffs/zip, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/device/defibrillator/synthetic/hyperdyne, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/device/lightreplacer(new_human), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/metal/medium_stack(new_human), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/glass/reinforced/medium_stack(new_human), WEAR_IN_R_STORE)
+
+/datum/equipment_preset/synth/working_joe/upp/colony/load_skills(mob/living/carbon/human/new_human)
+	. = ..()
+	ADD_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
+
+/datum/equipment_preset/synth/working_joe/daniel
+	name = "Synthetic - Daniel"
+	assignment = JOB_DANIEL
+	job_title = JOB_DANIEL
+	faction_group = list(FACTION_WY, FACTION_COLONIST)
+	faction = FACTION_WY
+	languages = list(LANGUAGE_ENGLISH, LANGUAGE_ARTEMIS)
+	minimap_icon = "daniel"
+	joe_type = SYNTH_DANIEL
+	corp_label = /datum/element/corp_label/wy
+
+/datum/equipment_preset/synth/working_joe/daniel/New()
+	. = ..()
+	access = get_access(ACCESS_LIST_COLONIAL_ALL) + get_region_accesses(2) + get_region_accesses(4) + ACCESS_MARINE_RESEARCH
+
+/datum/equipment_preset/synth/working_joe/daniel/load_gear(mob/living/carbon/human/new_human)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/under/rank/synthetic/daniel(new_human), WEAR_BODY)
+	new_human.equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(new_human), WEAR_FEET)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/backpack/marine/satchel(new_human), WEAR_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/belt/utility/full(new_human), WEAR_WAIST)
+	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset(new_human), WEAR_L_EAR)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/survival/synth/black(new_human), WEAR_L_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/construction(new_human), WEAR_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/spray/cleaner, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/reagent_container/glass/bucket, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/mop, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/device/defibrillator/synthetic, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/device/lightreplacer(new_human), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/metal/medium_stack(new_human), WEAR_IN_R_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/stack/sheet/glass/reinforced/medium_stack(new_human), WEAR_IN_R_STORE)
 
 //*****************************************************************************************************/
 
@@ -959,7 +1110,7 @@
 
 /datum/equipment_preset/synth/infiltrator/load_skills(mob/living/carbon/human/new_human)
 	new_human.set_skills(/datum/skills/infiltrator_synthetic)
-	new_human.allow_gun_usage = TRUE
+	REMOVE_TRAIT(new_human, TRAIT_HUMAN_DISABLE_GUNS, TRAIT_SOURCE_SPECIES)
 
 /datum/equipment_preset/synth/infiltrator/load_gear(mob/living/carbon/human/new_human)
 	add_random_synth_infiltrator_equipment(new_human)
