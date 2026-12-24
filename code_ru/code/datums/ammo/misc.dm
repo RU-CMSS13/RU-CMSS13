@@ -61,15 +61,12 @@
 /datum/ammo/rocket/wp/chimera/do_at_max_range(obj/projectile/projectile)
 	drop_flame(get_turf(projectile), projectile.weapon_cause_data)
 
-//wont actually fire from above z-level, course current multi-z sucks
-//solution: no clue really, will leave it if someone decide to fix this
-
 /datum/ammo/bullet/chimera/flak
 	name = "flak autocannon bullet"
 	icon_state = "autocannon"
 	sound_hit = 'sound/weapons/vehicles/autocannon_flak_hit.ogg'
 	damage_falloff = 0
-	flags_ammo_behavior = AMMO_BALLISTIC|AMMO_STRIKES_SURFACE|AMMO_ANTIVEHICLE
+	flags_ammo_behavior = AMMO_BALLISTIC|AMMO_HITS_TARGET_TURF|AMMO_ANTIVEHICLE
 
 	accuracy = HIT_ACCURACY_TIER_8
 	scatter = 0
@@ -90,8 +87,8 @@
 	return 1
 
 /datum/ammo/bullet/chimera/flak/on_hit_obj(obj/O,obj/projectile/P)
-	burst(get_turf(P),P,damage_type, 2 , 3)
-	burst(get_turf(P),P,damage_type, 1 , 3 , 0)
+	burst(get_turf(O),P,damage_type, 2 , 3)
+	burst(get_turf(O),P,damage_type, 1 , 3 , 0)
 
 /datum/ammo/bullet/chimera/flak/on_hit_turf(turf/T,obj/projectile/P)
 	burst(get_turf(T),P,damage_type, 2 , 3)

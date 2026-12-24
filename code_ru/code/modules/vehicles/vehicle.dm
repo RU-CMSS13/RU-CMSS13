@@ -269,6 +269,10 @@
 		user.visible_message(SPAN_WARNING("[user] stops removing \the [old] on \the [src]."), SPAN_WARNING("You stop removing \the [old] on \the [src]."))
 		return
 
+	// Passengers can board while a cabin module is being removed.
+	if(QDELETED(old) || !(old in hardpoints) || !old.can_be_removed(user))
+		return
+
 	user.visible_message(SPAN_NOTICE("[user] removes \the [old] on \the [src]."), SPAN_NOTICE("You remove \the [old] on \the [src]."))
 
 	remove_hardpoint(old, user)

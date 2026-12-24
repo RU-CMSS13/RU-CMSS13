@@ -49,6 +49,8 @@
 		/obj/item/hardpoint/support/sensor_array,
 		/obj/item/hardpoint/secondary/doorgun,
 		/obj/item/hardpoint/secondary/doorgun/minigun,
+		/obj/item/hardpoint/secondary/blackfoot_transport,
+		/obj/item/hardpoint/secondary/blackfoot_pararescue,
 	)
 
 	entrances = list(
@@ -108,17 +110,35 @@
 	)
 
 	var/obj/structure/interior_exit/vehicle/blackfoot/back/back_door
+	var/obj/structure/blackfoot_winch/winch
 	var/obj/structure/flight_indicator/indicator
 
 	var/minimap_type = MINIMAP_FLAG_USCM
 
 /obj/blackfoot_shadow
+	name = "Blackfoot shadow"
+	desc = "Aim a ranged attack at the shadow to hit the aircraft overhead."
 	icon = 'icons/obj/vehicles/blackfoot.dmi'
 	pixel_x = -64
-	pixel_y = -160
-	layer = ABOVE_MOB_LAYER
-	flags_atom = NO_ZFALL|NOINTERACT
+	pixel_y = -32
+	layer = BELOW_MOB_LAYER
+	flags_atom = NO_ZFALL
 	anchored = TRUE
+	unacidable = TRUE
+	explo_proof = TRUE
+	var/obj/vehicle/multitile/blackfoot/aircraft
+
+/obj/blackfoot_shadow/Destroy()
+	aircraft = null
+	return ..()
+
+/obj/blackfoot_shadow/get_projectile_hit_boolean(obj/projectile/bullet)
+	// Only intercept aimed shots. A passing aircraft must not shield ground targets.
+	return bullet.original == src && !QDELETED(aircraft) && aircraft.shadow_holder == src && aircraft.surface_below(get_turf(aircraft)) == loc
+
+/obj/blackfoot_shadow/bullet_act(obj/projectile/bullet)
+	if(get_projectile_hit_boolean(bullet))
+		return aircraft.bullet_act(bullet)
 
 /obj/downwash_effect
 	icon = 'icons/obj/vehicles/blackfoot.dmi'
@@ -130,17 +150,48 @@
 /obj/vehicle/multitile/blackfoot/Initialize(mapload, ...)
 	. = ..()
 	AddComponent(/datum/component/tacmap, has_drawing_tools=FALSE, minimap_flag=minimap_type, has_update=FALSE)
-	RegisterSignal(src, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(update_rear_view))
 	update_icon()
 
 /obj/vehicle/multitile/blackfoot/Destroy()
+	QDEL_NULL(winch)
 	QDEL_NULL(shadow_holder)
-	UnregisterSignal(src, COMSIG_MOVABLE_Z_CHANGED)
 	. = ..()
 
 /obj/vehicle/multitile/blackfoot/proc/change_state(state)
 	src.state = state
-	indicator.update_icon(state)
+	if(state != STATE_VTOL)
+		winch?.retract()
+	indicator?.update_icon(state)
+
+/obj/vehicle/multitile/blackfoot/proc/can_rappel()
+	return state == STATE_VTOL && !busy && back_door?.open
+
+/// Trace the open column only as far as the first surface, including intermediate decks.
+/obj/vehicle/multitile/blackfoot/proc/surface_below(turf/start)
+	if(!istype(start, /turf/open_space))
+		return
+	var/turf/surface = SSmapping.get_turf_below(start)
+	while(istype(surface, /turf/open_space))
+		surface = SSmapping.get_turf_below(surface)
+	if(!surface || istype(surface, /turf/open/space))
+		return
+	var/area/landing_area = get_area(surface)
+	if(CEILING_IS_PROTECTED(landing_area.ceiling, CEILING_PROTECTION_TIER_1))
+		return
+	return surface
+
+/// A click on empty air represents the visible surface underneath it.
+/obj/vehicle/multitile/blackfoot/proc/resolve_target(atom/target)
+	var/turf/aim = get_turf(target)
+	if(!aim)
+		return
+	if(state != STATE_VTOL && state != STATE_FLIGHT)
+		return aim.z == z ? target : null
+	var/turf/column = locate(aim.x, aim.y, z)
+	if(istype(target, /turf/open_space))
+		return surface_below(column)
+	if(aim.z == z || surface_below(column) == aim)
+		return target
 
 /obj/vehicle/multitile/blackfoot/load_role_reserved_slots()
 	var/datum/role_reserved_slots/RRS = new
@@ -156,8 +207,8 @@
 	role_reserved_slots += RRS
 
 /obj/vehicle/multitile/blackfoot/can_install_hardpoint(obj/item/hardpoint/hardpoint, mob/user)
-	if(interior.get_passengers())
-		to_chat(user, SPAN_WARNING("Installing an hardpoint is unsafe when there are people inside the [src]."))
+	if(!interior?.ready || !back_door || interior.get_passengers())
+		to_chat(user, SPAN_WARNING("The cabin must be ready and empty before you can install a hardpoint."))
 		return FALSE
 
 	return TRUE
@@ -174,14 +225,8 @@
 /obj/vehicle/multitile/blackfoot/update_icon()
 	. = ..()
 
-	var/vtol_type
-
-	if(ispath(interior_map, /datum/map_template/interior/blackfoot))
-		vtol_type = ""
-	else if (ispath(interior_map, /datum/map_template/interior/blackfoot_doorgun))
-		vtol_type = "doorgun_"
-	else if (ispath(interior_map, /datum/map_template/interior/blackfoot_doorgun_minigun))
-		vtol_type = "doorgun_"
+	// All rear modules currently share the door-gun hull sprites.
+	var/vtol_type = (locate(/obj/item/hardpoint/secondary) in hardpoints) ? "doorgun_" : ""
 
 	switch (state)
 		if(STATE_VTOL, STATE_TAKEOFF_LANDING)
@@ -246,11 +291,23 @@
 	if(!.)
 		return
 
-	if(back_door.open)
+	winch?.retract()
+	if(back_door?.open && entrances)
 		update_rear_view()
 
-	shadow_holder.dir = dir
+	var/mob/gunner = seats[VEHICLE_GUNNER]
+	if(gunner)
+		update_gunner_camera(gunner)
+	if(shadow_holder)
+		shadow_holder.setDir(dir)
 	last_turn = world.time
+
+/obj/vehicle/multitile/blackfoot/proc/update_gunner_camera(mob/gunner)
+	if(!gunner.client)
+		return
+	var/list/rear = entrances["back"]
+	gunner.client.set_pixel_x(rear[1] * world.icon_size)
+	gunner.client.set_pixel_y(rear[2] * world.icon_size)
 
 /obj/vehicle/multitile/blackfoot/process(deltatime)
 	if (state == STATE_FLIGHT)
@@ -271,11 +328,13 @@
 	else if (state == STATE_FLIGHT)
 		fuel -= deltatime
 
-	if(fuel <= 0)
+	if(fuel <= 0 || health <= 0)
 		STOP_PROCESSING(SSsuperfastobj, src)
 		crash()
 
 /obj/vehicle/multitile/blackfoot/proc/crash()
+	busy = FALSE
+	QDEL_NULL(shadow_holder)
 	for(var/mob/living/carbon/human/passenger in interior.get_passengers())
 		var/turf/fall_turf = locate(x + rand(-5, 5), y + rand(-5, 5), z)
 
@@ -306,34 +365,23 @@
 
 	forceMove(below_turf)
 	cell_explosion(below_turf, 400, 50, EXPLOSION_FALLOFF_SHAPE_LINEAR, null, create_cause_data("blackfoot crash"))
-	qdel(shadow_holder)
 	entrances = null
 
-/obj/vehicle/multitile/blackfoot/before_move(direction)
-	if(back_door.open)
+/obj/vehicle/multitile/blackfoot/Moved(atom/oldloc, direction, Forced = FALSE)
+	. = ..()
+	winch?.retract()
+	if(back_door?.open)
 		update_rear_view()
+	if(shadow_holder && !busy)
+		update_shadow()
 
-	if(state != STATE_FLIGHT && state != STATE_VTOL)
-		return
-
-	if(busy)
-		return
-
-	var/turf/below = SSmapping.get_turf_below(get_step(get_turf(src), direction))
-
-	if(!below)
-		return
-
-	var/turf/shadow_turf = SSmapping.get_turf_below(below)
-
-	while(SSmapping.get_turf_below(shadow_turf))
-		if(!fits_in_turf(SSmapping.get_turf_below(shadow_turf)))
-			break
-
-		shadow_turf = SSmapping.get_turf_below(shadow_turf)
-
-	shadow_holder.dir = dir
-	shadow_holder.forceMove(shadow_turf)
+/obj/vehicle/multitile/blackfoot/proc/update_shadow()
+	var/turf/surface = surface_below(get_turf(src))
+	shadow_holder.setDir(dir)
+	if(surface)
+		shadow_holder.forceMove(surface)
+	else if(shadow_holder.loc)
+		shadow_holder.moveToNullspace()
 
 /obj/vehicle/multitile/blackfoot/add_seated_verbs(mob/living/M, seat)
 	if(!M.client)
@@ -365,6 +413,7 @@
 		give_action(M, /datum/action/human_action/blackfoot/toggle_engines)
 		give_action(M, /datum/action/human_action/blackfoot/toggle_targeting)
 	else if(seat == VEHICLE_GUNNER)
+		active_hp[VEHICLE_GUNNER] = locate(/obj/item/hardpoint/secondary/doorgun) in hardpoints
 		add_verb(M.client, list(
 			/obj/vehicle/multitile/proc/cycle_hardpoint,
 		))
@@ -458,7 +507,7 @@
 	M.client?.mouse_pointer_icon = initial(M.client?.mouse_pointer_icon)
 	var/obj/item/hardpoint/primary/chimera_launchers/launchers = locate() in hardpoints
 
-	if(launchers)
+	if(launchers && seat == VEHICLE_DRIVER)
 		launchers.safety = TRUE
 
 	for(var/atom/movable/screen/blackfoot/screen_to_remove as anything in custom_hud)
@@ -526,23 +575,18 @@
 	tug.dir = dir
 
 /obj/vehicle/multitile/blackfoot/proc/update_rear_view()
+	if(!back_door?.open || !entrances)
+		return
 	var/turf/open_space/blackfoot/new_turf = get_turf(back_door)
 	new_turf = locate(new_turf.x, new_turf.y + 1, new_turf.z)
-
-	var/turf/rear_turf
-
-	switch(dir)
-		if(SOUTH)
-			rear_turf = locate(x, y + 3, z)
-		if(NORTH)
-			rear_turf = locate(x, y - 1, z)
-		if(EAST)
-			rear_turf = locate(x - 2, y + 1, z)
-		if(WEST)
-			rear_turf = locate(x + 2, y + 1, z)
+	if(!istype(new_turf))
+		return
+	var/turf/rear_turf = back_door.get_exit_turf()
+	if(!rear_turf)
+		return
 
 	if(state == STATE_VTOL || state == STATE_FLIGHT)
-		rear_turf = SSmapping.get_turf_below(rear_turf)
+		rear_turf = SSmapping.get_turf_below(rear_turf) || rear_turf
 		new_turf.should_fall = TRUE
 	else
 		new_turf.should_fall = FALSE
@@ -590,9 +634,12 @@
 		back_door_turf.ChangeTurf(/turf/open_space/blackfoot)
 		update_rear_view()
 	else
+		winch?.retract()
 		addtimer(CALLBACK(src, PROC_REF(finish_close_rear_door)), 9 DECISECONDS, TIMER_UNIQUE|TIMER_OVERRIDE) // Account for animation time
 
 /obj/vehicle/multitile/blackfoot/proc/finish_close_rear_door()
+	if(!back_door || back_door.open)
+		return
 	var/turf/back_door_turf = get_turf(back_door)
 	back_door_turf = locate(back_door_turf.x, back_door_turf.y + 1, back_door_turf.z)
 	back_door_turf.ChangeTurf(/turf/open/void/vehicle)
@@ -646,15 +693,10 @@
 
 	forceMove(top_turf)
 
-	var/turf/shadow_turf = SSmapping.get_turf_below(get_turf(src))
-
-	while(SSmapping.get_turf_below(shadow_turf))
-		if(!fits_in_turf(SSmapping.get_turf_below(shadow_turf)))
-			break
-
-		shadow_turf = SSmapping.get_turf_below(shadow_turf)
-	shadow_holder = new(shadow_turf)
+	shadow_holder = new()
+	shadow_holder.aircraft = src
 	shadow_holder.icon_state = "[get_sprite_state()]_shadow"
+	update_shadow()
 	update_rear_view()
 	START_PROCESSING(SSsuperfastobj, src)
 	busy = FALSE
@@ -693,6 +735,8 @@
 	addtimer(CALLBACK(src, PROC_REF(finish_landing)), 18 SECONDS)
 
 /obj/vehicle/multitile/blackfoot/proc/finish_landing()
+	if(state != STATE_TAKEOFF_LANDING)
+		return
 	STOP_PROCESSING(SSsuperfastobj, src)
 
 	var/turf/below_turf = SSmapping.get_turf_below(get_turf(src))
@@ -704,7 +748,7 @@
 		below_turf = SSmapping.get_turf_below(below_turf)
 
 	forceMove(below_turf)
-	qdel(shadow_holder)
+	QDEL_NULL(shadow_holder)
 	flags_atom &= ~NO_ZFALL
 	change_state(STATE_DEPLOYED)
 	transition_engines() // Idle mode by default
@@ -794,6 +838,8 @@
 		return
 
 	launchers.safety = !launchers.safety
+	if(!launchers.safety)
+		active_hp[VEHICLE_DRIVER] = launchers
 
 	var/mob/user = seats[VEHICLE_DRIVER]
 
@@ -1373,7 +1419,7 @@
 		var/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/ammo = attack_item
 		var/obj/item/hardpoint/primary/chimera_launchers/launchers = locate() in linked_blackfoot.hardpoints
 
-		if(!launchers)
+		if(!launchers || ammo.gun_type != launchers.type)
 			return
 
 		launchers.try_add_clip(ammo, user)

@@ -16,6 +16,6 @@
 	icon_state = "chimera-ammo"
 	icon = 'icons/obj/vehicles/blackfoot_peripherals.dmi'
 	w_class = SIZE_LARGE
-	default_ammo = /obj/item/explosive/grenade/high_explosive
+	default_ammo = /datum/ammo/grenade_container/chimera_launcher/he
 	max_rounds = 5
 	gun_type = /obj/item/hardpoint/primary/chimera_launchers

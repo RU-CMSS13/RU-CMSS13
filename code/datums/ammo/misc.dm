@@ -433,6 +433,10 @@
 	name = "starburst shell"
 	nade_type = /obj/item/explosive/grenade/high_explosive/starshell
 
+/datum/ammo/grenade_container/chimera_launcher/he
+	name = "high explosive shell"
+	nade_type = /obj/item/explosive/grenade/high_explosive
+
 /datum/ammo/grenade_container/doorgun/hornet
 	name = "hornet shell"
 	nade_type = /obj/item/explosive/grenade/high_explosive/hornet

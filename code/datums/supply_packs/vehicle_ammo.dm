@@ -174,7 +174,7 @@
 	containername = "blackfoot ammo crate"
 	group = "Vehicle Ammo"
 
-/datum/supply_packs/blackfoot_ammo_flare
+/datum/supply_packs/blackfoot_ammo_he
 	name = "Chimera Launchers HE ammunition (x4)"
 	contains = list(
 		/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/he,
@@ -183,6 +183,17 @@
 		/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/he,
 	)
 	cost = 50
+	containertype = /obj/structure/closet/crate/weapon
+	containername = "blackfoot ammo crate"
+	group = "Vehicle Ammo"
+
+/datum/supply_packs/blackfoot_ammo_flak
+	name = "blackfoot flak ammunition (x2)"
+	contains = list(
+		/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/autocannon,
+		/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/autocannon,
+	)
+	cost = 40
 	containertype = /obj/structure/closet/crate/weapon
 	containername = "blackfoot ammo crate"
 	group = "Vehicle Ammo"

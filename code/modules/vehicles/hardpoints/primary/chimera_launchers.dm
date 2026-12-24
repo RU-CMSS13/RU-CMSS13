@@ -44,7 +44,10 @@
 		reload(user)
 		return
 
-	return ..()
+	var/obj/vehicle/multitile/blackfoot/aircraft = owner
+	target = aircraft?.resolve_target(target)
+	if(target)
+		return ..(target, user, params)
 
 // Just removes the sleep because it sucks
 /obj/item/hardpoint/primary/chimera_launchers/reload(mob/user)

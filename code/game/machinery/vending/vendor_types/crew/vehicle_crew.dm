@@ -1,5 +1,73 @@
 //------------VEHICLE MODULES VENDOR---------------
 
+/obj/structure/machinery/cm_vending/gear/blackfoot
+	name = "ColMarTech Blackfoot Parts Delivery System"
+	desc = "Issues one shared Blackfoot loadout per operation."
+	icon = 'icons/obj/structures/machinery/vending_64x32.dmi'
+	icon_state = "vehicle_gear"
+	bound_width = 64
+	vend_y_offset = -1
+	untippable = TRUE
+	unslashable = TRUE
+	req_access = list(ACCESS_MARINE_PILOT)
+	vendor_role = list(JOB_OPERATIONS_PILOT, JOB_DROPSHIP_CREW_CHIEF, JOB_DROPSHIP_PILOT, JOB_CAS_PILOT)
+	vend_flags = VEND_CLUTTER_PROTECTION|VEND_CATEGORY_CHECK|VEND_USE_VENDOR_FLAGS|VEND_TO_HAND
+	instanced_vendor_points = TRUE
+	show_points = FALSE
+	vend_delay = 4 SECONDS
+	vend_sound = 'sound/machines/medevac_extend.ogg'
+	var/available_categories = VEHICLE_INTEGRAL_AVAILABLE|VEHICLE_SUPPORT_AVAILABLE|VEHICLE_PRIMARY_AVAILABLE|VEHICLE_SECONDARY_AVAILABLE
+	var/list/ammo_issued = list()
+	listed_products = list(
+		list("INTEGRAL PARTS", 0, null, null, null),
+		list("Blackfoot thrusters", 0, /obj/item/hardpoint/locomotion/blackfoot_thrusters, VEHICLE_INTEGRAL_AVAILABLE, VENDOR_ITEM_MANDATORY),
+		list("SUPPORT MODULE", 0, null, null, null),
+		list("Sensor array", 0, /obj/item/hardpoint/support/sensor_array, VEHICLE_SUPPORT_AVAILABLE, VENDOR_ITEM_RECOMMENDED),
+		list("PRIMARY WEAPON (CHOOSE ONE)", 0, null, null, null),
+		list("Chimera launchers", 0, /obj/item/hardpoint/primary/chimera_launchers, VEHICLE_PRIMARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("Chimera rocket launchers", 0, /obj/item/hardpoint/primary/chimera_launchers/rocket, VEHICLE_PRIMARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("AC4-E flak autocannon", 0, /obj/item/hardpoint/primary/chimera_launchers/autocannon, VEHICLE_PRIMARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("REAR BAY (CHOOSE ONE)", 0, null, null, null),
+		list("Hornet door gun", 0, /obj/item/hardpoint/secondary/doorgun, VEHICLE_SECONDARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("Minigun door gun", 0, /obj/item/hardpoint/secondary/doorgun/minigun, VEHICLE_SECONDARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("Pararescue module", 0, /obj/item/hardpoint/secondary/blackfoot_pararescue, VEHICLE_SECONDARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("Transport module", 0, /obj/item/hardpoint/secondary/blackfoot_transport, VEHICLE_SECONDARY_AVAILABLE, VENDOR_ITEM_REGULAR),
+		list("AMMUNITION (FOUR PER TYPE)", 0, null, null, null),
+		list("Chimera starburst shells", 0, /obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo, null, VENDOR_ITEM_REGULAR),
+		list("Chimera HE shells", 0, /obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/he, null, VENDOR_ITEM_REGULAR),
+		list("Chimera WP rockets", 0, /obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/rocket, null, VENDOR_ITEM_REGULAR),
+		list("AC4-E flak rounds", 0, /obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo/autocannon, null, VENDOR_ITEM_REGULAR),
+		list("Hornet grenades", 0, /obj/item/ammo_magazine/hardpoint/doorgun_ammo/hornet, null, VENDOR_ITEM_REGULAR),
+		list("Minigun holotarget rounds", 0, /obj/item/ammo_magazine/hardpoint/doorgun_ammo/holotarget, null, VENDOR_ITEM_REGULAR),
+	)
+
+/obj/structure/machinery/cm_vending/gear/blackfoot/proc/can_issue(list/product)
+	if(!product[3])
+		return FALSE
+	if(product[4])
+		return !!(available_categories & product[4])
+	return ammo_issued[product[3]] < 4
+
+/obj/structure/machinery/cm_vending/gear/blackfoot/ui_data(mob/user)
+	var/list/stock = list()
+	for(var/list/product in listed_products)
+		stock += list(can_issue(product))
+	return list("stock_listing" = stock, "current_m_points" = 0)
+
+/obj/structure/machinery/cm_vending/gear/blackfoot/vendor_successful_vend(list/itemspec, mob/living/carbon/human/user)
+	// Reserve the whole slot before the delivery animation, even with multiple users.
+	if(stat & IN_USE)
+		return
+	if(!can_issue(itemspec))
+		to_chat(user, SPAN_WARNING("That module slot has already been claimed or the ammunition is depleted."))
+		vend_fail()
+		return
+	if(itemspec[4])
+		available_categories &= ~itemspec[4]
+	else
+		ammo_issued[itemspec[3]]++
+	return ..()
+
 /obj/structure/machinery/cm_vending/gear/vehicle_crew
 	name = "ColMarTech Vehicle Parts Delivery System"
 	desc = "An automated delivery system unit hooked up to the underbelly of the ship. Allows the crewmen to choose one set of free equipment for their vehicle at the start of operation and order more spare parts if provided with additional budget by Command. Can be accessed only by the Vehicle Crewmen."

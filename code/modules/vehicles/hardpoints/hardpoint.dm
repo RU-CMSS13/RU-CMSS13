@@ -658,6 +658,9 @@
 
 /// Adjust target based on random scatter angle.
 /obj/item/hardpoint/proc/simulate_scatter(obj/projectile/projectile_to_fire, atom/target, turf/curloc, turf/targloc)
+	// A planar scatter ray would discard the target's z level.
+	if(curloc.z != targloc.z)
+		return target
 	var/fire_angle = Get_Angle(curloc, targloc)
 	var/total_scatter_angle = projectile_to_fire.scatter
 

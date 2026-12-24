@@ -26,18 +26,21 @@
 	var/interior_type = /datum/map_template/interior/blackfoot_doorgun
 
 /obj/item/hardpoint/secondary/doorgun/on_install(obj/vehicle/multitile/vehicle)
+	. = ..()
 	if(!istype(vehicle, /obj/vehicle/multitile/blackfoot))
 		return
 
 	var/obj/vehicle/multitile/blackfoot/blackfoot = vehicle
 
+	QDEL_NULL(blackfoot.interior)
 	blackfoot.interior = new(blackfoot)
 	blackfoot.interior_map = interior_type
 	INVOKE_ASYNC(blackfoot, TYPE_PROC_REF(/obj/vehicle/multitile, do_create_interior))
 	blackfoot.update_icon()
 
-/obj/item/hardpoint/secondary/doorgun/reset_rotation()
-	rotate(turning_angle(dir, NORTH))
+/obj/item/hardpoint/secondary/doorgun/get_origin_turf()
+	var/obj/vehicle/multitile/blackfoot/aircraft = owner
+	return aircraft?.back_door?.get_exit_turf()
 
 /obj/item/hardpoint/secondary/doorgun/in_firing_arc(atom/target)
 	return !..() // Just return the opposite since it fires in the back
@@ -56,7 +59,9 @@
 		reload(user)
 		return
 
-	return ..()
+	target = blackfoot_owner.resolve_target(target)
+	if(target)
+		return ..(target, user, params)
 
 // Just removes the sleep because it sucks
 /obj/item/hardpoint/secondary/doorgun/reload(mob/user)

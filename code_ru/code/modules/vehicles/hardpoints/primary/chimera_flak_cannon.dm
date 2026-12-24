@@ -21,3 +21,11 @@
 		GUN_FIREMODE_AUTOMATIC,
 	)
 	fire_delay = 1 SECONDS
+
+/obj/item/hardpoint/primary/chimera_launchers/autocannon/in_firing_arc(atom/target)
+	var/turf/muzzle = get_origin_turf()
+	var/turf/aim = get_turf(target)
+	// A shot straight down has no horizontal angle to compare with the nose.
+	if(aim && muzzle && aim.x == muzzle.x && aim.y == muzzle.y && aim.z < muzzle.z)
+		return TRUE
+	return ..()

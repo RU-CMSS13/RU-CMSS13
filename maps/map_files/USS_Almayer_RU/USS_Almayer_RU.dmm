@@ -6975,17 +6975,6 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"arf" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/platform/metal/almayer,
-/obj/structure/machinery/light{
-	dir = 4
-	},
-/obj/structure/largecrate/random/case/double{
-	layer = 2.9
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/hallways/hangar)
 "arg" = (
 /obj/structure/pipes/vents/pump/no_boom/gas/ares{
 	dir = 1;
@@ -7241,7 +7230,13 @@
 	pixel_y = 6;
 	serial_number = 10
 	},
-/obj/structure/landing_pad_folded,
+/obj/structure/surface/rack,
+/obj/item/clothing/under/marine/officer/pilot/flight,
+/obj/item/clothing/under/marine/officer/pilot/flight,
+/obj/item/clothing/suit/storage/jacket/marine/pilot,
+/obj/item/clothing/suit/storage/jacket/marine/pilot,
+/obj/item/clothing/glasses/sunglasses/aviator,
+/obj/item/clothing/glasses/sunglasses/aviator,
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/hangar)
 "arK" = (
@@ -7350,7 +7345,8 @@
 	pixel_x = -6;
 	pixel_y = -3
 	},
-/obj/item/hardpoint/support/sensor_array{
+/obj/item/flight_cpu{
+	anchored = 1;
 	pixel_x = 6;
 	pixel_y = -6
 	},
@@ -7482,16 +7478,6 @@
 	pixel_y = 32
 	},
 /turf/open/floor/almayer/plating/northeast,
-/area/almayer/hallways/hangar)
-"asq" = (
-/obj/structure/surface/rack,
-/obj/item/clothing/under/marine/officer/pilot/flight,
-/obj/item/clothing/under/marine/officer/pilot/flight,
-/obj/item/clothing/suit/storage/jacket/marine/pilot,
-/obj/item/clothing/suit/storage/jacket/marine/pilot,
-/obj/item/clothing/glasses/sunglasses/aviator,
-/obj/item/clothing/glasses/sunglasses/aviator,
-/turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/hangar)
 "asr" = (
 /obj/structure/bed/chair/comfy/alpha{
@@ -12245,10 +12231,6 @@
 /obj/effect/decal/warning_stripes{
 	icon_state = "S"
 	},
-/obj/item/hardpoint/primary/chimera_launchers{
-	pixel_y = 7;
-	pixel_x = -4
-	},
 /turf/open/floor/almayer/plating/northeast,
 /area/almayer/hallways/hangar)
 "aFc" = (
@@ -12499,7 +12481,6 @@
 	pixel_x = 2
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/item/hardpoint/locomotion/blackfoot_thrusters,
 /turf/open/floor/almayer/plating/northeast,
 /area/almayer/hallways/hangar)
 "aFI" = (
@@ -81252,7 +81233,7 @@
 /turf/open/floor/wood/ship,
 /area/almayer/command/combat_correspondent)
 "phw" = (
-/obj/item/hardpoint/secondary/doorgun/minigun,
+/obj/structure/landing_pad_folded,
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
 "pij" = (
@@ -81307,11 +81288,6 @@
 /obj/item/trash/crushed_cup{
 	pixel_y = 22;
 	layer = 4
-	},
-/obj/item/flight_cpu{
-	anchored = 1;
-	pixel_y = 5;
-	pixel_x = 29
 	},
 /turf/open/floor/almayer/plating_striped/north,
 /area/almayer/hallways/hangar)
@@ -99206,6 +99182,7 @@
 /turf/open/floor/almayer/sterile_green_side/north,
 /area/almayer/medical/operating_room_three)
 "wFi" = (
+/obj/structure/machinery/cm_vending/gear/blackfoot,
 /obj/structure/sign/poster{
 	desc = "This poster features Audrey Rainwater standing in a jacuzzi. She was the July 2182 centerfold in House Bunny Gentleman's Magazine. Don't ask how you know that.";
 	icon_state = "poster16";
@@ -143309,10 +143286,10 @@ aaa
 sGw
 dvD
 eWs
-asq
-sir
+btO
+dTI
 arJ
-arf
+sir
 aqW
 aqA
 bcm
