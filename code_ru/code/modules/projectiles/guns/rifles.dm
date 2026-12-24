@@ -95,7 +95,7 @@
 	var/mob/living/carbon/human/H = user
 	if(!istype(H))
 		return
-	if(H.belt == /obj/item/storage/belt/gun/xm52 && istype(H.wear_suit, /obj/item/clothing/suit/storage/marine/m40))
+	if(H.belt == /obj/item/storage/belt/gun/magnetic/xm52 && istype(H.wear_suit, /obj/item/clothing/suit/storage/marine/m40))
 		addtimer(CALLBACK(src, PROC_REF(retrieve_to_slot), H, WEAR_WAIST), 0.3 SECONDS, TIMER_UNIQUE|TIMER_NO_HASH_WAIT)
 
 /obj/item/weapon/gun/rifle/xm52/retrieve_to_slot(mob/living/carbon/human/user, retrieval_slot)
