@@ -218,6 +218,8 @@
 
 /datum/ammo/energy/walker/plasma
 	name = "Hi-Power Plasma Beam"
+	icon = 'code_ru/icons/obj/vehicles/mech_plasma.dmi'
+	icon_state = "l55_bolt"
 
 	accurate_range = 8
 	max_range = 21

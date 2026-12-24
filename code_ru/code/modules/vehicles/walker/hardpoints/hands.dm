@@ -2,11 +2,18 @@
 	name = "Mecha Hand"
 	desc = "Allows mecha to hold weapons. You can use a screwdriver to remove any equipment installed in this slot."
 
+	disp_icon_state = "mech_part"
 	hdpt_layer = HDPT_LAYER_SUPPORT
 	firing_arc = 120
-	destruction_on_zero = FALSE
 
 	mount_class = GUN_MOUNT_MECHA
+
+/obj/item/hardpoint/walker/hand/deactivate(obj/vehicle/walker/vessel)
+	. = ..()
+	if(health > 0 || !vessel || owner != vessel)
+		return
+	vessel.visible_message(SPAN_DANGER("[src] tears free from [vessel]!"))
+	vessel.remove_hardpoint(src)
 
 /obj/item/hardpoint/walker/hand/get_icon_image(x_offset, y_offset, new_dir, type_slot)
 	type_slot = slot == WALKER_HARDPOIN_LEFT_HAND ? "_l_hand" : "_r_hand"
@@ -51,11 +58,13 @@
 /obj/item/hardpoint/walker/hand/left
 	name = "Left Mecha Hand"
 	desc = "Allows mecha to hold weapons."
+	icon_state = "arm_l"
 
 	slot = WALKER_HARDPOIN_LEFT_HAND
 
 /obj/item/hardpoint/walker/hand/right
 	name = "Right Mecha Hand"
 	desc = "Allows mecha to hold weapons."
+	icon_state = "arm_r"
 
 	slot = WALKER_HARDPOIN_RIGHT_HAND

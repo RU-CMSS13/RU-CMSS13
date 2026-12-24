@@ -10,6 +10,9 @@
 	weight = 1
 
 /obj/item/hardpoint/walker/spinal/powerful_cooling
+	icon_state = "cooling"
+	disp_icon_state = "cooling"
+
 	name = "Active Cooling Circuit"
 	desc = "This very powerful cooling can take twice as much heat out of system! Allows do actions much faster, however consume a lot of energy."
 
@@ -50,6 +53,9 @@
 
 
 /obj/item/hardpoint/walker/spinal/artillery
+	icon_state = "radar"
+	disp_icon_state = "radar"
+
 	name = "Detection Array \"Night Hawk\""
 	desc = "Grant precision vision over entire battle field via special equipment of this hardpoint, additionaly grants very powerful motion detector at cost of faster reactor consumption."
 
@@ -94,6 +100,9 @@
 /obj/item/hardpoint/walker/spinal/tactical_missile
 	name = "M2558 \"Anti Tsiganskij Khutor\" Tactical Rocket Launcher"
 	desc = "\"Special Package Deliver System\" includes a pair of heavy optics with laser guidance system, and bunker buster rockets. Developen in 2123 for assistance in destructing illigal establishments."
+
+	icon_state = "m2558_module"
+	disp_icon_state = "redy_m2558"
 
 	weight = 1.5
 

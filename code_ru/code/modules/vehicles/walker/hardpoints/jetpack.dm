@@ -1,4 +1,7 @@
 /obj/item/hardpoint/walker/spinal/jetpack
+	icon_state = "jetpack"
+	disp_icon_state = "jetpack"
+
 	name = "\"B-2 Spirit\" Jetpack"
 	desc = "Special \"B-2 Spirit\" modification, spread democracy where nobody can reach! Jump in and even faster move out of combat zone after delivering payload."
 

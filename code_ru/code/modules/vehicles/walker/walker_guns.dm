@@ -1,3 +1,23 @@
+// Validate the physical mount and the current pilot, including delayed shots.
+/obj/item/weapon/gun/proc/check_walker_pilot(mob/user)
+	var/static/list/weapon_groups = GROUPS_BY_ID
+	if(!istype(user) || QDELETED(user) || user != get_gun_user())
+		return FALSE
+	if(loc == user)
+		to_chat(user, SPAN_WARNING("This weapon can only be fired from a walker's cockpit."))
+		return FALSE
+	if(!(flags_mounted_gun_features & GUN_MOUNTED))
+		return FALSE
+	var/obj/item/hardpoint/walker/mount = gun_holder
+	if(!istype(mount) || QDELETED(mount) || !mount.health || mount.mounted_gun != src || loc != mount)
+		return FALSE
+	var/obj/vehicle/walker/vessel = mount.owner
+	if(!istype(vessel) || QDELETED(vessel) || vessel.chassis_destroyed || mount.loc != vessel)
+		return FALSE
+	if(vessel.hardpoints_by_slot[mount.slot] != mount || vessel.seats[VEHICLE_DRIVER] != user || user.loc != vessel)
+		return FALSE
+	return (mount.slot in weapon_groups[vessel.selected_group])
+
 //////////////////////////////////////////////////////////////
 // NORMAL GUNS
 
@@ -22,6 +42,96 @@
 	lineart_ru = TRUE
 
 	var/build_in_zoom = 0
+	var/pulse_state
+	var/charge_time = 0
+	var/discharge_time = 0
+	var/charge_timer
+	var/released_during_charge = FALSE
+
+/obj/effect/walker_pulse
+	icon = 'code_ru/icons/obj/vehicles/mech_pulse.dmi'
+	pixel_x = -24
+	pixel_y = -24
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_PLANE|VIS_INHERIT_LAYER
+
+/obj/item/hardpoint/walker/proc/show_weapon_pulse(weapon, phase, duration)
+	if(!owner)
+		return
+	var/mount = "spinal"
+	if(slot == WALKER_HARDPOIN_LEFT_HAND)
+		mount = "l_hand"
+	else if(slot == WALKER_HARDPOIN_RIGHT_HAND)
+		mount = "r_hand"
+	var/obj/effect/walker_pulse/pulse = new
+	owner.vis_contents += pulse
+	flick("[weapon]_[mount]_[phase]", pulse)
+	QDEL_IN(pulse, duration)
+
+/obj/item/weapon/gun/mounted/proc/needs_charge()
+	return TRUE
+
+/obj/item/weapon/gun/mounted/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE, charged = FALSE)
+	SIGNAL_HANDLER
+	if(!gun_holder && mount_class == GUN_MOUNT_MECHA)
+		return FALSE
+	if(!charge_time || charged)
+		return ..(source, object, location, control, params, bypass_checks)
+	var/obj/item/hardpoint/walker/hand/arm = gun_holder
+	if(!istype(arm) || !arm.owner || !source || source != get_gun_user() || !object || istype(object, /atom/movable/screen))
+		return FALSE
+	if(!arm.can_fire(source, object, params, FALSE))
+		return FALSE
+	if(charge_timer)
+		released_during_charge = FALSE
+		return COMSIG_MOB_CLICK_HANDLED
+	if(!needs_charge() || !has_ammunition())
+		return ..(source, object, location, control, params, bypass_checks)
+	if(world.time < last_fired + get_fire_delay())
+		return FALSE
+
+	released_during_charge = FALSE
+	arm.show_weapon_pulse(pulse_state, "charge", charge_time)
+	charge_timer = addtimer(CALLBACK(src, PROC_REF(finish_charge), source, object, location, control, params, bypass_checks, arm), charge_time, TIMER_STOPPABLE)
+	return COMSIG_MOB_CLICK_HANDLED
+
+/obj/item/weapon/gun/mounted/proc/finish_charge(mob/user, atom/object, turf/location, control, params, bypass_checks, obj/item/hardpoint/walker/hand/arm)
+	charge_timer = null
+	if(QDELETED(object) || gun_holder != arm || !check_walker_pilot(user))
+		return
+	start_fire(user, object, location, control, params, bypass_checks, TRUE)
+	if(released_during_charge && gun_firemode == GUN_FIREMODE_AUTOMATIC)
+		reset_fire()
+		SEND_SIGNAL(src, COMSIG_GUN_STOP_FIRE)
+
+/obj/item/weapon/gun/mounted/stop_fire(datum/source, atom/object, turf/location, control, params)
+	SIGNAL_HANDLER
+	if(charge_timer && source == get_gun_user() && callback_can_stop_fire?.Invoke(source, object, params))
+		released_during_charge = TRUE
+	return ..()
+
+/obj/item/weapon/gun/mounted/set_gun_user(mob/to_set)
+	if(charge_timer && to_set != get_gun_user())
+		deltimer(charge_timer)
+		charge_timer = null
+	return ..()
+
+/obj/item/weapon/gun/mounted/play_firing_sounds(obj/projectile/projectile_to_fire, mob/user)
+	. = ..()
+	var/obj/item/hardpoint/walker/arm = gun_holder
+	if(pulse_state && istype(arm))
+		arm.show_weapon_pulse(pulse_state, "fire", discharge_time)
+
+/obj/item/weapon/gun/mounted/able_to_fire(mob/user, is_point_blank = FALSE)
+	if(mount_class == GUN_MOUNT_MECHA && !check_walker_pilot(user))
+		return FALSE
+	return ..()
+
+// The commander's warning shot bypasses able_to_fire().
+/obj/item/weapon/gun/mounted/fire_into_air(mob/user)
+	if(mount_class != GUN_MOUNT_MECHA)
+		return ..()
+	return FALSE
 
 /obj/item/weapon/gun/mounted/update_icon()
 	return
@@ -36,6 +146,8 @@
 
 	icon_state = "mech_smartgun_parts"
 	item_state = "redy_smartgun"
+	pulse_state = "m56"
+	discharge_time = 0.3 SECONDS
 
 	current_mag = /obj/item/ammo_magazine/walker/smartgun
 	fire_sound = list('sound/weapons/heavy_weapon_firing_sounds/gun_smartgun1.ogg', 'sound/weapons/heavy_weapon_firing_sounds/gun_smartgun2.ogg', 'sound/weapons/heavy_weapon_firing_sounds/gun_smartgun3.ogg')
@@ -73,6 +185,8 @@
 
 	icon_state = "mech_minigun_parts"
 	item_state = "redy_minigun"
+	pulse_state = "m30"
+	discharge_time = 0.2 SECONDS
 
 	current_mag = /obj/item/ammo_magazine/walker/hmg
 	fire_sound = list('sound/weapons/gun_minigun.ogg')
@@ -114,6 +228,9 @@
 	mount_class = GUN_MOUNT_MECHA
 
 	charge_cost = 40
+	pulse_state = "m88"
+	charge_time = 0.3 SECONDS
+	discharge_time = 0.6 SECONDS
 	var/basic_charge_cost = 40
 	var/basic_fire_delay = 1.6 SECONDS
 
@@ -132,6 +249,9 @@
 	update_overheat_ammo_map()
 
 	. = ..()
+
+/obj/item/weapon/gun/mounted/mecha_wm88/needs_charge()
+	return !overheat
 
 /obj/item/weapon/gun/mounted/mecha_wm88/set_gun_config_values()
 	. = ..()
@@ -153,7 +273,7 @@
 	. = ..()
 
 /obj/item/weapon/gun/mounted/mecha_wm88/set_gun_user(mob/to_set)
-	var/mob/cached_gun_user = gun_user
+	var/mob/cached_gun_user = get_gun_user()
 
 	. = ..()
 
@@ -164,8 +284,8 @@
 	if(cached_gun_user)
 		UnregisterSignal(cached_gun_user, list(COMSIG_MOB_FIRED_GUN))
 
-	if(gun_user)
-		RegisterSignal(gun_user, COMSIG_MOB_FIRED_GUN, PROC_REF(after_fire_effect))
+	if(get_gun_user())
+		RegisterSignal(get_gun_user(), COMSIG_MOB_FIRED_GUN, PROC_REF(after_fire_effect))
 
 /obj/item/weapon/gun/mounted/mecha_wm88/set_bullet_traits()
 	LAZYADD(traits_to_give, list(
@@ -241,6 +361,8 @@
 
 	icon_state = "mech_shotgun8g_parts"
 	item_state = "redy_shotgun8g"
+	pulse_state = "m32"
+	discharge_time = 0.5 SECONDS
 
 	current_mag = /obj/item/ammo_magazine/walker/shotgun8g
 	fire_sound = list('sound/weapons/gun_type23.ogg')
@@ -262,8 +384,8 @@
 	name = "L55 \"Lazarus\" Heavy Plasma Cannon"
 	desc = "This is for sure abomination of mobile ground unit weapons. This gun consume a lot of energy and can have literally deadly recoil. Only heavy platforms can use it. Very limited edition, result can vary due to low production scale."
 
-	icon_state = "mech_shotgun8g_parts"
-	item_state = "redy_shotgun8g"
+	icon_state = "l55"
+	item_state = "redy_l55"
 
 	ammo = /datum/ammo/energy/walker/plasma
 	fire_sound = list('sound/effects/phasein.ogg')
@@ -271,6 +393,9 @@
 	mount_class = GUN_MOUNT_MECHA
 
 	charge_cost = 2000
+	pulse_state = "l55"
+	charge_time = 0.6 SECONDS
+	discharge_time = 1 SECONDS
 
 /obj/item/weapon/gun/mounted/mecha_plasma/set_gun_config_values()
 	. = ..()
@@ -315,16 +440,47 @@
 
 	lineart_ru = TRUE
 
-// Official CMs shitcoded something, so yea, they work not the same like supposed, SHITCODE
-/obj/item/weapon/gun/launcher/grenade/mounted/handle_fire(atom/target, mob/living/user, params)
-	. = TRUE
-	afterattack(target, user, params, null, TRUE)
+/obj/item/weapon/gun/launcher/grenade/mounted/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE)
+	SIGNAL_HANDLER
+	var/obj/item/hardpoint/walker/hand/arm = gun_holder
+	var/mob/pilot = get_gun_user()
+	if(!istype(arm) || !arm.owner || arm.mounted_gun != src || !pilot || source != pilot || pilot.throw_mode)
+		return FALSE
+	var/atom/aim = get_turf_on_clickcatcher(object, pilot, params)
+	if(QDELETED(aim) || !arm.can_fire(pilot, aim, params, FALSE))
+		return FALSE
 
-/obj/item/weapon/gun/launcher/grenade/mounted/afterattack(atom/target, mob/user, proximity_flag, click_parameters, force = FALSE)
-	if(!force)
-		return
-	. = ..()
-// FUCK them ALIVE to DEATH
+	set_target(aim)
+	SEND_SIGNAL(src, COMSIG_GUN_FIRE)
+	return COMSIG_MOB_CLICK_HANDLED
+
+/obj/item/weapon/gun/launcher/grenade/mounted/Fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield)
+	set waitfor = FALSE
+	if(!user || user != get_gun_user() || !gun_holder || !target)
+		return NONE
+	if(length(cylinder.contents) && get_dist(get_turf(user), get_turf(target)) <= 2)
+		var/obj/item/explosive/grenade/round_to_fire = cylinder.contents[1]
+		if(round_to_fire.dangerous)
+			to_chat(user, SPAN_WARNING("The grenade launcher beeps a warning noise. You are too close!"))
+			return NONE
+	return ..()
+
+/obj/item/weapon/gun/launcher/grenade/mounted/handle_fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield, check_for_attachment_fire, akimbo, fired_by_akimbo)
+	var/obj/item/hardpoint/walker/hand/arm = gun_holder
+	fire_grenade(target, user)
+	arm.show_weapon_pulse("g67", "fire", 0.6 SECONDS)
+	return TRUE
+
+/obj/item/weapon/gun/launcher/grenade/mounted/afterattack(atom/target, mob/user, flag)
+	return
+
+/obj/item/weapon/gun/launcher/grenade/mounted/able_to_fire(mob/living/user)
+	if(!check_walker_pilot(user))
+		return FALSE
+	return ..()
+
+/obj/item/weapon/gun/launcher/grenade/mounted/fire_into_air(mob/user)
+	return FALSE
 
 /obj/item/weapon/gun/launcher/grenade/mounted/update_icon()
 	return
@@ -337,8 +493,8 @@
 	name = "G67 \"Demoman\" Grenade Launcher"
 	desc = "Developed for long range air support and cutting off reinforcements, do very well with wiping out enemy fortifications. Do you know why is there only good demomans? Because all bad is dead already."
 
-	icon_state = "mech_smartgun_parts"
-	item_state = "redy_smartgun"
+	icon_state = "g67"
+	item_state = "redy_g67"
 
 	preload = /obj/item/explosive/grenade/incendiary/airburst
 
@@ -383,6 +539,14 @@
 
 	lineart_ru = TRUE
 
+/obj/item/weapon/gun/launcher/rocket/mounted/able_to_fire(mob/living/user)
+	if(!check_walker_pilot(user))
+		return FALSE
+	return ..()
+
+/obj/item/weapon/gun/launcher/rocket/mounted/fire_into_air(mob/user)
+	return FALSE
+
 /obj/item/weapon/gun/launcher/rocket/mounted/update_icon()
 	return
 
@@ -394,8 +558,8 @@
 	name = "Tactical Missile Launcher"
 	desc = "Tactical missile launcher."
 
-	icon_state = "mech_smartgun_parts"
-	item_state = "redy_smartgun"
+	icon_state = "m2558"
+	item_state = "redy_m2558"
 
 	current_mag = /obj/item/ammo_magazine/rocket/walker/brute
 	mount_class = GUN_MOUNT_MECHA
@@ -438,7 +602,7 @@
 	animate(laser_beam.visuals, alpha = initial(laser_beam.visuals.alpha), f_aiming_time, easing = SINE_EASING|EASE_OUT)
 
 	if(do_after(user, f_aiming_time, INTERRUPT_ALL, BUSY_ICON_HOSTILE))
-		if(!QDELETED(target))
+		if(!QDELETED(target) && check_walker_pilot(user))
 			. = ..()
 
 	target.overlays -= lockon_icon
@@ -507,6 +671,14 @@
 
 	lineart_ru = TRUE
 
+/obj/item/weapon/gun/flamer/mounted/able_to_fire(mob/user, is_point_blank = FALSE)
+	if(!check_walker_pilot(user))
+		return FALSE
+	return ..()
+
+/obj/item/weapon/gun/flamer/mounted/fire_into_air(mob/user)
+	return FALSE
+
 /obj/item/weapon/gun/flamer/mounted/update_icon()
 	return
 
@@ -527,3 +699,15 @@
 	mount_class = GUN_MOUNT_MECHA
 
 	charge_cost = 1
+
+/obj/item/weapon/gun/flamer/mounted/mecha_flamer/unleash_flame(atom/target, mob/living/user)
+	var/obj/item/hardpoint/walker/hand/arm = gun_holder
+	if(istype(arm) && length(current_mag?.reagents?.reagent_list))
+		arm.show_weapon_pulse("f40", "fire", 0.6 SECONDS)
+	return ..()
+
+/obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/play_firing_sounds(obj/projectile/projectile_to_fire, mob/user)
+	. = ..()
+	var/obj/item/hardpoint/walker/launcher = gun_holder
+	if(istype(launcher))
+		launcher.show_weapon_pulse("m2558", "fire", 0.7 SECONDS)

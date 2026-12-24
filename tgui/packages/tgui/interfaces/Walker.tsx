@@ -1,9 +1,15 @@
+/* RUCM CHANGE
 import { Fragment } from 'react';
 import { Table, TableCell, TableRow } from 'tgui/components/Table';
 
 import { useBackend } from '../backend';
 import { Collapsible, NoticeBox, ProgressBar, Section } from '../components';
 import { Window } from '../layouts';
+*/
+//RUCM START
+import { useBackend } from '../backend';
+import { Window } from '../layouts';
+//RUCM END
 
 interface HardpointValues {
   value_name: string;
@@ -12,6 +18,10 @@ interface HardpointValues {
 }
 
 interface HardpointInfo {
+  //RUCM START
+  zone: string;
+  weapon?: string;
+  //RUCM END
   name: string;
   integrity: number;
   hardpoint_data_additional: HardpointValues[];
@@ -23,11 +33,15 @@ interface ResistanceInfo {
 }
 
 interface WalkerInfo {
+  //RUCM START
+  hull_protection: number;
+  //RUCM END
   resistance_data: ResistanceInfo[];
   integrity: number;
   hardpoint_data: HardpointInfo[];
 }
 
+/* RUCM CHANGE
 export const Walker = () => {
   const { data } = useBackend<WalkerInfo>();
   const { resistance_data, integrity, hardpoint_data } = data;
@@ -121,3 +135,186 @@ const HardpointTable = (props: { readonly hardpoints: HardpointInfo[] }) => {
     </>
   );
 };
+*/
+//RUCM START
+const tone = (value: number) =>
+  value <= 25 ? 'critical' : value <= 60 ? 'warning' : 'normal';
+
+const format = (value: number) => Math.round(value * 10) / 10;
+
+// Sprite sheet rows follow the front view. The pilot's left is screen right.
+const zones = [
+  'hull',
+  'leftLeg',
+  'rightLeg',
+  'head',
+  'leftArm',
+  'rightArm',
+  'back',
+  'core',
+  'armor',
+];
+
+const weapons = [
+  'redy_minigun',
+  'redy_smartgun',
+  'redy_shotgun8g',
+  'redy_wm88',
+  'redy_flamer',
+  'redy_l55',
+  'redy_g67',
+  'redy_m2558',
+];
+
+const missileRackRow = zones.length + weapons.length * 2;
+
+function damageColumn(value?: number) {
+  if (value == null) return 5;
+  if (value <= 0) return 4;
+  if (value <= 25) return 3;
+  if (value <= 60) return 2;
+  return value < 100 ? 1 : 0;
+}
+
+function Schematic({ integrity, hardpoint_data }: WalkerInfo) {
+  return (
+    <div className="Walker__scan" aria-hidden="true">
+      {zones.map((zone, row) => {
+        const part = hardpoint_data.find((item) => item.zone === zone);
+        const value = zone === 'hull' ? integrity : part?.integrity;
+        let sprite = row;
+        const isArm = zone === 'leftArm' || zone === 'rightArm';
+        const isLeg = zone === 'leftLeg' || zone === 'rightLeg';
+        if ((isArm || isLeg) && (!part || part.integrity <= 0)) return null;
+        if (isArm && part) {
+          const weapon = weapons.indexOf(part.weapon ?? '');
+          if (weapon >= 0) {
+            sprite = zones.length + weapon * 2 + (zone === 'leftArm' ? 1 : 0);
+          }
+        }
+        if (zone === 'back' && part?.weapon === 'redy_m2558') {
+          sprite = missileRackRow;
+        }
+        return (
+          <div
+            key={zone}
+            className="Walker__layer"
+            style={{
+              backgroundPosition:
+                damageColumn(value) * 20 +
+                '% ' +
+                (sprite * 100) / missileRackRow +
+                '%',
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function Meter({ value }: { value: number }) {
+  return (
+    <div className="Walker__meter">
+      <div style={{ width: Math.min(100, Math.max(0, value)) + '%' }} />
+    </div>
+  );
+}
+
+function Module({ part }: { part: HardpointInfo }) {
+  return (
+    <div className={'Walker__part ' + tone(part.integrity)}>
+      <div className="Walker__line">
+        <span>{part.name}</span>
+        <b>{part.integrity <= 0 ? 'BROKEN' : format(part.integrity) + '%'}</b>
+      </div>
+      <Meter value={part.integrity} />
+      {part.hardpoint_data_additional.map((item, index) => (
+        <div
+          className={item.value_name === 'Meltdown' ? 'critical' : 'aux'}
+          key={item.value_name + index}
+        >
+          <div className="Walker__line">
+            <span>{item.value_name}</span>
+            <b>
+              {format(item.current_value)} / {format(item.max_value)}
+            </b>
+          </div>
+          {item.max_value > 0 && (
+            <Meter value={(100 * item.current_value) / item.max_value} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const Walker = () => {
+  const { data } = useBackend<WalkerInfo>();
+  const { resistance_data, integrity, hardpoint_data } = data;
+  const damaged = hardpoint_data.filter(
+    (part) => part.integrity > 0 && part.integrity < 100,
+  ).length;
+  const broken = hardpoint_data.filter((part) => part.integrity <= 0).length;
+  const count = hardpoint_data.length;
+  return (
+    <Window
+      title="CW13  //  Pilot diagnostics"
+      width={554}
+      height={count ? 374 + 46 * Math.ceil(count / 2) : 330}
+    >
+      <Window.Content fitted scrollable className="Walker">
+        <div className="Walker__body">
+          <div className="Walker__hero">
+            <Schematic {...data} />
+            <div className={'Walker__summary ' + tone(integrity)}>
+              <div className="Walker__label">
+                CW13 &nbsp; / &nbsp; HULL INTEGRITY &nbsp; / &nbsp; DR{' '}
+                {data.hull_protection}%
+              </div>
+              <div className="Walker__line">
+                <strong>{Math.max(0, integrity)}%</strong>
+                <b>
+                  {integrity <= 0
+                    ? 'DESTROYED'
+                    : integrity <= 25
+                      ? 'CRITICAL'
+                      : integrity <= 60
+                        ? 'WARNING'
+                        : 'STABLE'}
+                </b>
+              </div>
+              <Meter value={integrity} />
+              <div className="Walker__caption">
+                {count} installed &nbsp; / &nbsp; {damaged} damaged &nbsp; /
+                &nbsp; {broken} broken
+              </div>
+            </div>
+          </div>
+          <div className="Walker__label">Armour resistance</div>
+          <div className="Walker__resists">
+            {resistance_data.map(({ name, pct }) => (
+              <div key={name}>
+                {name}
+                <b className={pct < 0 ? 'critical' : ''}>
+                  {format(pct * 100)}%
+                </b>
+              </div>
+            ))}
+          </div>
+          <div className="Walker__label">Hardpoints</div>
+          {count ? (
+            <div className="Walker__parts">
+              {hardpoint_data.map((part, index) => (
+                <Module key={part.name + index} part={part} />
+              ))}
+            </div>
+          ) : (
+            <div className="Walker__empty">No hardpoints installed.</div>
+          )}
+        </div>
+      </Window.Content>
+    </Window>
+  );
+};
+//RUCM END
