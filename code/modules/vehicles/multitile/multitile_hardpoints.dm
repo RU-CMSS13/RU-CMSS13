@@ -1,3 +1,4 @@
+/* RUCM CHANGE
 // Returns all hardpoints that are attached to the vehicle, including ones held by holder hardpoints (e.g. turrets)
 /obj/vehicle/multitile/proc/get_hardpoints_copy()
 	var/list/all_hardpoints = hardpoints.Copy()
@@ -50,20 +51,24 @@
 
 //What to do if all ofthe installed modules have been broken
 /obj/vehicle/multitile/proc/handle_all_modules_broken()
+*/
+//RUCM START
+/obj/vehicle/multitile/handle_all_modules_broken()
+//RUCM END
 	update_minimap_icon(TRUE)
 	return
 
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/deactivate_all_hardpoints()
 	var/list/hps = get_activatable_hardpoints()
 	for(var/obj/item/hardpoint/H in hps)
 		H.deactivate()
+*/
 
 /obj/vehicle/multitile/proc/remove_all_players()
 	return
 
-/obj/vehicle/multitile/proc/can_install_hardpoint(obj/item/hardpoint/hardpoint, mob/user)
-	return TRUE
-
+/* RUCM CHANGE
 //Putting on hardpoints
 //Similar to repairing stuff, down to the time delay
 /obj/vehicle/multitile/proc/install_hardpoint(obj/item/O, mob/user)
@@ -97,9 +102,6 @@
 		to_chat(user, SPAN_WARNING("You don't know what to do with [HP] on \the [src]."))
 		return
 
-	if(!can_install_hardpoint(O, user))
-		return
-
 	user.visible_message(SPAN_NOTICE("[user] begins installing \the [HP] on the [HP.slot] hardpoint slot of \the [src]."),
 		SPAN_NOTICE("You begin installing \the [HP] on the [HP.slot] hardpoint slot of \the [src]."))
 
@@ -119,9 +121,6 @@
 
 	if(!do_after(user, 30*num_delays * user.get_skill_duration_multiplier(SKILL_ENGINEER), INTERRUPT_ALL, BUSY_ICON_FRIENDLY, numticks = num_delays))
 		user.visible_message(SPAN_WARNING("[user] stops installing \the [HP] on \the [src]."), SPAN_WARNING("You stop installing \the [HP] on \the [src]."))
-		return
-
-	if(!can_install_hardpoint(O, user))
 		return
 
 	//check to prevent putting two modules on same slot
@@ -231,6 +230,7 @@
 
 	update_minimap_icon()
 	update_icon()
+	update_movement_sound()
 
 //General proc for taking off hardpoints
 //ALWAYS CALL THIS WHEN REMOVING HARDPOINTS
@@ -253,3 +253,5 @@
 		qdel(old)
 
 	update_icon()
+	update_movement_sound()
+*/

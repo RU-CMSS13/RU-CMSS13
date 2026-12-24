@@ -3,6 +3,7 @@
 	description = "You lose your plasma pool, You gain ability to speed you up and see far, but your slash weaker when you sprinting."
 	flavor_description = "Run! Mini rouney! Run!"
 	icon_state_prefix = "Scout"
+	health_mod = XENO_HEALTH_MOD_SMALL
 
 	actions_to_remove = list(
 		/datum/action/xeno_action/onclick/emit_pheromones,
@@ -15,13 +16,6 @@
 		/datum/action/xeno_action/onclick/lesser_run,
 		/datum/action/xeno_action/onclick/toggle_long_range/lesser_scout,
 	)
-
-/datum/xeno_strain/scout/apply_strain(mob/living/carbon/xenomorph/lesser_drone/lesser)
-	lesser.health_modifier -= XENO_HEALTH_MOD_SMALL
-
-	lesser.recalculate_everything()
-	lesser.viewsize = 9
-	lesser.recalculate_everything()
 
 //	Способности
 

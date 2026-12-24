@@ -55,12 +55,24 @@
 #define SKILL_SPEC_GRENADIER 5
 /// Can use heavy flamers
 #define SKILL_SPEC_PYRO 6
+//RUCM EDIT START
+///Can use Heavy-Shield and N45
+#define SKILL_SPEC_BREACHER 7
+/// Can use smartguns
+#define SKILL_SPEC_SMARTGUN 8
+/// UPP special training
+#define SKILL_SPEC_UPP 9
+/// Can use ALL specialist weapons
+#define SKILL_SPEC_ALL 10
+//RUCM EDIT END
+/*
 /// Can use smartguns
 #define SKILL_SPEC_SMARTGUN 7
 /// UPP special training
 #define SKILL_SPEC_UPP 8
 /// Can use ALL specialist weapons
 #define SKILL_SPEC_ALL 9
+*/
 
 //construction skill
 #define SKILL_CONSTRUCTION_DEFAULT 0
@@ -87,10 +99,11 @@
 
 //surgery skill
 #define SKILL_SURGERY_DEFAULT 0 //Can't do surgery
-#define SKILL_SURGERY_NOVICE 1 //Can use autodocs and perform basic surgery (Nurses, Medics, PO)
-#define SKILL_SURGERY_TRAINED 2 //Can do all surgeries (Doctors)
-#define SKILL_SURGERY_EXPERT 3
-#define SKILL_SURGERY_MAX 3
+#define SKILL_SURGERY_NOVICE 1 //Can use autodocs and perform basic surgery (Medics, PO)
+#define SKILL_SURGERY_ASSISTANT 2 //Can do all surgeries, but slowly and more penalties for using ghetto tools (Nurses)
+#define SKILL_SURGERY_TRAINED 3 //Can do all surgeries (Doctors)
+#define SKILL_SURGERY_EXPERT 4
+#define SKILL_SURGERY_MAX 4
 //higher levels means faster surgery.
 
 

@@ -245,12 +245,6 @@
 	},
 /turf/open/floor/plating/plating_catwalk/prison,
 /area/prisonru/station/hallway/entrance)
-"na" = (
-/obj/structure/machinery/door/airlock/multi_tile/almayer/generic{
-	name = "Staff Hallway"
-	},
-/turf/open/floor/prison,
-/area/prisonru/station/hallway/entrance)
 "ne" = (
 /obj/structure/pipes/standard/simple/hidden/dark{
 	dir = 6
@@ -331,16 +325,12 @@
 	},
 /turf/open/floor/prison,
 /area/prisonru/station/hallway/entrance)
-"sh" = (
-/obj/structure/machinery/power/apc/no_power/west,
-/obj/structure/largecrate/random/barrel/brown,
-/turf/open/floor/prison/floor_plate/southwest,
-/area/prisonru/station/hallway/entrance)
 "sS" = (
 /obj/structure/bed/chair/comfy{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/blood/drip,
+/obj/structure/machinery/power/apc/no_power/west,
 /turf/open/floor/prison/floor_plate/southwest,
 /area/prisonru/station/hallway/entrance)
 "sW" = (
@@ -376,10 +366,6 @@
 "wm" = (
 /turf/open/floor/prison,
 /area/prisonru/lz/near_lzI)
-"wn" = (
-/obj/item/ammo_casing/bullet,
-/turf/open/floor/prison,
-/area/prisonru/station/hallway/entrance)
 "wp" = (
 /obj/structure/machinery/alarm{
 	pixel_y = 24
@@ -408,10 +394,6 @@
 "xo" = (
 /obj/structure/window/framed/prison/reinforced,
 /turf/open/floor/plating/prison,
-/area/prisonru/station/hallway/entrance)
-"xq" = (
-/obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/plating_catwalk/prison,
 /area/prisonru/station/hallway/entrance)
 "xu" = (
 /obj/structure/barricade/handrail/wire{
@@ -480,20 +462,6 @@
 	},
 /turf/open/floor/prison/floor_plate/southwest,
 /area/prisonru/station/hallway/entrance)
-"Ao" = (
-/obj/structure/bed/chair/comfy{
-	dir = 4
-	},
-/obj/item/trash/burger{
-	pixel_y = 12;
-	pixel_x = -8
-	},
-/obj/structure/machinery/light/double/blue{
-	dir = 8;
-	pixel_x = -10
-	},
-/turf/open/floor/prison/floor_plate/southwest,
-/area/prisonru/station/hallway/entrance)
 "AX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/item/stack/rods,
@@ -509,9 +477,8 @@
 /turf/open/floor/prison,
 /area/prisonru/station/security/barracks)
 "Ca" = (
-/obj/structure/machinery/door/airlock/multi_tile/almayer/generic{
-	dir = 2;
-	name = "Entrance Hallway"
+/obj/structure/machinery/door/airlock/multi_tile/hybrisa/generic/autoname{
+	dir = 2
 	},
 /turf/open/floor/prison,
 /area/prisonru/lz/near_lzI)
@@ -529,9 +496,7 @@
 /turf/open/floor/plating/plating_catwalk/prison,
 /area/prisonru/station/hallway/entrance)
 "Da" = (
-/obj/structure/machinery/door/airlock/multi_tile/almayer/comdoor/colony{
-	name = "East Hallway"
-	},
+/obj/structure/machinery/door/airlock/multi_tile/hybrisa/generic/autoname,
 /turf/open/floor/prison,
 /area/prisonru/station/hallway/entrance)
 "Dv" = (
@@ -642,17 +607,6 @@
 "Ld" = (
 /turf/open/floor/prison,
 /area/prisonru/station/hallway/entrance)
-"Ll" = (
-/obj/item/ammo_casing/bullet,
-/obj/structure/barricade/handrail/wire{
-	dir = 4;
-	pixel_x = -3
-	},
-/obj/effect/decal/siding{
-	icon_state = "siding4"
-	},
-/turf/open/floor/prison,
-/area/prisonru/station/hallway/entrance)
 "Lv" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/pipes/standard/simple/hidden/dark,
@@ -685,9 +639,8 @@
 /obj/structure/pipes/standard/simple/hidden/dark{
 	dir = 4
 	},
-/obj/structure/machinery/door/airlock/multi_tile/almayer/generic{
-	dir = 2;
-	name = "Entrance Hallway"
+/obj/structure/machinery/door/airlock/multi_tile/hybrisa/generic/autoname{
+	dir = 2
 	},
 /turf/open/floor/prison,
 /area/prisonru/lz/near_lzI)
@@ -729,11 +682,6 @@
 "Qw" = (
 /turf/closed/wall/prison,
 /area/prisonru/station/recreation/staff)
-"QX" = (
-/obj/item/ammo_casing/bullet,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/prison,
-/area/prisonru/station/hallway/entrance)
 "Ry" = (
 /turf/open_space,
 /area/prisonru/oob)
@@ -805,14 +753,6 @@
 	},
 /turf/open/floor/prison,
 /area/prisonru/station/hallway/entrance)
-"Ti" = (
-/obj/item/ammo_casing/bullet,
-/obj/item/trash/burger{
-	pixel_y = 12;
-	pixel_x = -8
-	},
-/turf/open/floor/plating/plating_catwalk/prison,
-/area/prisonru/station/hallway/entrance)
 "TU" = (
 /obj/structure/window/framed/prison/reinforced/hull,
 /obj/effect/decal/siding,
@@ -827,7 +767,6 @@
 	dir = 4;
 	network = list("PRISON")
 	},
-/obj/item/ammo_casing/bullet,
 /turf/open/floor/prison/floor_plate/southwest,
 /area/prisonru/station/hallway/entrance)
 "Wh" = (
@@ -842,7 +781,6 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/item/trash/buritto,
 /turf/open/floor/prison,
 /area/prisonru/station/hallway/entrance)
 "Ww" = (
@@ -929,7 +867,7 @@ tk
 Ai
 sS
 VS
-sh
+XQ
 XQ
 gg
 DK
@@ -941,7 +879,7 @@ OM
 Ai
 Ai
 Ai
-Ao
+DK
 zs
 xz
 "}
@@ -950,7 +888,7 @@ Qw
 Dz
 aB
 Np
-QX
+zP
 Ld
 fV
 zP
@@ -960,12 +898,12 @@ Ld
 Ld
 Ld
 Ld
-wn
+Ld
 Ld
 Ld
 cn
 Ld
-wn
+Ld
 Ld
 rJ
 Ld
@@ -1008,10 +946,10 @@ rd
 (4,1,1) = {"
 hD
 wp
-xq
+mu
 IT
 mu
-xq
+mu
 OG
 sW
 mu
@@ -1025,11 +963,11 @@ sW
 fA
 mu
 aL
-xq
+mu
 fA
-xq
+mu
 FP
-Ti
+mu
 mu
 IT
 Ld
@@ -1059,16 +997,16 @@ xK
 Pp
 Ld
 Ld
-wn
+Ld
 Ld
 La
 ZZ
 ZZ
 "}
 (6,1,1) = {"
-na
+Da
 mu
-xq
+mu
 IT
 wr
 qM
@@ -1129,7 +1067,7 @@ xz
 xo
 Pp
 Pp
-Ll
+Pp
 cu
 qM
 Ui

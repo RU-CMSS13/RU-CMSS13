@@ -18,8 +18,12 @@
 */
 
 /client/Click(atom/A, location, control, params)
+	SHOULD_NOT_OVERRIDE(TRUE)
 	if (control && !ignore_next_click) // No .click macros allowed, and only one click per mousedown.
 		ignore_next_click = TRUE
+		var/list/mods = params2list(params)
+		if (string_starts_with(mods["button"], "xbutton"))
+			keyDown(mods["button"])
 		return usr.do_click(A, location, params)
 
 /mob/proc/do_click(atom/atom_clicked, location, params)
@@ -83,7 +87,7 @@
 
 	face_atom(atom_clicked)
 
-	if(mods[MIDDLE_CLICK] || mods[BUTTON4] || mods[BUTTON5])
+	if(mods[MIDDLE_CLICK] || string_starts_with(mods["button"], "xbutton"))
 		return
 
 	// Special type of click.
@@ -126,6 +130,10 @@
 
 	// Don't allow doing anything else if inside a container of some sort, like a locker.
 	if (!isturf(loc))
+//RUCM START
+		if(loc == interactee)
+			SEND_SIGNAL(src, COMSIG_MOB_CLICKON, atom_clicked, params)
+//RUCM END
 		return
 
 	if (world.time <= next_move && atom_clicked.loc != src) // Attack click cooldown check
@@ -242,10 +250,14 @@
 			examine(user)
 		return TRUE
 
-	if (mods[ALT_CLICK])
-		var/turf/T = get_turf(src)
-		if(T && user.TurfAdjacent(T) && length(T.contents))
-			user.set_listed_turf(T)
+	if(mods[ALT_CLICK])
+
+		if(iscarbon(src))
+			return
+
+		var/turf/selected_tile = get_turf(src)
+		if(selected_tile && user.TurfAdjacent(selected_tile) && length(selected_tile.contents))
+			user.set_listed_turf(selected_tile)
 
 		return TRUE
 	return FALSE
@@ -307,6 +319,11 @@
 /mob/proc/face_atom(atom/A)
 
 	if( !A || !x || !y || !A.x || !A.y )
+//RUCM START
+		if(istype(interactee, /obj/vehicle))
+			var/obj/vehicle/vessel = interactee
+			vessel.custom_direction_rotation_handler(A, src)
+//RUCM END
 		return
 	var/dx = A.x - x
 	var/dy = A.y - y

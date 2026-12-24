@@ -25,7 +25,6 @@
 	name = "chimera sticky white phosphorous rocket"
 	icon = 'code_ru/icons/obj/items/weapons/projectiles.dmi'
 	icon_state = "chimera_missile"
-	flags_ammo_behavior = AMMO_ROCKET|AMMO_EXPLOSIVE|AMMO_STRIKES_SURFACE
 	damage_type = BURN
 
 	accuracy_var_low = PROJECTILE_VARIANCE_TIER_6
@@ -68,7 +67,7 @@
 /datum/ammo/bullet/chimera/flak
 	name = "flak autocannon bullet"
 	icon_state = "autocannon"
-	sound_hit  = 'sound/weapons/sting_boom_small1.ogg'
+	sound_hit = 'sound/weapons/vehicles/autocannon_flak_hit.ogg'
 	damage_falloff = 0
 	flags_ammo_behavior = AMMO_BALLISTIC|AMMO_STRIKES_SURFACE|AMMO_ANTIVEHICLE
 

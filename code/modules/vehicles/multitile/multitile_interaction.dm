@@ -107,15 +107,15 @@
 				entrance_used = entrance
 				break
 		if(entrance_used) //if we are at a door, throw it in, else do nothing.
-			user.visible_message(SPAN_WARNING("[user] takes position to throw [nade] through the door of the [src]."),
-			SPAN_WARNING("You take position to throw [nade] through the door of the [src]."))
+			user.visible_message(SPAN_WARNING("[user] takes position to throw [nade] through the door of [src]."),
+			SPAN_WARNING("You take position to throw [nade] through the door of [src]."))
 			if(!do_after(user, 1 SECONDS, INTERRUPT_ALL, BUSY_ICON_HOSTILE))
 				return
 			if(mob_x != user.x - x || mob_y != user.y - y)
 				return
 
-			user.visible_message(SPAN_WARNING("[user] throws [nade] through the door of the [src]!"),
-			SPAN_WARNING("You throw [nade] through the door of the [src]."))
+			user.visible_message(SPAN_WARNING("[user] throws [nade] through the door of [src]!"),
+			SPAN_WARNING("You throw [nade] through the door of [src]."))
 
 			user.drop_held_item()
 			interior.enter(nade, entrance_used)
@@ -170,7 +170,12 @@
 	take_damage_type(O.force * 0.05, "blunt", user) //Melee weapons from people do very little damage
 
 // Frame repairs on the vehicle itself
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/handle_repairs(obj/item/O, mob/user)
+*/
+//RUCM START
+/obj/vehicle/proc/handle_repairs(obj/item/O, mob/user)
+//RUCM END
 	if(user.action_busy)
 		return
 	var/max_hp = initial(health)
@@ -232,7 +237,12 @@
 			return
 
 		health = min(health + max_hp/100 * (5 / amount_fixed_adjustment), max_hp)
+/* RUCM CHANGE
 		if(!lighting_holder.light)
+*/
+//RUCM START
+		if(!lighting_holder?.light)
+//RUCM END
 			update_minimap_icon()
 			lighting_holder.set_light_on(TRUE)
 
@@ -250,6 +260,7 @@
 	health = initial(health)
 	lighting_holder.set_light_range(vehicle_light_range)
 	toggle_cameras_status(TRUE)
+	update_movement_sound()
 	update_icon()
 	user.visible_message(SPAN_NOTICE("[user] finishes [repair_message] on \the [src]."), SPAN_NOTICE("You finish [repair_message] on \the [src]. Hull integrity is at [SPAN_HELPFUL(100.0*health/max_hp)]%."))
 	return
@@ -354,6 +365,7 @@
 	healthcheck()
 
 //to handle IFF bullets
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/get_target_lock(access_to_check)
 	if(isnull(access_to_check) || !vehicle_faction)
 		return FALSE
@@ -362,6 +374,7 @@
 		return access_to_check == vehicle_faction
 
 	return vehicle_faction in access_to_check
+*/
 
 /obj/vehicle/multitile/ex_act(severity)
 	take_damage_type(severity * 0.5, "explosive")

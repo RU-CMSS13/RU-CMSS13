@@ -25,6 +25,24 @@
 		Any questions? Ask Atebite
 */
 
+/obj/vehicle/multitile/Moved(atom/oldloc, direction, Forced = FALSE)
+	. = ..()
+	var/was_in_dropship = istype(get_area(oldloc), /area/shuttle/multiz)
+	var/is_in_dropship = istype(get_area(src), /area/shuttle/multiz)
+	if(was_in_dropship == is_in_dropship)
+		return
+	update_viewers_dropship_roof()
+
+/obj/vehicle/multitile/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir, rotation)
+	. = ..()
+	update_viewers_dropship_roof()
+
+/obj/vehicle/multitile/proc/update_viewers_dropship_roof()
+	for(var/mob/viewer as anything in get_passengers())
+		if(viewer.client?.get_eye() == src)
+			viewer.update_dropship_roof(src)
+
+/* RUCM CHANGE
 // Called when someone tries to move the vehicle
 /obj/vehicle/multitile/relaymove(mob/user, direction)
 	if(user != seats[VEHICLE_DRIVER])
@@ -58,7 +76,21 @@
 
 // Attempts to execute the given movement input
 /obj/vehicle/multitile/proc/try_move(direction, force=FALSE)
-	if(!can_move(direction))
+*/
+//RUCM START
+/obj/vehicle/multitile/try_move(direction, force=FALSE)
+//RUCM END
+	var/obj/structure/stairs/multiz/ramp
+	for(var/obj/structure/stairs/multiz/stairs in bounds(src))
+		if(stairs.not_ramp)
+			continue
+		ramp = stairs
+		break
+
+	var/turf/new_loc = get_step(src, direction)
+	if(ramp && new_loc)
+		new_loc = get_ramp_turf(new_loc, ramp)
+	if(!new_loc || !can_move(direction, new_loc, ramp))
 		return FALSE
 
 	before_move(direction)
@@ -71,7 +103,7 @@
 			return FALSE
 
 	var/turf/old_turf = get_turf(src)
-	forceMove(get_step(src, direction))
+	forceMove(new_loc)
 
 	var/turf/current_loc = get_turf(src)
 	for(var/obj/item/hardpoint/H in hardpoints)
@@ -92,7 +124,12 @@
 	return
 
 // Rotates the vehicle by deg degrees if possible
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/try_rotate(deg)
+*/
+//RUCM START
+/obj/vehicle/multitile/try_rotate(deg)
+//RUCM END
 	if(!can_rotate(deg))
 		return FALSE
 
@@ -119,6 +156,7 @@
 
 	return TRUE
 
+/* RUCM CHANGE
 /obj/vehicle/multitile/setDir(newdir, real_rotate = FALSE)
 	if(!real_rotate)
 		return
@@ -149,10 +187,16 @@
 
 	next_move = world.time + move_delay * move_momentum_build_factor * anti_build_factor * misc_multipliers["move"]
 	l_move_time = world.time
+*/
 
 
 // This just checks if the vehicle can physically move in the given direction
-/obj/vehicle/multitile/proc/can_move(direction)
+/* RUCM CHANGE
+/obj/vehicle/multitile/proc/can_move(direction, turf/new_loc, obj/structure/stairs/multiz/ramp)
+*/
+//RUCM START
+/obj/vehicle/multitile/can_move(direction, turf/new_loc, obj/structure/stairs/multiz/ramp)
+//RUCM END
 	var/can_move = TRUE
 
 	var/bound_x_tiles = bound_x / world.icon_size
@@ -162,16 +206,20 @@
 	var/bound_width_tiles = bound_width / world.icon_size
 	var/bound_height_tiles = bound_height / world.icon_size
 	var/list/old_turfs = CORNER_BLOCK(min_turf, bound_width_tiles, bound_height_tiles)
+	if(ramp)
+		for(var/index in 1 to length(old_turfs))
+			old_turfs[index] = get_ramp_turf(old_turfs[index], ramp)
 
-	var/turf/new_loc = get_step(src, direction)
-	min_turf = locate(new_loc.x + bound_x_tiles, new_loc.y + bound_y_tiles, z)
+	min_turf = locate(new_loc.x + bound_x_tiles, new_loc.y + bound_y_tiles, new_loc.z)
 
 	for(var/turf/T as anything in CORNER_BLOCK(min_turf, bound_width_tiles, bound_height_tiles))
+		if(ramp)
+			T = get_ramp_turf(T, ramp)
 		// only check the turfs we're moving to
-		if(T in old_turfs)
+		if(T && (T in old_turfs))
 			continue
 
-		if(!T.Enter(src))
+		if(!T || !T.Enter(src, ramp ? get_step(T, REVERSE_DIR(direction)) : loc))
 			can_move = FALSE
 
 	// Crashed with something that stopped us
@@ -182,7 +230,21 @@
 
 	return can_move
 
+/obj/vehicle/multitile/proc/get_ramp_turf(turf/target, obj/structure/stairs/multiz/ramp)
+	var/turf/projected_turf = locate(target.x, target.y, ramp.z)
+	var/ramp_direction = ramp.direction == UP ? ramp.dir : REVERSE_DIR(ramp.dir)
+	if(!(get_dir(ramp, projected_turf) & ramp_direction))
+		return projected_turf
+	if(ramp.direction == UP)
+		return SSmapping.get_turf_above(projected_turf)
+	return SSmapping.get_turf_below(projected_turf)
+
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/can_rotate(deg)
+*/
+//RUCM START
+/obj/vehicle/multitile/can_rotate(deg)
+//RUCM END
 	if(bound_width == bound_height)
 		return TRUE
 	//VHCLTODO: Add non-square checks here
@@ -191,6 +253,7 @@
 /obj/vehicle/multitile/proc/rotate_entrances(deg)
 	entrances = rotate_origins(deg, entrances)
 
+/* RUCM CHANGE
 /obj/vehicle/multitile/proc/rotate_hardpoints(deg, update_icons = TRUE, list/specific_hardpoints = null)
 	if(specific_hardpoints)
 		for(var/obj/item/hardpoint/H in specific_hardpoints)
@@ -202,6 +265,7 @@
 
 	if(update_icons)
 		update_icon()
+*/
 
 // Rotates a list of relative coordinates around the center of the vehicle
 /obj/vehicle/multitile/proc/rotate_origins(deg, list/origins, list/specific_indexes)
