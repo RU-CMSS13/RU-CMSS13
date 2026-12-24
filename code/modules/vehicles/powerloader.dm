@@ -19,6 +19,11 @@
 	var/wreckage = /obj/structure/powerloader_wreckage
 	var/obj/item/powerloader_clamp/PC_left
 	var/obj/item/powerloader_clamp/PC_right
+	light_system = HYBRID_LIGHT
+	light_power = 8
+	light_range = 4
+	light_color = LIGHT_COLOR_ORANGE
+	light_mask_type = /atom/movable/lighting_mask/rotating
 
 //--------------------GENERAL PROCS-----------------
 
@@ -35,6 +40,8 @@
 
 	. = ..()
 
+	set_light_on(FALSE)
+
 /obj/vehicle/powerloader/Destroy()
 	qdel(PC_left)
 	PC_left = null
@@ -48,7 +55,12 @@
 	if(world.time > l_move_time + move_delay)
 		if(dir != direction)
 			l_move_time = world.time
+/* RUCM CHANGE
 			setDir(direction)
+*/
+//RUCM START
+			setDir(direction, TRUE)
+//RUCM END
 			handle_rotation()
 			pick(playsound(src.loc, 'sound/mecha/powerloader_turn.ogg', 25, 1), playsound(src.loc, 'sound/mecha/powerloader_turn2.ogg', 25, 1))
 			. = TRUE
@@ -67,10 +79,26 @@
 				buckled_mob.pixel_x = -7
 			else
 				buckled_mob.pixel_x = 0
+	if(light && light.our_mask)
+		var/offset_x
+		var/offset_y = 26
+		switch(dir)
+			if(SOUTH)
+				offset_x = 0
+			if(NORTH)
+				offset_x = 0
+			if(EAST)
+				offset_x = 6
+			if(WEST)
+				offset_x = -6
+		var/matrix/new_matrix = light.our_mask.get_matrix(light.our_mask.radius)
+		new_matrix.Translate(offset_x, offset_y)
+		light.our_mask.apply_matrix(new_matrix)
 
 /obj/vehicle/powerloader/explode()
 	new wreckage(loc)
 	playsound(loc, 'sound/effects/metal_crash.ogg', 75)
+	set_light_on(FALSE)
 	..()
 
 //--------------------INTERACTION PROCS-----------------
@@ -134,10 +162,17 @@
 			unbuckle()
 			return
 			//can't use the powerloader without both clamps equipped
+		set_light_on(TRUE)
 	else
 		move_delay = initial(move_delay)
 		icon_state = open_state
 		M.drop_held_items() //drop the clamp when unbuckling
+		set_light_on(FALSE)
+
+/obj/vehicle/powerloader/set_light_on(new_value)
+	. = ..()
+	if(.)
+		handle_rotation()
 
 //verb
 /obj/vehicle/powerloader/verb/enter_powerloader(mob/M)

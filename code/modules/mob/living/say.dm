@@ -194,6 +194,13 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 						if(hearing_obj.flags_atom & USES_HEARING)
 							listening_obj |= hearing_obj
 				else if(istype(I, /obj/))
+//RUCM START
+					if(istype(I, /obj/vehicle/walker))
+						var/obj/vehicle/walker/vessel = I
+						if(vessel.seats[VEHICLE_DRIVER])
+							listening |= vessel.seats[VEHICLE_DRIVER]
+						continue
+//RUCM END
 					var/obj/hearing_obj = I
 					hearturfs += hearing_obj.locs[1]
 					if(hearing_obj.flags_atom & USES_HEARING)
@@ -242,11 +249,11 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(message_mode) // we are talking into a radio
 			if(message_mode == "headset") // default value, means general
 				message_mode = "General"
-			log_say("[name != "Unknown" ? name : "([real_name])"] \[[message_mode]\]: [message] (CKEY: [key]) (JOB: [job]) (AREA: [get_area_name(loc)])")
+			log_say("[name != "Unknown" ? name : "([real_name])"] \[[message_mode]\]: [message] (CKEY: [ckey]) (JOB: [job]) (AREA: [get_area_name(loc)])")
 		else // we talk normally
-			log_say("[name != "Unknown" ? name : "([real_name])"]: [message] (CKEY: [key]) (JOB: [job]) (AREA: [get_area_name(loc)])")
+			log_say("[name != "Unknown" ? name : "([real_name])"]: [message] (CKEY: [ckey]) (JOB: [job]) (AREA: [get_area_name(loc)])")
 	else
-		log_say("[name != "Unknown" ? name : "([real_name])"]: [message] (CKEY: [key]) (AREA: [get_area_name(loc)])")
+		log_say("[name != "Unknown" ? name : "([real_name])"]: [message] (CKEY: [ckey]) (AREA: [get_area_name(loc)])")
 
 	return 1
 

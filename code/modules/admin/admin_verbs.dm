@@ -112,6 +112,8 @@ GLOBAL_LIST_INIT(admin_verbs_logs, list(
 	/datum/admins/proc/view_runtime_log, /*shows the server runtime log for this round*/
 	/datum/admins/proc/view_href_log, /*shows the server HREF log for this round*/
 	/datum/admins/proc/view_tgui_log, /*shows the server TGUI log for this round*/
+	/client/proc/opensearch_query_builder,
+	/client/proc/opensearch_quick_query,
 ))
 
 GLOBAL_LIST_INIT(admin_verbs_sounds, list(
@@ -148,6 +150,9 @@ GLOBAL_LIST_INIT(admin_verbs_minor_event, list(
 	/client/proc/get_whitelisted_clients,
 	/client/proc/modifiers_panel,
 	/client/proc/setup_delayed_event_spawns,
+//RUCM START
+	/datum/admins/proc/spawn_mecha,
+//RUCM END
 ))
 
 GLOBAL_LIST_INIT(admin_verbs_major_event, list(
@@ -168,7 +173,8 @@ GLOBAL_LIST_INIT(admin_verbs_major_event, list(
 	/client/proc/change_taskbar_icon,
 	/client/proc/change_weather,
 	/client/proc/admin_blurb,
-	/client/proc/change_observed_player
+	/client/proc/change_observed_player,
+	/client/proc/admin_attempt_apply_hivebuff,
 ))
 
 GLOBAL_LIST_INIT(admin_verbs_spawn, list(
@@ -222,6 +228,7 @@ GLOBAL_LIST_INIT(admin_verbs_debug, list(
 	/client/proc/admin_blurb,
 	/datum/admins/proc/open_shuttlepanel,
 	/client/proc/allow_browser_inspect,
+	/client/proc/debug_mapgrids,
 ))
 
 GLOBAL_LIST_INIT(admin_verbs_debug_advanced, list(
@@ -383,6 +390,7 @@ GLOBAL_LIST_INIT(mentor_verbs, list(
 		GLOB.admin_verbs_hideable,
 		GLOB.debug_verbs,
 		GLOB.admin_verbs_stealth,
+		GLOB.admin_verbs_logs
 	))
 
 /client/proc/jobbans()

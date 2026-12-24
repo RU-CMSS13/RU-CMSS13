@@ -103,13 +103,19 @@
 					if(upgraded)
 						to_chat(user, SPAN_NOTICE("This barricade is already upgraded."))
 						return
+					/* RUCM CHANGE
 					if(metal.get_amount() < 2)
+					*/
+					// RUCM START
+					if(metal.get_amount() < RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 						to_chat(user, SPAN_NOTICE("You lack the required metal."))
 						return
 					if((usr.get_active_hand()) != metal)
 						to_chat(user, SPAN_WARNING("You must be holding [metal] to upgrade [src]!"))
 						return
 
+					/* RUCM CHANGE
 					switch(choice)
 						if(BARRICADE_UPGRADE_BURN)
 							burn_multiplier = 0.75
@@ -131,9 +137,18 @@
 					metal.use(2)
 					user.count_niche_stat(STATISTICS_NICHE_UPGRADE_CADES)
 					update_icon()
+					*/
+					// RUCM START
+					if(apply_barricade_upgrade(choice, user))
+						metal.use(RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 					return
 				else
-					var/static/list/cade_types = list(BARRICADE_UPGRADE_ANTIFF = image(icon = 'icons/obj/structures/barricades.dmi', icon_state = "explosive_obj"), BARRICADE_UPGRADE_BRUTE = image(icon = 'icons/obj/structures/barricades.dmi', icon_state = "brute_obj"), BARRICADE_UPGRADE_BURN = image(icon = 'icons/obj/structures/barricades.dmi', icon_state = "burn_obj"))
+					var/static/list/cade_types = list(
+						BARRICADE_UPGRADE_ANTIFF = image(icon = 'icons/obj/structures/barricades.dmi', icon_state = "explosive_obj"),
+						BARRICADE_UPGRADE_BRUTE = image(icon = 'icons/obj/structures/barricades.dmi', icon_state = "brute_obj"),
+						BARRICADE_UPGRADE_BURN = image(icon = 'icons/obj/structures/barricades.dmi', icon_state = "burn_obj"),
+						)
 					var/choice = show_radial_menu(user, src, cade_types, require_near = TRUE)
 					if(!choice)
 						return
@@ -143,13 +158,19 @@
 					if(upgraded)
 						to_chat(user, SPAN_NOTICE("This barricade is already upgraded."))
 						return
+					/* RUCM CHANGE
 					if(metal.get_amount() < 2)
+					*/
+					// RUCM START
+					if(metal.get_amount() < RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 						to_chat(user, SPAN_NOTICE("You lack the required metal."))
 						return
 					if((usr.get_active_hand()) != metal)
 						to_chat(user, SPAN_WARNING("You must be holding [metal] to upgrade [src]!"))
 						return
 
+					/* RUCM CHANGE
 					switch(choice)
 						if(BARRICADE_UPGRADE_BURN)
 							burn_multiplier = 0.75
@@ -171,6 +192,11 @@
 					metal.use(2)
 					user.count_niche_stat(STATISTICS_NICHE_UPGRADE_CADES)
 					update_icon()
+					*/
+					// RUCM START
+					if(apply_barricade_upgrade(choice, user))
+						metal.use(RUCM_BARRICADE_UPGRADE_COST)
+					// RUCM END
 					return
 
 			if(HAS_TRAIT(item, TRAIT_TOOL_MULTITOOL))
@@ -285,8 +311,8 @@
 
 /obj/structure/barricade/metal/wired/initialize_pass_flags(datum/pass_flags_container/PF)
 	..()
-	flags_can_pass_front_temp &= ~PASS_OVER_THROW_MOB
-	flags_can_pass_behind_temp &= ~PASS_OVER_THROW_MOB
+	flags_can_pass_front_temp &= ~PASS_FLAGS_UNWIRED
+	flags_can_pass_behind_temp &= ~PASS_FLAGS_UNWIRED
 
 /obj/structure/barricade/metal/plasteel
 	name = "plasteel barricade"
