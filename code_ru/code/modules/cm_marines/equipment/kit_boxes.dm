@@ -57,7 +57,7 @@
 	new /obj/item/ammo_magazine/rocket/brute(src)
 	new /obj/item/ammo_magazine/rocket/brute(src)
 	new /obj/item/ammo_magazine/rocket/brute(src)
-	new /obj/item/storage/belt/gun/xm52(src)
+	new /obj/item/storage/belt/gun/magnetic/xm52(src)
 	new /obj/item/weapon/gun/rifle/xm52(src)
 	new /obj/item/ammo_magazine/rifle/xm52(src)
 	new /obj/item/ammo_magazine/rifle/xm52(src)

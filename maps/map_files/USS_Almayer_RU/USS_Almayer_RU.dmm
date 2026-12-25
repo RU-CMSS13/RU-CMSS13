@@ -6975,6 +6975,14 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
+"arf" = (
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/largecrate/supply/blackfoot_peripherals,
+/obj/item/clothing/glasses/welding,
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/hallways/hangar)
 "arg" = (
 /obj/structure/pipes/vents/pump/no_boom/gas/ares{
 	dir = 1;
@@ -12084,9 +12092,12 @@
 /turf/open/floor/almayer/green/west,
 /area/almayer/hallways/upper/fore_hallway)
 "aEF" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/hallways/hangar)
+/obj/structure/machinery/disposal,
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/turf/open/floor/almayer/bluecorner,
+/area/almayer/living/basketball)
 "aEG" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
@@ -12223,15 +12234,8 @@
 /turf/open/floor/almayer/no_build,
 /area/almayer/shipboard/brig/execution)
 "aFb" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "E";
-	layer = 3.33;
-	pixel_x = 2
-	},
-/obj/effect/decal/warning_stripes{
-	icon_state = "S"
-	},
-/turf/open/floor/almayer/plating/northeast,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/hangar)
 "aFc" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
@@ -12456,14 +12460,15 @@
 /turf/open/floor/almayer/orange/west,
 /area/almayer/engineering/upper_engineering)
 "aFE" = (
-/obj/structure/platform/metal/almayer/west{
-	layer = 2.9
+/obj/effect/decal/warning_stripes{
+	icon_state = "E";
+	layer = 3.33;
+	pixel_x = 2
 	},
-/obj/structure/platform/metal/almayer/east{
-	layer = 2.9
+/obj/effect/decal/warning_stripes{
+	icon_state = "S"
 	},
-/obj/vehicle/multitile/blackfoot,
-/turf/open/floor/plating/plating_catwalk,
+/turf/open/floor/almayer/plating/northeast,
 /area/almayer/hallways/hangar)
 "aFF" = (
 /obj/item/frame/rack,
@@ -12475,13 +12480,14 @@
 /turf/open_space,
 /area/almayer/middeck/hanger)
 "aFH" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "E";
-	layer = 3.33;
-	pixel_x = 2
+/obj/structure/platform/metal/almayer/west{
+	layer = 2.9
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/almayer/plating/northeast,
+/obj/structure/platform/metal/almayer/east{
+	layer = 2.9
+	},
+/obj/vehicle/multitile/blackfoot,
+/turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/hangar)
 "aFI" = (
 /obj/structure/machinery/light,
@@ -12631,29 +12637,12 @@
 /turf/open/floor/almayer/cargo_arrow,
 /area/almayer/living/synthcloset)
 "aGf" = (
-/obj/structure/platform/metal/almayer,
-/obj/structure/platform/metal/almayer/west,
-/obj/structure/platform_decoration/metal/almayer/southwest,
-/obj/structure/surface/table/reinforced/almayer_B,
-/obj/item/reagent_container/food/drinks/coffeecup{
-	pixel_x = 6
+/obj/effect/decal/warning_stripes{
+	icon_state = "E";
+	layer = 3.33;
+	pixel_x = 2
 	},
-/obj/item/ashtray/bronze{
-	pixel_x = 8;
-	pixel_y = 9
-	},
-/obj/item/trash/cigbutt/cigarbutt{
-	pixel_x = 12;
-	pixel_y = 21
-	},
-/obj/item/device/radio/marine{
-	pixel_x = -4;
-	pixel_y = 24
-	},
-/obj/item/device/radio/marine{
-	pixel_x = -2;
-	pixel_y = 17
-	},
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/almayer/plating/northeast,
 /area/almayer/hallways/hangar)
 "aGg" = (
@@ -14943,9 +14932,28 @@
 /turf/open_space,
 /area/almayer/middeck/maintenance/bow)
 "aML" = (
-/obj/structure/platform_decoration/metal/almayer/north,
-/obj/structure/pipes/vents/scrubber{
-	dir = 8
+/obj/structure/platform/metal/almayer,
+/obj/structure/platform/metal/almayer/west,
+/obj/structure/platform_decoration/metal/almayer/southwest,
+/obj/structure/surface/table/reinforced/almayer_B,
+/obj/item/reagent_container/food/drinks/coffeecup{
+	pixel_x = 6
+	},
+/obj/item/ashtray/bronze{
+	pixel_x = 8;
+	pixel_y = 9
+	},
+/obj/item/trash/cigbutt/cigarbutt{
+	pixel_x = 12;
+	pixel_y = 21
+	},
+/obj/item/device/radio/marine{
+	pixel_x = -4;
+	pixel_y = 24
+	},
+/obj/item/device/radio/marine{
+	pixel_x = -2;
+	pixel_y = 17
 	},
 /turf/open/floor/almayer/plating/northeast,
 /area/almayer/hallways/hangar)
@@ -16940,9 +16948,9 @@
 /turf/open/floor/almayer/orangecorner/east,
 /area/almayer/squads/bravo)
 "aSa" = (
-/obj/structure/bed/chair/office/dark{
-	dir = 8;
-	layer = 3.25
+/obj/structure/platform_decoration/metal/almayer/north,
+/obj/structure/pipes/vents/scrubber{
+	dir = 8
 	},
 /turf/open/floor/almayer/plating/northeast,
 /area/almayer/hallways/hangar)
@@ -20922,6 +20930,13 @@
 	},
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/medical)
+"bbi" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 8;
+	layer = 3.25
+	},
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/hallways/hangar)
 "bbj" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "NW-out";
@@ -25135,7 +25150,6 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/saft)
 "bkK" = (
-/obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/structure/platform_decoration/metal/almayer_smooth/north,
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/medical/containment/cell/cl)
@@ -27477,7 +27491,6 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/sp)
 "bpV" = (
-/obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/structure/platform_decoration/metal/almayer_smooth,
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/medical/containment/cell/cl)
@@ -41318,7 +41331,6 @@
 	pixel_x = 32;
 	pixel_y = 7
 	},
-/obj/structure/machinery/computer/remote_fob,
 /turf/open/floor/almayer,
 /area/almayer/hallways/hangar)
 "bXh" = (
@@ -52419,27 +52431,8 @@
 	pixel_x = -19;
 	pixel_y = 5
 	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
+/obj/structure/bed/chair/stack/four{
 	dir = 4
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 1;
-	pixel_y = 3
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 6
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 10
 	},
 /turf/open/floor/almayer/green/northwest,
 /area/almayer/living/offices)
@@ -68561,27 +68554,8 @@
 /turf/open/floor/almayer,
 /area/almayer/living/grunt_rnr)
 "jSU" = (
-/obj/structure/bed/chair{
-	can_buckle = 0;
+/obj/structure/bed/chair/stack/four{
 	dir = 4
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 1;
-	pixel_y = 3
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 6
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 10
 	},
 /turf/open/floor/almayer/green/west,
 /area/almayer/living/offices)
@@ -86352,11 +86326,10 @@
 	pixel_x = 8;
 	pixel_y = 16
 	},
-/obj/structure/filingcabinet/documentation/uscm{
+/obj/structure/filingcabinet/documentation/uscm/chestdrawer{
+	pixel_x = -8;
 	pixel_y = 16;
-	density = 0;
-	icon_state = "chestdrawer";
-	pixel_x = -8
+	name = "documents cabinet"
 	},
 /turf/open/floor/almayer/green/north,
 /area/almayer/living/offices)
@@ -88379,14 +88352,6 @@
 "sin" = (
 /turf/open/floor/almayer/bluecorner,
 /area/almayer/hallways/upper/midship_hallway)
-"sir" = (
-/obj/structure/machinery/light{
-	dir = 4
-	},
-/obj/structure/largecrate/supply/blackfoot_peripherals,
-/obj/item/clothing/glasses/welding,
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/hallways/hangar)
 "sit" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 6
@@ -92206,9 +92171,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/structure/bed/chair{
-	dir = 4
-	},
+/obj/structure/machinery/vending/gum,
 /turf/open/floor/almayer,
 /area/almayer/living/briefing)
 "tQi" = (
@@ -94428,9 +94391,7 @@
 /turf/open/floor/almayer/emeraldcorner/west,
 /area/almayer/living/briefing)
 "uNN" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
+/obj/structure/machinery/vending/cola,
 /turf/open/floor/almayer/blue,
 /area/almayer/living/basketball)
 "uNQ" = (
@@ -97985,10 +97946,10 @@
 /turf/open/floor/almayer/orange/north,
 /area/almayer/engineering/lower/workshop/hangar)
 "wfx" = (
-/obj/structure/machinery/vending/cola,
 /obj/structure/machinery/light{
 	dir = 8
 	},
+/obj/structure/machinery/vending/gum,
 /turf/open/floor/almayer/plate,
 /area/almayer/engineering/lower/workshop)
 "wfE" = (
@@ -101454,10 +101415,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/maint/hull/upper/s_bow)
 "xzf" = (
-/obj/structure/machinery/disposal,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
+/obj/structure/machinery/vending/snack_generic,
 /turf/open/floor/almayer/blue/southeast,
 /area/almayer/living/basketball)
 "xzh" = (
@@ -142671,7 +142629,7 @@ bfs
 aso
 riC
 eqd
-aFE
+aFH
 njO
 bYW
 lpl
@@ -142774,9 +142732,9 @@ bfs
 asp
 arI
 arI
-aFH
+aGf
+aFE
 aFb
-aEF
 lpl
 xyw
 bHB
@@ -142980,7 +142938,7 @@ bfs
 wVN
 arY
 qmM
-aGf
+aML
 aqR
 wFN
 tGH
@@ -143082,8 +143040,8 @@ onv
 bfs
 pjh
 arZ
+bbi
 aSa
-aML
 aqT
 qxI
 bcm
@@ -143289,7 +143247,7 @@ eWs
 btO
 dTI
 arJ
-sir
+arf
 aqW
 aqA
 bcm
@@ -147584,10 +147542,10 @@ aaa
 (132,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
-aaa
-aaa
+aiM
+aiM
 aac
 aaf
 aaf
@@ -147687,9 +147645,9 @@ aaa
 (133,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
-aaa
+aiM
 aac
 aag
 aKR
@@ -147790,7 +147748,7 @@ aaa
 (134,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aac
 aaf
 aag
@@ -149541,12 +149499,12 @@ aaa
 (151,1,2) = {"
 aaa
 aaa
-aab
-aaa
-aaa
-aaa
-aaa
-aaa
+aqB
+aiM
+aiM
+aiM
+aiM
+aiM
 aae
 aag
 aKR
@@ -149644,11 +149602,11 @@ aaa
 (152,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -149747,11 +149705,11 @@ aaa
 (153,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aae
@@ -149850,14 +149808,14 @@ aaa
 (154,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
 aae
 aah
 aah
@@ -149953,23 +149911,23 @@ aaa
 (155,1,2) = {"
 aaa
 aaa
-aab
+aqB
+aaa
+aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
 aad
 kyw
 deq
@@ -150057,22 +150015,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 deq
@@ -150160,22 +150118,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 lfx
@@ -150263,22 +150221,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 txp
@@ -150366,22 +150324,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 cme
@@ -150469,22 +150427,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 cGY
@@ -150572,22 +150530,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 oif
@@ -150675,22 +150633,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 byt
@@ -163275,7 +163233,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163378,7 +163336,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163481,7 +163439,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163584,7 +163542,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163687,7 +163645,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163790,7 +163748,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163893,7 +163851,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163996,7 +163954,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -164099,7 +164057,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -212613,7 +212571,7 @@ uaI
 xsi
 adF
 aef
-kqN
+aEF
 agA
 lXl
 yiu
@@ -224007,7 +223965,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (274,1,4) = {"
 aiM
@@ -224110,7 +224068,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (275,1,4) = {"
 aiM
@@ -224213,7 +224171,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (276,1,4) = {"
 aiM
@@ -224316,7 +224274,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (277,1,4) = {"
 aiM
@@ -224419,7 +224377,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (278,1,4) = {"
 aiM
@@ -224522,7 +224480,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (279,1,4) = {"
 aiM
@@ -224625,7 +224583,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (280,1,4) = {"
 aiM
@@ -224728,7 +224686,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (281,1,4) = {"
 aiM
@@ -224831,7 +224789,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (282,1,4) = {"
 aiM
@@ -224934,7 +224892,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (283,1,4) = {"
 aiM
@@ -225037,7 +224995,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (284,1,4) = {"
 aiM
@@ -225140,7 +225098,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (285,1,4) = {"
 aiM
@@ -225243,7 +225201,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (286,1,4) = {"
 aiM
@@ -225346,7 +225304,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (287,1,4) = {"
 aiM
@@ -225449,7 +225407,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (288,1,4) = {"
 aiM
@@ -225552,7 +225510,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (289,1,4) = {"
 aiM
@@ -225655,7 +225613,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (290,1,4) = {"
 aiM
@@ -225758,7 +225716,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (291,1,4) = {"
 aiM
@@ -225861,7 +225819,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (292,1,4) = {"
 aiM
@@ -225964,7 +225922,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (293,1,4) = {"
 aiM
@@ -226067,7 +226025,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (294,1,4) = {"
 aiM
@@ -226170,7 +226128,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (295,1,4) = {"
 aiM
@@ -226273,7 +226231,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (296,1,4) = {"
 aiM
@@ -226376,7 +226334,7 @@ aqB
 aqB
 aqB
 aiM
-aaa
+aiM
 "}
 (297,1,4) = {"
 aiM
@@ -226479,7 +226437,7 @@ aiM
 aiM
 aiM
 aiM
-aaa
+aiM
 "}
 (298,1,4) = {"
 aiM
@@ -226582,7 +226540,7 @@ aiM
 aiM
 aiM
 aiM
-aaa
+aiM
 "}
 (299,1,4) = {"
 aiM
@@ -226685,7 +226643,7 @@ aiM
 aiM
 aiM
 aiM
-aaa
+aiM
 "}
 (300,1,4) = {"
 aiM
