@@ -148,7 +148,7 @@
 	var/list/weed_food_states_flipped = list("human_1_f","human_2_f","human_3_f","human_4_f","human_5_f")
 
 	// for multiz looking up
-	var/atom/observed_atom
+	var/atom/movable/observed_atom
 
 	var/nutrition = NUTRITION_NORMAL // This should be on /human
 

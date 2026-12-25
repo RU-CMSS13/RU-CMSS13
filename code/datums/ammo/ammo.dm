@@ -262,7 +262,8 @@
 /datum/ammo/proc/fire_bonus_projectiles(obj/projectile/original_projectile, gun_damage_mult = 1, projectile_max_range_add = 0, bonus_proj_scatter = 0)
 	set waitfor = 0
 
-	var/turf/curloc = get_turf(original_projectile.shot_from)
+	// A passenger's weapon is inside the cabin, but all pellets leave the exterior muzzle.
+	var/turf/curloc = original_projectile.starting || get_turf(original_projectile.shot_from)
 	var/turf/cur_target = get_turf(original_projectile.target_turf)
 	var/initial_angle = Get_Angle(curloc, cur_target)
 

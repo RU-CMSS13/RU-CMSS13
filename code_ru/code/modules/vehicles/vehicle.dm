@@ -128,6 +128,9 @@
 //////////////////////////////////////////////////////////////
 // HARDPOINTS
 
+/obj/vehicle/proc/can_install_hardpoint(obj/item/hardpoint/hardpoint, mob/user)
+	return TRUE
+
 //Putting on hardpoints
 //Similar to repairing stuff, down to the time delay
 /obj/vehicle/proc/install_hardpoint(obj/item/attacked_item, mob/user)
@@ -161,6 +164,9 @@
 		to_chat(user, SPAN_WARNING("You don't know what to do with [HP] on \the [src]."))
 		return
 
+	if(!can_install_hardpoint(HP, user))
+		return
+
 	user.visible_message(SPAN_NOTICE("[user] begins installing \the [HP] on the [HP.slot] hardpoint slot of \the [src]."),
 		SPAN_NOTICE("You begin installing \the [HP] on the [HP.slot] hardpoint slot of \the [src]."))
 
@@ -186,6 +192,9 @@
 		if(HP.slot == H.slot)
 			to_chat(user, SPAN_WARNING("There is already something installed there!"))
 			return
+
+	if(!can_install_hardpoint(HP, user))
+		return
 
 	user.visible_message(SPAN_NOTICE("[user] installs \the [HP] on \the [src]."), SPAN_NOTICE("You install \the [HP] on \the [src]."))
 
@@ -258,6 +267,10 @@
 
 	if(!do_after(user, 50 * num_delays * user.get_skill_duration_multiplier(SKILL_ENGINEER), INTERRUPT_ALL, BUSY_ICON_FRIENDLY, numticks = num_delays, target_flags = INTERRUPT_DIFF_LOC, target = old))
 		user.visible_message(SPAN_WARNING("[user] stops removing \the [old] on \the [src]."), SPAN_WARNING("You stop removing \the [old] on \the [src]."))
+		return
+
+	// Passengers can board while a cabin module is being removed.
+	if(QDELETED(old) || !(old in hardpoints) || !old.can_be_removed(user))
 		return
 
 	user.visible_message(SPAN_NOTICE("[user] removes \the [old] on \the [src]."), SPAN_NOTICE("You remove \the [old] on \the [src]."))

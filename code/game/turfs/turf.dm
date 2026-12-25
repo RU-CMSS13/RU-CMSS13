@@ -428,7 +428,13 @@
 			if(!mover.Collide(obstacle))
 				return FALSE
 
+	if(!additional_enter_checks(mover))
+		return FALSE
+
 	return TRUE //Nothing found to block so return success!
+
+/turf/proc/additional_enter_checks(atom/movable/mover)
+	return TRUE
 
 /turf/Entered(atom/movable/entered_movable, atom/OldLoc)
 	SHOULD_CALL_PARENT(TRUE)

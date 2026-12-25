@@ -658,6 +658,9 @@
 
 /// Adjust target based on random scatter angle.
 /obj/item/hardpoint/proc/simulate_scatter(obj/projectile/projectile_to_fire, atom/target, turf/curloc, turf/targloc)
+	// A planar scatter ray would discard the target's z level.
+	if(curloc.z != targloc.z)
+		return target
 	var/fire_angle = Get_Angle(curloc, targloc)
 	var/total_scatter_angle = projectile_to_fire.scatter
 
@@ -684,18 +687,19 @@
 		playsound(get_turf(src), pick(activation_sounds), 60, 1)
 
 /// Determines whether something is in firing arc of a hardpoint.
-/obj/item/hardpoint/proc/in_firing_arc(atom/target)
+/obj/item/hardpoint/proc/in_firing_arc(atom/target, turf/muzzle_turf, facing = dir)
 	if(!firing_arc || !ISINRANGE_EX(firing_arc, 0, 360))
 		return TRUE
 
-	var/turf/muzzle_turf = get_origin_turf()
+	if(!muzzle_turf)
+		muzzle_turf = get_origin_turf()
 	var/turf/target_turf = get_turf(target)
 
 	//same tile angle returns EAST, returning FALSE to ensure consistency
 	if(muzzle_turf == target_turf)
 		return FALSE
 
-	var/angle_diff = (dir2angle(dir) - Get_Angle(muzzle_turf, target_turf)) %% 360
+	var/angle_diff = (dir2angle(facing) - Get_Angle(muzzle_turf, target_turf)) %% 360
 	if(angle_diff < -180)
 		angle_diff += 360
 	else if(angle_diff > 180)
@@ -805,8 +809,6 @@
 
 /// Proc to be overridden if you want to have special conditions preventing the removal of the hardpoint. Add chat messages in this proc if you want to tell the player why
 /obj/item/hardpoint/proc/can_be_removed(mob/remover)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(remover.stat > CONSCIOUS)
 		return FALSE
 	return TRUE
