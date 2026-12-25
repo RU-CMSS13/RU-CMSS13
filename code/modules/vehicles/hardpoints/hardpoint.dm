@@ -687,18 +687,19 @@
 		playsound(get_turf(src), pick(activation_sounds), 60, 1)
 
 /// Determines whether something is in firing arc of a hardpoint.
-/obj/item/hardpoint/proc/in_firing_arc(atom/target)
+/obj/item/hardpoint/proc/in_firing_arc(atom/target, turf/muzzle_turf, facing = dir)
 	if(!firing_arc || !ISINRANGE_EX(firing_arc, 0, 360))
 		return TRUE
 
-	var/turf/muzzle_turf = get_origin_turf()
+	if(!muzzle_turf)
+		muzzle_turf = get_origin_turf()
 	var/turf/target_turf = get_turf(target)
 
 	//same tile angle returns EAST, returning FALSE to ensure consistency
 	if(muzzle_turf == target_turf)
 		return FALSE
 
-	var/angle_diff = (dir2angle(dir) - Get_Angle(muzzle_turf, target_turf)) %% 360
+	var/angle_diff = (dir2angle(facing) - Get_Angle(muzzle_turf, target_turf)) %% 360
 	if(angle_diff < -180)
 		angle_diff += 360
 	else if(angle_diff > 180)
