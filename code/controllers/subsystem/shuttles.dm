@@ -66,6 +66,31 @@ SUBSYSTEM_DEF(shuttle)
 		port.load_roundstart()
 		CHECK_TICK
 
+	// RUCM START
+	// Alamo and Normandy dock at ground level. Multi-deck ships use the roof anchor.
+	if(!(locate(/obj/docking_port/mobile/marine_dropship/alamo) in mobile) || !(locate(/obj/docking_port/mobile/marine_dropship/normandy) in mobile))
+		return
+
+	for(var/obj/docking_port/stationary/marine_dropship/multiz/landing_port in stationary)
+		if(!landing_port.multiz_ship || !is_ground_level(landing_port.z))
+			continue
+		if(landing_port.id != DROPSHIP_LZ1 && landing_port.id != DROPSHIP_LZ2)
+			continue
+		var/turf/anchor = get_turf(landing_port)
+		if(!istype(anchor, /turf/open_space))
+			continue
+		var/turf/landing_surface = SSmapping.get_turf_below(anchor)
+		if(!istype(landing_surface, /turf/open) || istype(landing_surface, /turf/open/space) || !is_ground_level(landing_surface.z))
+			continue
+		landing_port.forceMove(landing_surface)
+		landing_port.area_type = landing_surface.loc.type
+		landing_port.width = /obj/docking_port/stationary/marine_dropship::width
+		landing_port.height = /obj/docking_port/stationary/marine_dropship::height
+		landing_port.dwidth = /obj/docking_port/stationary/marine_dropship::dwidth
+		landing_port.dheight = /obj/docking_port/stationary/marine_dropship::dheight
+		landing_port.multiz_ship = FALSE
+	// RUCM END
+
 /datum/controller/subsystem/shuttle/fire(resumed = FALSE)
 	for(var/thing in mobile)
 		if(!thing)
