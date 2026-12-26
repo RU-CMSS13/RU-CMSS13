@@ -1095,15 +1095,15 @@ SUBSYSTEM_DEF(minimaps)
 			if(tool_references)
 				owner.client.remove_from_screen(tool_references)
 				QDEL_NULL_LIST(tool_references)
+/* RUCM CHANGE
 			var/turf/owner_turf = get_turf(owner)
 			for(var/path in tool_paths)
-/* RUCM CHANGE
-				LAZYADD(tool_references, new path(null, owner.z, minimap_flags, map, null))
+				LAZYADD(tool_references, new path(null, owner_turf.z, minimap_flags, map, null))
 */
 //RUCM START
+			for(var/path in tool_paths)
 				LAZYADD(tool_references, new path(null, map.target, minimap_flags, map, null))
 //RUCM END
-				LAZYADD(tool_references, new path(null, owner_turf.z, minimap_flags, map, null))
 			owner.client.add_to_screen(tool_references)
 			map.show_to(owner.client)
 			owner.client.add_to_screen(locator)
@@ -1172,8 +1172,15 @@ SUBSYSTEM_DEF(minimaps)
 
 	if(map && minimap_displayed && owner.client)
 		map.show_to(owner.client)
+/* RUCM CHANGE
 		locator.link_locator(map, owner)
 		locator.update(locator_override || owner)
+*/
+//RUCM START
+		var/atom/movable/tracking = locator_override ? locator_override : owner
+		locator.link_locator(map, tracking)
+		locator.update(tracking)
+//RUCM END
 		for(var/atom/movable/screen/minimap_tool/tool in owner.client.screen)
 			tool.linked_map = map
 
@@ -1220,17 +1227,33 @@ SUBSYSTEM_DEF(minimaps)
 		return
 	locator.UnregisterSignal(locator_override, COMSIG_MOVABLE_MOVED)
 	UnregisterSignal(locator_override, list(COMSIG_PARENT_QDELETING, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED))
+/* RUCM CHANGE
 	if(!QDELETED(owner))
 		RegisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
 		var/turf/owner_turf = get_turf(owner)
 		var/turf/locator_turf = get_turf(locator_override)
 		if(owner_turf.z != locator_turf.z)
 			on_owner_z_change(owner, locator_turf.z, owner_turf.z)
+*/
+//RUCM START
+	var/turf/locator_turf = get_turf(locator_override)
+	locator_override = null
+	if(!QDELETED(owner))
+		RegisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
+		var/turf/owner_turf = get_turf(owner)
+		if(!owner_turf)
+			toggle_minimap(FALSE)
+			return
+		if(owner_turf.z != locator_turf?.z)
+			on_owner_z_change(owner, locator_turf?.z, owner_turf.z)
+//RUCM END
 		else if(minimap_displayed)
 			locator.RegisterSignal(owner, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
 			locator.link_locator(map, owner)
 			locator.update(owner)
+/* RUCM CHANGE
 	locator_override = null
+*/
 
 /datum/action/minimap/give_to(mob/mob)
 	. = ..()
@@ -1259,12 +1282,7 @@ SUBSYSTEM_DEF(minimaps)
 	if(!owner?.client)
 		return FALSE
 
-/* RUCM CHANGE
 	var/atom/movable/tracking = locator_override ? locator_override : owner
-*/
-//RUCM START
-	var/turf/tracking = get_turf(locator_override ? locator_override : owner)
-//RUCM END
 	if(default_overwatch_level)
 		if(default_overwatch_level <= 0 || default_overwatch_level > length(SSmapping.z_list))
 			return FALSE
@@ -1279,15 +1297,20 @@ SUBSYSTEM_DEF(minimaps)
 		if(!map)
 			return FALSE
 		return TRUE
-//RUCM START
-	if(!tracking)
-		return FALSE
-//RUCM END
 
 	// Try to trigger z-level loading if it doesn't exist
 	var/turf/tracking_turf = get_turf(tracking)
+//RUCM START
+	if(!tracking_turf)
+		return FALSE
+//RUCM END
 	if(!SSminimaps.minimaps_by_z["[tracking_turf.z]"])
+/* RUCM CHANGE
 		if(!tracking_turf || !SSmapping.z_list || tracking_turf.z > length(SSmapping.z_list))
+*/
+//RUCM START
+		if(!SSmapping.z_list || tracking_turf.z > length(SSmapping.z_list))
+//RUCM END
 			return FALSE
 		var/datum/space_level/z_level = SSmapping.z_list[tracking_turf.z]
 		if(z_level)
@@ -1320,26 +1343,23 @@ SUBSYSTEM_DEF(minimaps)
 /datum/action/minimap/proc/attempt_to_get_map()
 	var/atom/movable/screen/minimap/new_map = null
 	var/ceiling = owner.client?.prefs?.show_minimap_ceiling_protection
-/* RUCM CHANGE
 	if(default_overwatch_level)
 		if(!SSminimaps.minimaps_by_z["[default_overwatch_level]"] || !SSminimaps.minimaps_by_z["[default_overwatch_level]"].hud_image)
 			return null
 		new_map = SSminimaps.fetch_minimap_object(default_overwatch_level, minimap_flags, live, FALSE, drawing, ceiling)
 	else
+/* RUCM CHANGE
 		var/turf/owner_turf = get_turf(owner)
 		if(!owner_turf || !SSminimaps.minimaps_by_z["[owner_turf.z]"]?.hud_image)
 			return null
-		map = SSminimaps.fetch_minimap_object(owner.z, minimap_flags, live, FALSE, drawing, ceiling)
+		new_map = SSminimaps.fetch_minimap_object(owner_turf.z, minimap_flags, live, FALSE, drawing, ceiling)
 */
 //RUCM START
-	// A pilot inside a vehicle has no usable owner.z. Resolve the tracked turf.
-	var/turf/tracked_turf = get_turf(locator_override ? locator_override : owner)
-	var/map_z = default_overwatch_level ? default_overwatch_level : tracked_turf?.z
-	if(!map_z || !SSminimaps.minimaps_by_z["[map_z]"] || !SSminimaps.minimaps_by_z["[map_z]"].hud_image)
-		return null
-	map = SSminimaps.fetch_minimap_object(map_z, minimap_flags, live, FALSE, drawing, ceiling)
+		var/turf/tracked_turf = get_turf(locator_override ? locator_override : owner)
+		if(!tracked_turf || !SSminimaps.minimaps_by_z["[tracked_turf.z]"]?.hud_image)
+			return null
+		new_map = SSminimaps.fetch_minimap_object(tracked_turf.z, minimap_flags, live, FALSE, drawing, ceiling)
 //RUCM END
-		new_map = SSminimaps.fetch_minimap_object(owner_turf.z, minimap_flags, live, FALSE, drawing, ceiling)
 	change_map(new_map)
 	return map
 
@@ -2262,26 +2282,17 @@ SUBSYSTEM_DEF(minimaps)
 	if(QDELETED(src))
 		return // Seemingly even if we're removed from user's screen its still possible for them to click the deleted button while its getting recreated
 
-//RUCM START
-	var/turf/user_turf = get_turf(user)
-	if(!user_turf)
-		return
-//RUCM END
 	var/ground_zs = SSmapping.levels_by_trait(ZTRAIT_GROUND)
 	var/ship_zs = SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
 	var/ceiling = user.client.prefs?.show_minimap_ceiling_protection
 	var/turf/user_turf = get_turf(user)
+//RUCM START
+	if(!user_turf)
+		return
+//RUCM END
 
 	var/atom/movable/screen/minimap/new_linked_map
 	if(SSmapping.level_has_any_trait(linked_map.target, list(ZTRAIT_GROUND)))
-/* RUCM CHANGE
-		if(SSmapping.level_has_any_trait(user.z, list(ZTRAIT_MARINE_MAIN_SHIP)))
-			new_linked_map = SSminimaps.fetch_minimap_object(user.z, linked_map.minimap_flags, linked_map.live, FALSE, linked_map.drawing, ceiling)
-*/
-//RUCM START
-		if(SSmapping.level_has_any_trait(user_turf.z, list(ZTRAIT_MARINE_MAIN_SHIP)))
-			new_linked_map = SSminimaps.fetch_minimap_object(user_turf.z, linked_map.minimap_flags, linked_map.live, FALSE, linked_map.drawing, ceiling)
-//RUCM END
 		if(SSmapping.level_has_any_trait(user_turf?.z, list(ZTRAIT_MARINE_MAIN_SHIP)))
 			new_linked_map = SSminimaps.fetch_minimap_object(user_turf.z, linked_map.minimap_flags, linked_map.live, FALSE, linked_map.drawing, ceiling)
 			for(var/datum/action/minimap/map in user.actions)
@@ -2293,14 +2304,6 @@ SUBSYSTEM_DEF(minimaps)
 		else
 			return
 	else
-/* RUCM CHANGE
-		if(SSmapping.level_has_any_trait(user.z, list(ZTRAIT_GROUND)))
-			new_linked_map = SSminimaps.fetch_minimap_object(user.z, linked_map.minimap_flags, linked_map.live, FALSE, linked_map.drawing, ceiling)
-*/
-//RUCM START
-		if(SSmapping.level_has_any_trait(user_turf.z, list(ZTRAIT_GROUND)))
-			new_linked_map = SSminimaps.fetch_minimap_object(user_turf.z, linked_map.minimap_flags, linked_map.live, FALSE, linked_map.drawing, ceiling)
-//RUCM END
 		if(SSmapping.level_has_any_trait(user_turf?.z, list(ZTRAIT_GROUND)))
 			new_linked_map = SSminimaps.fetch_minimap_object(user_turf.z, linked_map.minimap_flags, linked_map.live, FALSE, linked_map.drawing, ceiling)
 			for(var/datum/action/minimap/map in user.actions)
