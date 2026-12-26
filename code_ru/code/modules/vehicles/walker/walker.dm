@@ -259,7 +259,7 @@
 	playsound_client(user.client, 'code_ru/sound/vehicle/walker/mecha_start.ogg', null, 20)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound_client), user.client, 'code_ru/sound/vehicle/walker/mecha_online.ogg', null, 20), 2 SECONDS)
 
-	to_chat(user, SPAN_HELPFUL("Press LMB/MMB for use left/right weapon."))
+	to_chat(user, SPAN_HELPFUL("Use LMB for the left weapon and RMB for the right weapon or tactical missile."))
 
 	add_verb(user, verbs_list)
 	if(user.client)

@@ -1077,10 +1077,8 @@
 		RegisterSignal(owner, COMSIG_MOB_MOUSEDRAG, PROC_REF(change_target))
 		RegisterSignal(owner, COMSIG_MOB_MOUSEDOWN, PROC_REF(on_mouse_down))
 
-/datum/action/xeno_action/activable/xeno_spit/proc/on_mouse_down(mob/source, atom/target, turf, skin_ctl, params)
+/datum/action/xeno_action/activable/xeno_spit/proc/on_mouse_down(mob/source, atom/target, turf, skin_ctl, list/mods)
 	SIGNAL_HANDLER
-
-	var/list/mods = params2list(params)
 	if(target) //in case we reclick to reaim before the mouse drag gets to registered
 		new_target = target
 		owner?.face_atom(new_target)
@@ -1093,9 +1091,9 @@
 		UnregisterSignal(owner, COMSIG_MOB_MOUSEDOWN)
 
 
-/datum/action/xeno_action/activable/xeno_spit/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
+/datum/action/xeno_action/activable/xeno_spit/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, list/mods)
 	SIGNAL_HANDLER
-	var/possible_new_target = get_turf_on_clickcatcher(over_object, owner, params)
+	var/possible_new_target = get_turf_on_clickcatcher(over_object, owner, mods)
 	if(possible_new_target)
 		new_target = possible_new_target
 		owner?.face_atom(new_target)
