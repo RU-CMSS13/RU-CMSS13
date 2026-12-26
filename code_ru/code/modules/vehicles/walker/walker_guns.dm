@@ -315,6 +315,17 @@
 
 	lineart_ru = TRUE
 
+// Official CMs shitcoded something, so yea, they work not the same like supposed, SHITCODE
+/obj/item/weapon/gun/launcher/grenade/mounted/handle_fire(atom/target, mob/living/user, params)
+	. = TRUE
+	afterattack(target, user, params, null, TRUE)
+
+/obj/item/weapon/gun/launcher/grenade/mounted/afterattack(atom/target, mob/user, proximity_flag, click_parameters, force = FALSE)
+	if(!force)
+		return
+	. = ..()
+// FUCK them ALIVE to DEATH
+
 /obj/item/weapon/gun/launcher/grenade/mounted/update_icon()
 	return
 
