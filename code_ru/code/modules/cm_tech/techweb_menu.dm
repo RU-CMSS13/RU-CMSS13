@@ -29,9 +29,9 @@
 		for(var/tech_type in techs_by_type)
 			var/datum/tech/technology = techs_by_type[tech_type]
 			if(icon_exists(technology.icon, technology.icon_state, FALSE))
-				techweb_icons[REF(technology)] = icon2base64(icon(technology.icon, technology.icon_state, frame = 1))
+				techweb_icons[REF(technology)] = icon2base64(technology.icon, technology.icon_state)
 			else
-				techweb_icons[REF(technology)] = icon2base64(icon('icons/effects/techtree/tech.dmi', "unknown", frame = 1))
+				techweb_icons[REF(technology)] = icon2base64('icons/effects/techtree/tech.dmi', "unknown")
 	return list("icons" = techweb_icons)
 
 /datum/techtree/ui_data(mob/user)
