@@ -12162,6 +12162,13 @@
 	},
 /turf/open/floor/almayer/green/west,
 /area/almayer/hallways/upper/fore_hallway)
+"aEF" = (
+/obj/structure/machinery/disposal,
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/turf/open/floor/almayer/bluecorner,
+/area/almayer/living/basketball)
 "aEG" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
@@ -25140,7 +25147,6 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/saft)
 "bkK" = (
-/obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/structure/platform_decoration/metal/almayer_smooth/north,
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/medical/containment/cell/cl)
@@ -27482,7 +27488,6 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/sp)
 "bpV" = (
-/obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/structure/platform_decoration/metal/almayer_smooth,
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/medical/containment/cell/cl)
@@ -41323,7 +41328,6 @@
 	pixel_x = 32;
 	pixel_y = 7
 	},
-/obj/structure/machinery/computer/remote_fob,
 /turf/open/floor/almayer,
 /area/almayer/hallways/hangar)
 "bXh" = (
@@ -52429,27 +52433,8 @@
 	pixel_x = -19;
 	pixel_y = 5
 	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
+/obj/structure/bed/chair/stack/four{
 	dir = 4
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 1;
-	pixel_y = 3
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 6
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 10
 	},
 /turf/open/floor/almayer/green/northwest,
 /area/almayer/living/offices)
@@ -68549,27 +68534,8 @@
 /turf/open/floor/almayer,
 /area/almayer/living/grunt_rnr)
 "jSU" = (
-/obj/structure/bed/chair{
-	can_buckle = 0;
+/obj/structure/bed/chair/stack/four{
 	dir = 4
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 1;
-	pixel_y = 3
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 6
-	},
-/obj/structure/bed/chair{
-	can_buckle = 0;
-	dir = 4;
-	pixel_x = 2;
-	pixel_y = 10
 	},
 /turf/open/floor/almayer/green/west,
 /area/almayer/living/offices)
@@ -86323,11 +86289,10 @@
 	pixel_x = 8;
 	pixel_y = 16
 	},
-/obj/structure/filingcabinet/documentation/uscm{
+/obj/structure/filingcabinet/documentation/uscm/chestdrawer{
+	pixel_x = -8;
 	pixel_y = 16;
-	density = 0;
-	icon_state = "chestdrawer";
-	pixel_x = -8
+	name = "documents cabinet"
 	},
 /turf/open/floor/almayer/green/north,
 /area/almayer/living/offices)
@@ -92182,9 +92147,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/structure/bed/chair{
-	dir = 4
-	},
+/obj/structure/machinery/vending/gum,
 /turf/open/floor/almayer,
 /area/almayer/living/briefing)
 "tQi" = (
@@ -94407,9 +94370,7 @@
 /turf/open/floor/almayer/emeraldcorner/west,
 /area/almayer/living/briefing)
 "uNN" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
+/obj/structure/machinery/vending/cola,
 /turf/open/floor/almayer/blue,
 /area/almayer/living/basketball)
 "uNQ" = (
@@ -97964,10 +97925,10 @@
 /turf/open/floor/almayer/orange/north,
 /area/almayer/engineering/lower/workshop/hangar)
 "wfx" = (
-/obj/structure/machinery/vending/cola,
 /obj/structure/machinery/light{
 	dir = 8
 	},
+/obj/structure/machinery/vending/gum,
 /turf/open/floor/almayer/plate,
 /area/almayer/engineering/lower/workshop)
 "wfE" = (
@@ -101453,10 +101414,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/maint/hull/upper/s_bow)
 "xzf" = (
-/obj/structure/machinery/disposal,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
+/obj/structure/machinery/vending/snack_generic,
 /turf/open/floor/almayer/blue/southeast,
 /area/almayer/living/basketball)
 "xzh" = (
@@ -147585,10 +147543,10 @@ aaa
 (132,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
-aaa
-aaa
+aiM
+aiM
 aac
 aaf
 aaf
@@ -147688,9 +147646,9 @@ aaa
 (133,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
-aaa
+aiM
 aac
 aag
 aKR
@@ -147791,7 +147749,7 @@ aaa
 (134,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aac
 aaf
 aag
@@ -149542,12 +149500,12 @@ aaa
 (151,1,2) = {"
 aaa
 aaa
-aab
-aaa
-aaa
-aaa
-aaa
-aaa
+aqB
+aiM
+aiM
+aiM
+aiM
+aiM
 aae
 aag
 aKR
@@ -149645,11 +149603,11 @@ aaa
 (152,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -149748,11 +149706,11 @@ aaa
 (153,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aae
@@ -149851,14 +149809,14 @@ aaa
 (154,1,2) = {"
 aaa
 aaa
-aab
+aqB
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
 aae
 aah
 aah
@@ -149954,23 +149912,23 @@ aaa
 (155,1,2) = {"
 aaa
 aaa
-aab
+aqB
+aaa
+aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
 aad
 kyw
 deq
@@ -150058,22 +150016,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 deq
@@ -150161,22 +150119,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 lfx
@@ -150264,22 +150222,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 txp
@@ -150367,22 +150325,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 cme
@@ -150470,22 +150428,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 cGY
@@ -150573,22 +150531,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 oif
@@ -150676,22 +150634,22 @@ aaa
 aaa
 aaa
 aab
+aiM
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
+aiM
 aad
 kyw
 byt
@@ -163276,7 +163234,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163379,7 +163337,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163482,7 +163440,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163585,7 +163543,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163688,7 +163646,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163791,7 +163749,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163894,7 +163852,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -163997,7 +163955,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -164100,7 +164058,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+aiM
 aaa
 aaa
 aad
@@ -212614,7 +212572,7 @@ uaI
 xsi
 adF
 aef
-kqN
+aEF
 agA
 lXl
 yiu
@@ -224008,7 +223966,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (274,1,4) = {"
 aiM
@@ -224111,7 +224069,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (275,1,4) = {"
 aiM
@@ -224214,7 +224172,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (276,1,4) = {"
 aiM
@@ -224317,7 +224275,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (277,1,4) = {"
 aiM
@@ -224420,7 +224378,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (278,1,4) = {"
 aiM
@@ -224523,7 +224481,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (279,1,4) = {"
 aiM
@@ -224626,7 +224584,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (280,1,4) = {"
 aiM
@@ -224729,7 +224687,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (281,1,4) = {"
 aiM
@@ -224832,7 +224790,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (282,1,4) = {"
 aiM
@@ -224935,7 +224893,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (283,1,4) = {"
 aiM
@@ -225038,7 +224996,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (284,1,4) = {"
 aiM
@@ -225141,7 +225099,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (285,1,4) = {"
 aiM
@@ -225244,7 +225202,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (286,1,4) = {"
 aiM
@@ -225347,7 +225305,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (287,1,4) = {"
 aiM
@@ -225450,7 +225408,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (288,1,4) = {"
 aiM
@@ -225553,7 +225511,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (289,1,4) = {"
 aiM
@@ -225656,7 +225614,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (290,1,4) = {"
 aiM
@@ -225759,7 +225717,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (291,1,4) = {"
 aiM
@@ -225862,7 +225820,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (292,1,4) = {"
 aiM
@@ -225965,7 +225923,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (293,1,4) = {"
 aiM
@@ -226068,7 +226026,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (294,1,4) = {"
 aiM
@@ -226171,7 +226129,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (295,1,4) = {"
 aiM
@@ -226274,7 +226232,7 @@ aaa
 aaa
 aab
 aiM
-aaa
+aiM
 "}
 (296,1,4) = {"
 aiM
@@ -226377,7 +226335,7 @@ aqB
 aqB
 aqB
 aiM
-aaa
+aiM
 "}
 (297,1,4) = {"
 aiM
@@ -226480,7 +226438,7 @@ aiM
 aiM
 aiM
 aiM
-aaa
+aiM
 "}
 (298,1,4) = {"
 aiM
@@ -226583,7 +226541,7 @@ aiM
 aiM
 aiM
 aiM
-aaa
+aiM
 "}
 (299,1,4) = {"
 aiM
@@ -226686,7 +226644,7 @@ aiM
 aiM
 aiM
 aiM
-aaa
+aiM
 "}
 (300,1,4) = {"
 aiM
