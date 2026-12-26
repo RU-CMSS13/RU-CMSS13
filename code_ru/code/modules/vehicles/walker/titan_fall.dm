@@ -65,7 +65,7 @@
 
 	var/atom/movable/screen/minimap/targeting = SSminimaps.fetch_minimap_object(GLOB.railgun_eye_location.z_pos, MINIMAP_FLAG_USCM, live = TRUE, popup = FALSE, drawing = FALSE, for_client = user.client)
 	user.client.add_to_screen(targeting)
-	var/list/polled_coords = targeting.get_coords_from_click(user)
+	var/list/polled_coords = targeting.clicked(user)
 	// It sleeps
 	if(user?.client)
 		user.client.remove_from_screen(targeting)

@@ -3,7 +3,7 @@
 
 
 /datum/action/walker
-	icon_file = null
+	icon_file = 'code_ru/icons/mob/hud/walker_actions.dmi'
 	button_icon_state = null
 	///Owner of action or action holder, holds ref for user in it
 	var/obj/vehicle/walker/vessel
@@ -25,6 +25,7 @@
 
 
 /datum/action/walker/lights
+	action_icon_state = "lights"
 	name = "Toggle Light"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_LIGHTS
 
@@ -53,6 +54,7 @@
 
 
 /datum/action/walker/eject_magazine
+	action_icon_state = "eject_magazine"
 	name = "Eject Magazine"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_EJECT_MAGAZINE
 
@@ -74,6 +76,7 @@
 
 
 /datum/action/walker/get_stats
+	action_icon_state = "get_stats"
 	name = "Show Stats"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_STATUS
 
@@ -95,6 +98,7 @@
 
 
 /datum/action/walker/dir_look_lock
+	action_icon_state = "dir_look_lock"
 	name = "Toggle Dir Lock"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_DIR_LOCK
 
@@ -116,6 +120,7 @@
 
 
 /datum/action/walker/switch_weapons
+	action_icon_state = "switch_weapons"
 	name = "Switch Weapons"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_SWITCH_WEAPONS
 
@@ -137,6 +142,7 @@
 
 
 /datum/action/walker/jetpack
+	action_icon_state = "jetpack"
 	name = "Toggle Jetpack"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_JETPACK
 
@@ -152,6 +158,7 @@
 	action_holder.change_flying_state()
 
 /datum/action/walker/jetpack_evac
+	action_icon_state = "jetpack_evac"
 	name = "Jetpack Evac"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_JETPACK_EVAC
 
@@ -184,6 +191,7 @@
 
 
 /datum/action/walker/move_z_up
+	action_icon_state = "move_z_up"
 	name = "Move UP"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_Z_UP
 
@@ -192,6 +200,7 @@
 	vessel.move_z_up(owner)
 
 /datum/action/walker/move_z_down
+	action_icon_state = "move_z_down"
 	name = "Move DOWN"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_Z_DOWN
 
@@ -221,6 +230,7 @@
 
 
 /datum/action/walker/reactor
+	action_icon_state = "reactor"
 	name = "Toggle Reactor"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_REACTOR
 
@@ -243,6 +253,7 @@
 
 
 /datum/action/walker/art_zoom
+	action_icon_state = "art_zoom"
 	name = "Zoom"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_ZOOM
 
@@ -255,6 +266,7 @@
 	vessel.update_zoom_pixels(TRUE)
 
 /datum/action/walker/motion_detector
+	action_icon_state = "motion_detector"
 	name = "Motion Detector"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_MOTION_DETECTOR
 
