@@ -423,6 +423,7 @@
 // maintenance areas
 
 /area/almayer/maint
+	flags_area = parent_type::flags_area|AREA_AVOID_SENSORS
 
 //lower maintenance areas
 
@@ -943,6 +944,7 @@
 
 /area/almayer/middeck/maintenance
 	name = "\improper Middle Deck Maintenance - Parent"
+	flags_area = parent_type::flags_area|AREA_AVOID_SENSORS
 
 //Bow
 
@@ -983,6 +985,7 @@
 	name = "USS Almayer - Under Deck"
 	allow_construction = FALSE
 	icon_state = "lowerhull"
+	flags_area = parent_type::flags_area|AREA_AVOID_SENSORS
 
 /area/almayer/underdeck/hangar
 	name = "USS Almayer - Under Deck Hangar"
