@@ -1100,7 +1100,10 @@
 			else
 				armor = getarmor_organ(organ, ARMOR_ENERGY) //Won't be used, but just in case.
 
-		damage_result = armor_damage_reduction(GLOB.marine_ranged, damage, armor, bullet.ammo.penetration)
+		//RUCM START
+		// damage_result = armor_damage_reduction(GLOB.marine_ranged, damage, armor, bullet.ammo.penetration)
+		damage_result = armor_damage_reduction(GLOB.marine_ranged, damage, armor, bullet.ammo.penetration + bullet.tech_penetration_bonus)
+		//RUCM END
 
 		if(wear_suit)
 			damage_result = wear_suit.modify_bullet_damage(damage_result, bullet, ammo_flags)

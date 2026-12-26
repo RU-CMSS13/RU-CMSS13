@@ -15,6 +15,12 @@ type Data = {
   unlocked: BooleanLike;
   cost: number;
   stats?: Tech[];
+  // RUCM START
+  weed_settings?: BooleanLike;
+  weed_enabled?: BooleanLike;
+  weed_reduction?: number;
+  weed_drain?: number;
+  // RUCM END
 };
 
 export const TechNode = (props) => {
@@ -42,7 +48,9 @@ export const TechNode = (props) => {
               fill
               buttons={
                 <Button backgroundColor="transparent">
-                  {'Tech points: ' + total_points}
+                  {/* RUCM START */}
+                  {'Tech points: ' + Math.round(total_points * 10) / 10}
+                  {/* RUCM END */}
                 </Button>
               }
             >
@@ -51,6 +59,25 @@ export const TechNode = (props) => {
                 <LabeledList.Item label="Description">{desc}</LabeledList.Item>
                 <LabeledList.Item label="Cost">{cost}</LabeledList.Item>
 
+                {/* RUCM START */}
+                {!!data.weed_settings && (
+                  <LabeledList.Item label="Fortifying Weeds">
+                    <Button
+                      selected={!!data.weed_enabled}
+                      onClick={() => act('toggle_weeds')}
+                    >
+                      {data.weed_enabled ? 'Enabled' : 'Disabled'}
+                    </Button>
+                    <Button
+                      disabled={!!data.weed_enabled}
+                      onClick={() => act('set_weed_reduction')}
+                    >
+                      {data.weed_reduction}% reduction
+                    </Button>
+                    {' ' + data.weed_drain + ' pts/min'}
+                  </LabeledList.Item>
+                )}
+                {/* RUCM END */}
                 {!!stats && (
                   <LabeledList.Item label="Statistics">
                     {stats.map((stat, i) => (

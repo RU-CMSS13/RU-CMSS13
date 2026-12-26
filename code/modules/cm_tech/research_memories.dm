@@ -74,7 +74,9 @@
 	switch(action)
 		if("enter_techtree")
 			var/datum/techtree/tree = GET_TREE(TREE_MARINE)
-			tree.enter_mob(usr, FALSE)
+			//RUCM START
+			tree?.enter_mob(usr, FALSE)
+			//RUCM END
 
 /datum/research_objective_memory_interface/ui_status(mob/user, datum/ui_state/state)
 	return UI_INTERACTIVE

@@ -175,6 +175,14 @@ CULT
 
 	var/obj/structure/droppod/tech/assigned_droppod
 
+//RUCM START
+/datum/action/human_action/activable/droppod/can_use_action()
+	if(!..())
+		return FALSE
+	var/mob/living/carbon/human/user = owner
+	return user.faction == FACTION_MARINE && istype(user.get_item_by_slot(WEAR_BACK), /obj/item/storage/backpack/marine/satchel/rto)
+//RUCM END
+
 /datum/action/human_action/activable/droppod/proc/can_deploy_droppod(turf/T)
 	var/mob/living/carbon/human/H = owner
 	if(assigned_droppod)
@@ -227,12 +235,18 @@ CULT
 	if(!can_deploy_droppod(T))
 		return
 
-	to_chat(H, SPAN_WARNING("No droppods currently available."))
-	return
-
-/* // FULL IMPLEM OF DROPPODS FOR REUSE
+	//RUCM START
+	// to_chat(H, SPAN_WARNING("No droppods currently available."))
+	// return
 	var/list/list_of_techs = list()
-	if(!can_deploy_droppod(T))
+	for(var/datum/tech/droppod/tech as anything in GLOB.unlocked_droppod_techs)
+		list_of_techs[tech.name] = tech
+	if(!length(list_of_techs))
+		to_chat(H, SPAN_WARNING("No droppods currently available."))
+		return
+	var/selection = tgui_input_list(H, "Choose a technology to deploy.", name, list_of_techs)
+	var/datum/tech/droppod/tech_to_deploy = list_of_techs[selection]
+	if(!tech_to_deploy || !(tech_to_deploy in GLOB.unlocked_droppod_techs) || !can_use_action() || !can_deploy_droppod(T))
 		return
 	var/area/turf_area = get_area(T)
 	if(!turf_area)
@@ -240,16 +254,19 @@ CULT
 	var/land_time = max(turf_area.ceiling, 1) * (20 SECONDS)
 	playsound(T, 'sound/effects/alert.ogg', 75)
 	assigned_droppod = new(T, tech_to_deploy)
+	if(QDELETED(assigned_droppod))
+		assigned_droppod = null
+		return
 	assigned_droppod.drop_time = land_time
 	assigned_droppod.launch(T)
 	var/list/to_send_to = H.assigned_squad?.marines_list
 	if(!to_send_to)
 		to_send_to = list(H)
 	message_admins("[key_name_admin(H)] called a tech droppod down at [get_area(assigned_droppod)].", T.x, T.y, T.z)
-	for(var/M in to_send_to)
-		to_chat(M, SPAN_BLUE("<b>SUPPLY DROP REQUEST:</b> Droppod requested at LONGITUDE: [obfuscate_x(T.x)], LATITUDE: [obfuscate_y(T.y)]. ETA [floor(land_time*0.1)] seconds."))
+	for(var/mob/marine in to_send_to)
+		to_chat(marine, SPAN_BLUE("<b>SUPPLY DROP REQUEST:</b> Droppod requested at LONGITUDE: [obfuscate_x(T.x)], LATITUDE: [obfuscate_y(T.y)]. ETA [floor(land_time*0.1)] seconds."))
 	RegisterSignal(assigned_droppod, COMSIG_PARENT_QDELETING, PROC_REF(handle_droppod_deleted))
-*/
+	//RUCM END
 
 /datum/action/human_action/activable/droppod/proc/handle_droppod_deleted(obj/structure/droppod/tech/T)
 	SIGNAL_HANDLER
@@ -270,8 +287,12 @@ CULT
 
 	var/mob/living/carbon/human/H = user
 
-	if(H.job != JOB_SQUAD_TEAM_LEADER)
+	//RUCM START
+	// if(H.job != JOB_SQUAD_TEAM_LEADER)
+	//	return FALSE
+	if(H.faction != FACTION_MARINE)
 		return FALSE
+	//RUCM END
 
 	return ..()
 

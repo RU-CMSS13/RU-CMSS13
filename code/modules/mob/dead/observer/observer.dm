@@ -673,24 +673,19 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/enter_tech_tree()
 	set category = "Ghost"
-	set name = "Teleport to Techtree"
-
-	var/list/trees = list()
-
-	for(var/T in SStechtree.trees)
-		trees += list("[T]" = SStechtree.trees[T])
-
-	var/value = SStechtree.trees[1]
-
-	if(length(trees) > 1)
-		value = tgui_input_list(src, "Choose which tree to enter", "Enter Tree", trees)
-
-	if(!value)
+	//RUCM START
+	set name = "Open Techweb"
+	if(!length(SStechtree.trees))
 		return
 
-	var/datum/techtree/tree = trees[value]
-
-	forceMove(tree.entrance)
+	var/tree_name = SStechtree.trees[1]
+	if(length(SStechtree.trees) > 1)
+		tree_name = tgui_input_list(src, "Choose a technology tree to view", "Techweb", SStechtree.trees)
+	if(!tree_name)
+		return
+	var/datum/techtree/tree = SStechtree.trees[tree_name]
+	tree?.enter_mob(src, FALSE)
+	//RUCM END
 
 /mob/dead/observer/verb/teleport_z_up()
 	set category = "Ghost.Movement"
