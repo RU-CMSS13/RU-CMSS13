@@ -1,6 +1,7 @@
 /obj/item/hardpoint/walker/reactor
 	name = "Shielded Mecha Reactor"
 	desc = "Self sufficient reactor for power supply of basic mecha equipment, not recommended to be used in pair with laser or heavy on energy demand equipment."
+	icon_state = "reactor"
 
 	slot = WALKER_HARDPOIN_INTERNAL
 	hdpt_layer = HDPT_LAYER_SUPPORT
@@ -115,11 +116,12 @@
 
 	var/turf/owner_loc = get_turf(src)
 
-	if(owner)
-		deactivate(owner)
-		owner.health = 0
-		owner.visible_message(SPAN_HIGHDANGER("[owner] heats up and [src] about to EXPLODE."))
-		owner.remove_hardpoint(src)
+	var/obj/vehicle/walker/vessel = owner
+	meltdown_timer_id = null
+	if(vessel)
+		vessel.destroy_chassis()
+		return
+
 	repaired()
 	playsound(owner_loc, 'sound/weapons/ring.ogg', 250, sound_range = 14)
 	sleep(3 SECONDS)
@@ -199,6 +201,7 @@
 /obj/item/hardpoint/walker/reactor/enhanced
 	name = "Enhanced Mecha Reactor"
 	desc = "Self sufficient reactor for power supply of mecha equipment."
+	icon_state = "reactor_enhanced"
 
 	health = 100
 	max_health = 100

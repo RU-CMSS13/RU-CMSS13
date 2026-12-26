@@ -2,6 +2,12 @@
 	category = CATEGORY_HUMAN_WALKER
 
 
+/datum/action/human_action/mg_exit/walker
+	name = "Exit Walker"
+	icon_file = 'code_ru/icons/mob/hud/walker_actions.dmi'
+	action_icon_state = "exit_walker"
+
+
 /datum/action/walker
 	icon_file = 'code_ru/icons/mob/hud/walker_actions.dmi'
 	button_icon_state = null

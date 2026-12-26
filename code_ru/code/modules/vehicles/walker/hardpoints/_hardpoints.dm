@@ -3,10 +3,12 @@
 	desc = "Something to place on mech."
 
 	icon = 'code_ru/icons/obj/vehicles/mech_hardpoints.dmi'
-	icon_state = "mech_part"
+	icon_state = null
 	disp_icon = 'code_ru/icons/obj/vehicles/mech.dmi'
-	disp_icon_state = "mech_part"
+	disp_icon_state = null
 
+	// Keep the original until the walker has finished detaching it.
+	destruction_on_zero = FALSE
 	damage_multiplier = 0.75
 	material_per_repair = 2
 	repair_materials = list("plastic" = 0.05, "metal" = 0.02)
@@ -31,6 +33,64 @@
 
 	var/mount_class = GUN_MOUNT_NO
 	var/obj/item/weapon/gun/mounted_gun = null
+
+// Debris has no hardpoint slot, weapon callbacks, ammunition or repair path.
+/obj/item/walker_scrap
+	name = "destroyed walker component"
+	desc = "The housing is ripped open and the internals are ruined. This part cannot be repaired or installed."
+	icon = 'code_ru/icons/obj/vehicles/mech_scrap.dmi'
+	icon_state = "arm_l"
+	pixel_x = -16
+	w_class = SIZE_LARGE
+	appearance_flags = TILE_BOUND
+
+/obj/item/walker_scrap/attackby(obj/item/tool, mob/user)
+	if(iswelder(tool) || HAS_TRAIT(tool, TRAIT_TOOL_WRENCH))
+		to_chat(user, SPAN_WARNING("[src] is beyond repair. You need a replacement."))
+		return
+	return ..()
+
+/obj/item/hardpoint/walker/proc/drop_wreckage()
+	if(owner || health > 0 || QDELETED(src))
+		return
+	var/turf/drop_turf = get_turf(src)
+	if(drop_turf)
+		var/obj/item/broken_part = src
+		// An armed hand leaves just the ruined weapon. The M2558 is a single back module.
+		if(istype(src, /obj/item/hardpoint/walker/hand) && mounted_gun)
+			broken_part = mounted_gun
+		var/obj/item/walker_scrap/debris = new(drop_turf)
+		debris.icon_state = initial(broken_part.icon_state)
+		debris.name = "destroyed [initial(broken_part.name)]"
+		debris.w_class = broken_part.w_class
+	// Destroy disposes of the installed gun without dropping a working copy.
+	qdel(src)
+
+/obj/item/hardpoint/walker/handle_repair(obj/item/tool/weldingtool/welder, mob/user)
+	if(health <= 0)
+		to_chat(user, SPAN_WARNING("[src] is beyond repair. Replace the destroyed component."))
+		return
+	return ..()
+
+/obj/item/hardpoint/walker/repaired()
+	// Loose parts recover integrity, but only installed parts grant vehicle buffs.
+	if(!owner || health <= 0)
+		return
+	return ..()
+
+/obj/item/hardpoint/walker/material_use(obj/item/tool/weldingtool/welder, mob/user, modificator = 5)
+	// The shared repair loop can wake up after the part has been destroyed.
+	if(health <= 0 || QDELETED(src))
+		return 0
+	return ..()
+
+/obj/item/hardpoint/walker/on_destroy()
+	if(health > 0 || QDELETED(src))
+		return
+	if(!owner)
+		drop_wreckage()
+		return
+	deactivate(owner)
 
 /obj/item/hardpoint/walker/Destroy()
 	if(mounted_gun)
@@ -59,7 +119,7 @@
 	if(owner || explo_proof)
 		return
 
-	take_damage_type(list(0, severity / 2 * owner.get_dmg_multi(type)), "explosive")
+	take_damage_type(list(0, severity / 2), "explosive")
 
 /obj/item/hardpoint/walker/get_examine_text(mob/user)
 	. = ..()
@@ -99,21 +159,13 @@
 	return get_turf(src)
 
 /obj/item/hardpoint/walker/get_icon_image(x_offset, y_offset, new_dir, type_slot)
+	// Internal components have no visible layer on the chassis.
+	if(!disp_icon_state)
+		return list()
 	var/image/self = image(icon = disp_icon, icon_state = "[disp_icon_state + type_slot]", pixel_x = x_offset, pixel_y = y_offset, dir = new_dir)
 	. = list(self)
-	switch(floor((health / initial(health)) * 100))
-		if(0)
-			self.color = "#888888"
-		if(1 to 20)
-			self.color = "#4e4e4e"
-		if(21 to 40)
-			self.color = "#6e6e6e"
-		if(41 to 60)
-			self.color = "#8b8b8b"
-		if(61 to 80)
-			self.color = "#bebebe"
-		else
-			self.color = null
+	if(!health)
+		self.color = "#817674"
 
 /obj/item/hardpoint/walker/proc/tgui_additional_data(list/tgui_data)
 	. = tgui_data
@@ -121,6 +173,8 @@
 	.["integrity"] = health / max_health * 100
 
 /obj/item/hardpoint/walker/proc/take_damage_type(list/damages_applied, type, atom/attacker, damage_to_apply, real_damage)
+	if(health <= 0)
+		return
 	if(!damage_to_apply)
 		damage_to_apply = damages_applied[WALKER_DAMAGE_REMAINING]
 	if(!real_damage)
@@ -131,8 +185,9 @@
 	damages_applied[WALKER_DAMAGE_REMAINING] -= real_damage
 	damages_applied[WALKER_DAMAGE_TOTAL] += real_damage
 	health -= real_damage
-	if(!health && owner)
-		deactivate(owner)
+	if(!health && real_damage > 0)
+		damages_applied["module_broken"] = TRUE
+		on_destroy()
 
 /obj/item/hardpoint/walker/proc/pilot_entered(mob/user)
 	if(length(verbs_list))
@@ -190,14 +245,14 @@
 /obj/item/hardpoint/walker/proc/try_insert(obj/item/attacking_item, mob/user)
 	. = FALSE
 
-	if(!isgun(attacking_item) || user.action_busy || mounted_gun)
+	if(!owner || !health || !isgun(attacking_item) || user.action_busy || mounted_gun)
 		return
 
 	var/obj/item/weapon/gun/attacking_gun = attacking_item
 	if(attacking_gun.mount_class != mount_class)
 		return
 
-	if(!do_after(user, 200, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD, owner, INTERRUPT_MOVED) || mounted_gun)
+	if(!do_after(user, 200, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD, owner, INTERRUPT_MOVED) || QDELETED(src) || !owner || !health || mounted_gun || QDELETED(attacking_gun))
 		return
 
 	. = TRUE
@@ -216,7 +271,7 @@
 	if(!HAS_TRAIT(attacking_item, TRAIT_TOOL_SCREWDRIVER) || !mounted_gun)
 		return
 
-	if(user.action_busy || !do_after(user, 200, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD, owner, INTERRUPT_MOVED) || !mounted_gun)
+	if(user.action_busy || !do_after(user, 200, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD, owner, INTERRUPT_MOVED) || QDELETED(src) || !owner || !health || !mounted_gun)
 		return
 
 	. = TRUE
@@ -285,7 +340,7 @@
 			return modificator
 
 /obj/item/hardpoint/walker/proc/can_fire(datum/source, atom/object, params, consume_energy = TRUE)
-	if(!health)
+	if(!health || !mounted_gun || !mounted_gun.check_walker_pilot(source))
 		return FALSE
 	var/obj/vehicle/walker/vessel = owner
 	if(!vessel.can_consume_energy(mounted_gun.charge_cost))

@@ -1,0 +1,176 @@
+//RUCM START
+.Layout__content.Walker {
+  background-image: none;
+}
+.Walker {
+  background: #0c151b;
+  color: #e3eef0;
+  font:
+    13px Arial,
+    sans-serif;
+
+  .normal {
+    color: #6de2c7;
+  }
+  .warning {
+    color: #ffc26c;
+  }
+  .critical {
+    color: #ff7973;
+  }
+  .aux {
+    color: #85c8fd;
+  }
+
+  &__body {
+    padding: 12px 14px;
+  }
+  &__hero {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(105deg, #153237, #112229);
+    border: 1px solid #34515a;
+  }
+  &__scan {
+    position: relative;
+    width: 31%;
+    height: 116px;
+    border-right: 1px solid #34515a;
+    background:
+      linear-gradient(#264449 1px, transparent 1px) center / 16px 16px,
+      linear-gradient(90deg, #264449 1px, transparent 1px) center / 16px 16px;
+  }
+  &__layer {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    margin-left: -56px;
+    width: 112px;
+    height: 112px;
+    background: url('../assets/cw13.png') no-repeat;
+    background-size: 600% 2600%;
+    image-rendering: pixelated;
+  }
+  &__summary {
+    flex: 1;
+    padding: 0 17px;
+    .Walker__label {
+      margin: 0;
+    }
+    strong {
+      font:
+        bold 35px Consolas,
+        monospace;
+      color: #f2ffff;
+    }
+    b {
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    .Walker__meter {
+      height: 8px;
+      margin: 3px 0 8px;
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 13px,
+          #112229 13px,
+          #112229 15px
+        );
+      }
+    }
+  }
+  &__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    span {
+      color: #e2edf1;
+      overflow-wrap: anywhere;
+    }
+    b {
+      margin-left: 6px;
+      white-space: nowrap;
+      font-family: Consolas, monospace;
+    }
+  }
+  &__label {
+    margin: 13px 0 7px;
+    text-transform: uppercase;
+    font:
+      bold 11px Consolas,
+      monospace;
+    color: #90b2be;
+    letter-spacing: 1.5px;
+  }
+  &__caption {
+    color: #bdd1d6;
+    font-size: 12px;
+  }
+  &__meter {
+    height: 4px;
+    margin-top: 6px;
+    background: #33444c;
+    > div {
+      background: currentColor;
+      height: 100%;
+    }
+  }
+  &__resists {
+    display: flex;
+    background: #16252d;
+    padding: 7px 0;
+    > div {
+      flex: 1;
+      text-align: center;
+      color: #a3b9c5;
+      font-size: 12px;
+      + div {
+        border-left: 1px solid #334650;
+      }
+      b {
+        display: block;
+        font:
+          bold 15px Consolas,
+          monospace;
+        margin-top: 3px;
+      }
+      b:not(.critical) {
+        color: #ebf5f6;
+      }
+    }
+  }
+  &__parts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  &__part,
+  &__empty {
+    background: #16252d;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-left: 2px solid currentColor;
+  }
+  &__part {
+    width: 49.4%;
+    box-sizing: border-box;
+    > .aux,
+    > .critical {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+  }
+  &__empty {
+    color: #a3b9c5;
+  }
+}
+//RUCM END

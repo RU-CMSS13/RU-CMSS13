@@ -97,6 +97,9 @@
 @include meta.load-css('./interfaces/StripMenu.scss');
 @include meta.load-css('./interfaces/CrewManifest.scss');
 @include meta.load-css('./interfaces/LateJoin.scss');
+//RUCM START
+@include meta.load-css('./interfaces/Walker.scss');
+//RUCM END
 
 // Layouts
 @include meta.load-css('./layouts/Layout.scss');

@@ -34,6 +34,7 @@
 	move_max_momentum = 9
 	move_turn_momentum_loss_factor = 0
 	move_momentum_build_factor = 2
+	var/active_walking_legs = 0
 
 	hardpoints_allowed = BASE_MECHA_MODULES
 	hardpoints_by_slot = list(
@@ -59,6 +60,7 @@
 
 	health = 750
 	var/max_health = 750
+	var/chassis_destroyed = FALSE
 
 	var/selected_group = SELECTED_GROUP_HANDS
 
@@ -173,7 +175,7 @@
 	name = "CW13 wreckage"
 	desc = "Remains of some unfortunate walker. Completely unrepairable."
 	icon = 'code_ru/icons/obj/vehicles/mech.dmi'
-	icon_state = "mech_broken"
+	icon_state = "wreck"
 	density = TRUE
 	anchored = TRUE
 	opacity = FALSE
@@ -186,18 +188,22 @@
 /obj/vehicle/walker/Initialize()
 	. = ..()
 
+	// The 64px chassis and its vis_contents are only visible from the anchor tile.
+	appearance_flags |= TILE_BOUND
 	recalculate_hardpoints()
 	START_PROCESSING(SSobj, src)
 
 	mob_overplay = new ()
 	shadow_holder = new (src)
+	shadow_holder.appearance_flags |= TILE_BOUND
 
 /obj/vehicle/walker/Destroy(force)
 	STOP_PROCESSING(SSobj, src)
 
 	var/obj/item/hardpoint/walker/reactor/energy_source = hardpoints_by_slot[WALKER_HARDPOIN_INTERNAL]
 	if(energy_source?.meltdown_timer_id)
-		energy_source.meltdown()
+		deltimer(energy_source.meltdown_timer_id)
+		energy_source.meltdown_timer_id = null
 
 	if(seats[VEHICLE_DRIVER])
 		seats[VEHICLE_DRIVER].unset_interaction()
@@ -244,13 +250,19 @@
 	seats[VEHICLE_DRIVER].unset_interaction()
 
 /obj/vehicle/walker/on_set_interaction(mob/living/user)
-	give_action(user, /datum/action/human_action/mg_exit)
+	give_action(user, /datum/action/human_action/mg_exit/walker)
 
 	if(user.client)
 		user.client.mouse_pointer_icon = file("icons/mecha/mecha_mouse.dmi")
 
 	seats[VEHICLE_DRIVER] = user
 	vehicle_faction = user.faction
+	var/datum/action/minimap/pilot_map = get_action(user, /datum/action/minimap)
+	if(!pilot_map && user.faction == FACTION_MARINE)
+		pilot_map = give_action(user, /datum/action/minimap/marine/walker)
+	if(pilot_map)
+		pilot_map.toggle_minimap(FALSE)
+		pilot_map.override_locator(src)
 	user.forceMove(src)
 	mob_overplay.add_mob_vis(user)
 	user.reset_view(src)
@@ -274,6 +286,10 @@
 		selected.pilot_entered(user)
 	update_icon()
 
+// Keep the standard minimap keybind available without adding a cockpit button.
+/datum/action/minimap/marine/walker
+	player_hidden = TRUE
+
 /obj/vehicle/walker/proc/client_login_interaction(mob/living/user)
 	SIGNAL_HANDLER
 
@@ -285,7 +301,18 @@
 		add_verb(user.client, selected.verbs_list)
 
 /obj/vehicle/walker/on_unset_interaction(mob/living/user)
-	remove_action(user, /datum/action/human_action/mg_exit)
+	var/datum/action/minimap/pilot_map = get_action(user, /datum/action/minimap)
+	if(pilot_map)
+		pilot_map.toggle_minimap(FALSE)
+		if(pilot_map.locator_override == src)
+			pilot_map.clear_locator_override()
+		if(istype(pilot_map, /datum/action/minimap/marine/walker))
+			qdel(pilot_map)
+			if(!get_action(user, /datum/action/minimap))
+				var/datum/action/minimap_ceiling/ceiling_action = get_action(user, /datum/action/minimap_ceiling)
+				QDEL_NULL(ceiling_action)
+
+	remove_action(user, /datum/action/human_action/mg_exit/walker)
 
 	if(user.client)
 		user.client.mouse_pointer_icon = initial(user.client.mouse_pointer_icon)
@@ -366,7 +393,7 @@
 		to_chat(user, "There is someone occupying mecha right now.")
 		return
 
-	if(!do_after(user, 5 SECONDS, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_GENERIC, src, INTERRUPT_MOVED) || seats[VEHICLE_DRIVER])
+	if(!do_after(user, 5 SECONDS, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_GENERIC, src, INTERRUPT_MOVED) || QDELETED(src) || seats[VEHICLE_DRIVER])
 		return
 
 	user.drop_held_items()
@@ -472,7 +499,21 @@
 		return FALSE
 	return TRUE
 
+/obj/vehicle/walker/install_hardpoint(obj/item/attacked_item, mob/user)
+	var/obj/item/hardpoint/walker/part
+	if(ispowerclamp(attacked_item))
+		var/obj/item/powerloader_clamp/loader_clamp = attacked_item
+		part = loader_clamp.loaded
+	else
+		part = attacked_item
+	if(!istype(part) || QDELETED(part) || part.health <= 0)
+		to_chat(user, SPAN_WARNING("This mount requires a serviceable replacement."))
+		return FALSE
+	return ..()
+
 /obj/vehicle/walker/add_hardpoint(obj/item/hardpoint/added, mob/user)
+	if(QDELETED(added) || added.health <= 0)
+		return FALSE
 	. = ..()
 	if(!.)
 		return
@@ -482,6 +523,10 @@
 	. = ..()
 	if(!.)
 		return
+	// Parent has already removed buffs, cleared the slot and released the pilot's gun.
+	if(!QDELETED(old) && istype(old, /obj/item/hardpoint/walker) && old.health <= 0)
+		var/obj/item/hardpoint/walker/part = old
+		part.drop_wreckage()
 	recalculate_hardpoints()
 
 /obj/vehicle/walker/pre_movement(direction)
@@ -509,6 +554,9 @@
 	. = ..()
 	if(!.)
 		return
+	if(active_walking_legs == 1)
+		// Limit the pause after a slow pivot without granting extra momentum.
+		next_move = min(next_move, world.time + move_delay * 1.5 * misc_multipliers["move"])
 	shadow_holder.dir = dir
 	update_zoom_pixels(TRUE)
 
@@ -529,9 +577,12 @@
 		motion_realted_hardpoints += hardpoints_by_slot[WALKER_HARDPOIN_LEFT_LEG]
 		motion_realted_hardpoints += hardpoints_by_slot[WALKER_HARDPOIN_RIGHT_LEG]
 
+	active_walking_legs = 0
 	for(var/obj/item/hardpoint/walker/motion_related as anything in motion_realted_hardpoints)
 		if(!motion_related?.health)
 			continue
+		if(istype(motion_related, /obj/item/hardpoint/walker/leg))
+			active_walking_legs++
 		move_delay -= motion_related.move_delay
 		move_max_momentum -= motion_related.move_max_momentum
 		move_momentum_build_factor -= motion_related.move_momentum_build_factor
@@ -543,6 +594,10 @@
 		if(flags_atom & NO_ZFALL)
 			cached_move_delay /= 2
 		move_delay += cached_move_delay
+		if(active_walking_legs == 1)
+			move_delay *= 0.9
+			// The vehicle multiplies signed momentum by this factor on turns.
+			move_turn_momentum_loss_factor = 0.75
 		next_move = world.time + move_delay
 
 /obj/vehicle/walker/proc/get_pixels_y()
@@ -557,7 +612,9 @@
 
 /obj/vehicle/walker/update_icon()
 	overlays.Cut()
-	vis_contents.Cut()
+	// Preserve action indicators and client-side effects until their own cleanup.
+	if(mob_overplay)
+		vis_contents -= mob_overplay
 
 	var/current_y = get_pixels_y()
 	if(pixel_y != current_y)
@@ -568,22 +625,55 @@
 		vis_contents += mob_overplay
 
 	overlays += image(icon = icon, icon_state = "[icon_state]_effect", dir = dir)
-	switch(floor((health / max_health) * 100))
-		if(0)
-			color = "#888888"
-		if(1 to 20)
-			color = "#4e4e4e"
-		if(21 to 40)
-			color = "#6e6e6e"
-		if(41 to 60)
-			color = "#8b8b8b"
-		if(61 to 80)
-			color = "#bebebe"
-		else
-			color = null
-
 	for(var/obj/item/hardpoint/walker/hardpoint as anything in hardpoints)
 		overlays += hardpoint.get_hardpoint_image()
+
+	add_damage_overlays()
+	// The field is persistent. Its projector handles removal and state changes.
+	var/obj/item/hardpoint/walker/spinal/shield/projector = hardpoints_by_slot[WALKER_HARDPOIN_SPINAL]
+	if(istype(projector))
+		projector.sync_field()
+
+/obj/vehicle/walker/proc/add_damage_layer(state)
+	overlays += image(icon = 'code_ru/icons/obj/vehicles/mech_wear.dmi', icon_state = state, dir = dir)
+
+/obj/vehicle/walker/proc/add_damage_overlays()
+	var/integrity = health / max_health
+	if(integrity <= 0.8)
+		var/stage = clamp(5 - ceil(integrity * 5), 1, 4)
+		add_damage_layer("hull_[stage]")
+		if(stage >= 3)
+			add_damage_layer("smoke")
+		if(stage == 4)
+			add_damage_layer("burn")
+
+	for(var/obj/item/hardpoint/walker/part as anything in hardpoints)
+		var/remaining = part.health / part.max_health
+		switch(part.slot)
+			if(WALKER_HARDPOIN_HEAD)
+				if(seats[VEHICLE_DRIVER] && remaining <= 0.7)
+					add_damage_layer(remaining > 0 ? "cracks" : "shattered")
+			if(WALKER_HARDPOIN_ARMOR)
+				if(remaining <= 0.5)
+					add_damage_layer("plate")
+			if(WALKER_HARDPOIN_LEFT_HAND, WALKER_HARDPOIN_RIGHT_HAND)
+				var/side = part.slot == WALKER_HARDPOIN_LEFT_HAND ? "left" : "right"
+				if(remaining <= 0)
+					add_damage_layer("socket_[side]")
+				else if(remaining <= 0.5 && part.mounted_gun)
+					add_damage_layer("arm_[side]")
+			if(WALKER_HARDPOIN_LEFT_LEG, WALKER_HARDPOIN_RIGHT_LEG)
+				if(remaining <= 0.5)
+					var/side = part.slot == WALKER_HARDPOIN_LEFT_LEG ? "left" : "right"
+					add_damage_layer("leg_[side]")
+					if(remaining <= 0)
+						add_damage_layer("arc_[side]")
+			if(WALKER_HARDPOIN_INTERNAL)
+				var/obj/item/hardpoint/walker/reactor/core = part
+				if(remaining <= 0.4)
+					add_damage_layer("leak")
+				if(core.meltdown_timer_id)
+					add_damage_layer("alarm")
 
 /obj/vehicle/walker/proc/swith_visual_position(angle, pixel_shift)
 	override_pixel_y = pixel_shift
@@ -623,13 +713,27 @@
 		))
 
 	.["resistance_data"] = resist_data_list
+	.["hull_protection"] = round(100 * get_hull_protection(), 0.1)
 	.["integrity"] = floor(100 * health / max_health)
 	.["hardpoint_data"] = list()
+
+	var/static/list/diagnostic_zones = list(
+		WALKER_HARDPOIN_LEFT_LEG = "leftLeg",
+		WALKER_HARDPOIN_RIGHT_LEG = "rightLeg",
+		WALKER_HARDPOIN_HEAD = "head",
+		WALKER_HARDPOIN_LEFT_HAND = "leftArm",
+		WALKER_HARDPOIN_RIGHT_HAND = "rightArm",
+		WALKER_HARDPOIN_SPINAL = "back",
+		WALKER_HARDPOIN_INTERNAL = "core",
+		WALKER_HARDPOIN_ARMOR = "armor",
+	)
 
 	for(var/obj/item/hardpoint/walker/hardpoint as anything in hardpoints)
 		var/list/hardpoint_info = list()
 		.["hardpoint_data"] += list(hardpoint_info)
 		hardpoint_info["name"] = hardpoint.name
+		hardpoint_info["weapon"] = hardpoint.mounted_gun?.item_state
+		hardpoint_info["zone"] = diagnostic_zones[hardpoint.slot]
 		hardpoint_info["hardpoint_data_additional"] = list()
 		hardpoint.tgui_additional_data(hardpoint_info)
 
@@ -637,8 +741,16 @@
 //////////////////////////////////////////////////////////////
 // DAMAGE
 
+/obj/vehicle/walker/proc/get_hull_protection()
+	var/total_integrity = 0
+	for(var/slot in hardpoints_by_slot)
+		var/obj/item/hardpoint/walker/module = hardpoints_by_slot[slot]
+		if(module && module.max_health > 0)
+			total_integrity += clamp(module.health / module.max_health, 0, 1)
+	return 0.3 * total_integrity / max(1, length(hardpoints_by_slot))
+
 /obj/vehicle/walker/take_damage_type(damage, type, atom/attacker, zone_selected, obj/item/hardpoint/walker/attacked_hardpoint)
-	if(!damage)
+	if(!damage || chassis_destroyed)
 		return FALSE
 
 	// WALKER_DAMAGE_TOTAL, WALKER_DAMAGE_REMAINING
@@ -653,8 +765,10 @@
 
 	. = TRUE
 
+	var/protection = get_hull_protection()
 	handle_modules_take_damage(damages_applied, type, attacker, zone_selected, attacked_hardpoint)
 	if(damages_applied[WALKER_DAMAGE_REMAINING])
+		damages_applied[WALKER_DAMAGE_REMAINING] *= 1 - protection
 		damages_applied[WALKER_DAMAGE_TOTAL] += damages_applied[WALKER_DAMAGE_REMAINING]
 		health = max(0, health - damages_applied[WALKER_DAMAGE_REMAINING])
 
@@ -668,15 +782,30 @@
 		log_attack("[src] took [damages_applied[WALKER_DAMAGE_TOTAL]] [type] damage.")
 
 	if(health)
+		if(damages_applied["module_broken"])
+			playsound(src, 'code_ru/sound/vehicle/walker/cw13_module_break.ogg', 40, TRUE)
+		else if(type == "slash" && isxeno(attacker))
+			playsound(attacker, pick('sound/effects/metalhit.ogg', "alien_claw_metal"), 25, TRUE)
 		update_icon()
 	else
-		var/mob/living/user = seats[VEHICLE_DRIVER]
-		if(user)
-			to_chat(user, SPAN_DANGER("PRIORITY ALERT! Chassis integrity failing. Systems shutting down."))
-			user.unset_interaction()
-		new /obj/structure/walker_wreckage(get_turf(src))
+		destroy_chassis()
+
+/obj/vehicle/walker/proc/destroy_chassis()
+	if(chassis_destroyed || QDELETED(src))
+		return
+	chassis_destroyed = TRUE
+	health = 0
+
+	var/mob/living/pilot = seats[VEHICLE_DRIVER]
+	if(pilot)
+		to_chat(pilot, SPAN_DANGER("Chassis destroyed! Emergency ejection!"))
+		pilot.unset_interaction()
+
+	var/turf/center = get_turf(src)
+	if(center)
+		new /obj/structure/walker_wreckage(center)
 		playsound(src, 'code_ru/sound/vehicle/walker/mecha_dead.ogg', 30)
-		qdel(src)
+	qdel(src)
 
 /obj/vehicle/walker/proc/handle_modules_take_damage(damages_applied, type, atom/attacker, zone_selected, obj/item/hardpoint/walker/attacked_hardpoint)
 	if(!zone_selected && !attacked_hardpoint)
@@ -742,7 +871,7 @@
 	take_damage_type(severity, "explosive")
 
 /obj/vehicle/walker/flamer_fire_act(dam, datum/cause_data/flame_cause_data)
-	take_damage_type(dam, "fire", flame_cause_data.resolve_mob())
+	take_damage_type(dam, "fire", flame_cause_data?.resolve_mob())
 
 
 //////////////////////////////////////////////////////////////
@@ -753,6 +882,10 @@
 		if(attacking_item.force > 40)
 			take_damage_type(attacking_item.force / 10, "blunt", user)
 		return ..()
+
+	if(istype(attacking_item, /obj/item/walker_scrap))
+		to_chat(user, SPAN_WARNING("[attacking_item] is beyond repair. You need a replacement."))
+		return
 
 	if(istype(attacking_item, /obj/item/hardpoint/walker))
 		install_hardpoint(attacking_item, user)
@@ -775,6 +908,8 @@
 
 	if(iswelder(attacking_item) || HAS_TRAIT(attacking_item, TRAIT_TOOL_WRENCH))
 		handle_repairs(attacking_item, user)
+		if(!QDELETED(src))
+			update_icon()
 		return
 
 	if(istype(attacking_item, /obj/item/fuel_cell/walker_reactor))
@@ -785,6 +920,8 @@
 	var/list/mecha_hands = list()
 	var/obj/item/hardpoint/walker/mecha_hardpoint
 	for(mecha_hardpoint as anything in hardpoints)
+		if(mecha_hardpoint.health <= 0)
+			continue
 		if(mecha_hardpoint.mount_class == GUN_MOUNT_MECHA || mecha_hardpoint.mounted_gun)
 			mecha_hands[mecha_hardpoint.name] = mecha_hardpoint
 	if(!length(mecha_hands))
@@ -793,6 +930,8 @@
 	if(!selected_module)
 		return
 	mecha_hardpoint = mecha_hands[selected_module]
+	if(QDELETED(mecha_hardpoint) || mecha_hardpoint.owner != src || mecha_hardpoint.health <= 0)
+		return
 	if(mecha_hardpoint.mounted_gun)
 		mecha_hardpoint.try_reload(attacking_item, user)
 		mecha_hardpoint.try_remove(attacking_item, user)
@@ -823,7 +962,6 @@
 	xeno.animation_attack_on(src)
 
 	if(take_damage_type(damage, "slash", xeno, check_zone(xeno.zone_selected)))
-		playsound(xeno, pick('sound/effects/metalhit.ogg', "alien_claw_metal"), 25, 1)
 		xeno.visible_message(SPAN_DANGER("\The [xeno] slashes \the [src]!"),
 		SPAN_DANGER("We slash \the [src]!"))
 		return
