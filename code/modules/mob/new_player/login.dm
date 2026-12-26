@@ -155,6 +155,13 @@
 					tutorial_menu()
 					return FALSE
 
+//RUCM START
+			if(istype(SSticker.mode, /datum/game_mode/whiskey_outpost))
+				var/datum/game_mode/whiskey_outpost/outpost = SSticker.mode
+				if(!outpost.wo_can_latejoin(src))
+					to_chat(src, SPAN_WARNING("Marine late join is unavailable. After death, you may join as a xenomorph or volunteer during the wave 7 reinforcement call."))
+					return FALSE
+//RUCM END
 			late_join_ui.faction = action == "late_join_upp" ? FACTION_UPP : FACTION_NEUTRAL
 			late_join_ui.tgui_interact(src)
 			return TRUE

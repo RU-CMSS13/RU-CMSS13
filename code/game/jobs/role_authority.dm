@@ -430,6 +430,12 @@ I hope it's easier to tell what the heck this proc is even doing, unlike previou
 	if(!ignore_positions)
 		if(J.total_positions != -1 && J.get_total_positions(latejoin) <= J.current_positions)
 			return FALSE
+//RUCM START
+	if(latejoin && istype(SSticker.mode, /datum/game_mode/whiskey_outpost))
+		var/datum/game_mode/whiskey_outpost/outpost = SSticker.mode
+		if(!outpost.wo_can_latejoin(M))
+			return FALSE
+//RUCM END
 	if(latejoin && !J.late_joinable)
 		return FALSE
 	if(faction && faction != J.faction_menu)
