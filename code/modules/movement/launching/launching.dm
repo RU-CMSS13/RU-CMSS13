@@ -245,6 +245,12 @@
 		launching_data.invoke_end_throw_callbacks(src)
 		if(isturf(loc))
 			var/turf/hit_turf = loc
+//RUCM START
+			if((isxeno(src) || isitem(src)) && !tank_on_top_of)
+				for(var/obj/vehicle/multitile/tank/landing_tank in hit_turf)
+					landing_tank.add_hull_rider(src)
+					break
+//RUCM END
 			SEND_SIGNAL(hit_turf, COMSIG_TURF_LAUNCHED_LANDING, src)
 			SEND_SIGNAL(src, COMSIG_MOVABLE_LAUNCHED_LANDED, hit_turf)
 	QDEL_NULL(launch_metadata)

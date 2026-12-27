@@ -231,9 +231,17 @@
 			clear_fullscreen("weather")
 
 /mob/living/handle_flamer_fire(obj/flamer_fire/fire, damage, delta_time)
+//RUCM START
+	if(is_on_tank_hull())
+		return
+//RUCM END
 	. = ..()
 	fire.set_on_fire(src)
 
 /mob/living/handle_flamer_fire_crossed(obj/flamer_fire/fire)
+//RUCM START
+	if(is_on_tank_hull())
+		return
+//RUCM END
 	. = ..()
 	fire.set_on_fire(src)

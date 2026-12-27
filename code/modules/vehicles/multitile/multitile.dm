@@ -349,7 +349,19 @@
 /obj/vehicle/multitile/take_damage_type(damage, type, atom/attacker)
 //RUCM END
 	var/all_broken = TRUE
+//RUCM START
+	var/slashing_from_hull = FALSE
+	if(type == "slash" && isxeno(attacker) && istype(src, /obj/vehicle/multitile/tank))
+		var/mob/living/carbon/xenomorph/slasher = attacker
+		if(slasher.tank_on_top_of == src && slasher.is_on_tank_hull())
+			slashing_from_hull = TRUE
+			damage *= 0.7
+//RUCM END
 	for(var/obj/item/hardpoint/H in hardpoints)
+//RUCM START
+		if(slashing_from_hull && istype(H, /obj/item/hardpoint/locomotion/treads))
+			continue
+//RUCM END
 		// Health check is done before the hardpoint takes damage
 		// This way, the frame won't take damage at the same time hardpoints break
 		if(H.can_take_damage())

@@ -771,6 +771,11 @@
 
 /datum/action/xeno_action/onclick/xenohide/use_ability(atom/target_atom)
 	var/mob/living/carbon/xenomorph/xeno = owner
+//RUCM START
+	if(xeno?.is_on_tank_hull())
+		to_chat(xeno, SPAN_XENOWARNING("We cannot hide on the hull."))
+		return
+//RUCM END
 	if(!xeno.check_state(TRUE))
 		return
 	XENO_ACTION_CHECK(xeno)
@@ -1161,6 +1166,12 @@
 
 
 /datum/action/xeno_action/activable/tail_stab/use_ability(atom/targetted_atom)
+//RUCM START
+	var/obj/vehicle/multitile/tank/target_hull
+	if(isliving(targetted_atom))
+		var/mob/living/victim_on_hull = targetted_atom
+		target_hull = victim_on_hull.tank_on_top_of
+//RUCM END
 	var/mob/living/carbon/xenomorph/stabbing_xeno = owner
 	if(HAS_TRAIT(targetted_atom, TRAIT_HAULED))
 		return
@@ -1202,11 +1213,19 @@
 			to_chat(stabbing_xeno, SPAN_WARNING("There's something blocking our strike!"))
 			return FALSE
 		for(var/obj/path_contents in path_turf.contents)
+//RUCM START
+			if(path_contents == target_hull)
+				continue
+//RUCM END
 			if(path_contents != targetted_atom && path_contents.density && !path_contents.throwpass)
 				to_chat(stabbing_xeno, SPAN_WARNING("There's something blocking our strike!"))
 				return FALSE
 
 		var/atom/barrier = path_turf.handle_barriers(stabbing_xeno, null, (PASS_MOB_THRU_XENO|PASS_OVER_THROW_MOB|PASS_TYPE_CRAWLER))
+//RUCM START
+		if(target_hull && barrier == target_hull)
+			continue
+//RUCM END
 		if(barrier != path_turf)
 			var/tail_stab_cooldown_multiplier = barrier.handle_tail_stab(stabbing_xeno, blunt_stab)
 			if(!tail_stab_cooldown_multiplier)

@@ -46,6 +46,11 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 /turf/open_space/Enter(atom/movable/mover, atom/old_loc)
 	. = ..()
+//RUCM START
+	// A supported tile is a step across the tank, not a ledge.
+	if(mover?.tank_on_top_of && (src in mover.tank_on_top_of.locs))
+		return .
+//RUCM END
 
 	if(!isliving(mover))
 		return
@@ -143,9 +148,20 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 	user.forceMove(below)
 	for(var/atom/movable/thing as anything in grabbed_things) // grabbed things aren't moved to the tile immediately to: make the animation better, preserve the grab
 		thing.forceMove(below)
+//RUCM START
+	for(var/obj/vehicle/multitile/tank/landing_tank in below)
+		landing_tank.add_hull_rider(user)
+		for(var/atom/movable/passenger as anything in grabbed_things)
+			landing_tank.add_hull_rider(passenger)
+		break
+//RUCM END
 	below.on_climb_down(user)
 
 /turf/open_space/proc/check_fall(atom/movable/movable, kill_if_blocked=TRUE)
+//RUCM START
+	if(movable.is_on_tank_hull())
+		return
+//RUCM END
 	if(movable.flags_atom & NO_ZFALL)
 		return
 
@@ -165,6 +181,11 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 		return
 
 	movable.forceMove(below)
+//RUCM START
+	for(var/obj/vehicle/multitile/tank/landing_tank in below)
+		landing_tank.add_hull_rider(movable)
+		break
+//RUCM END
 	movable.onZImpact(below, height)
 
 	if(kill_if_blocked && isliving(movable) && check_blocked())

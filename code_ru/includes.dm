@@ -78,6 +78,7 @@
 #include "code\modules\vehicles\vehicle.dm"
 #include "code\modules\vehicles\interiors\interiors_landmarks.dm"
 #include "code\modules\vehicles\multitile\multitile.dm"
+#include "code\modules\vehicles\multitile\tank_desant.dm"
 #include "code\modules\vehicles\multitile\apc\apc.dm"
 #include "code\modules\vehicles\multitile\apc\multitile_verbs.dm"
 #include "code\modules\remote_fob\console.dm"
