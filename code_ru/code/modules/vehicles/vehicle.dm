@@ -272,6 +272,15 @@
 		PC.grab_object(user, old, "vehicle_module")
 		PC.loaded.update_icon()
 
+// These weapons default to the driver on single-seat movie APCs.
+// Use the gunner station on crewed APCs, even while the seat is empty.
+/obj/vehicle/proc/uses_apc_gunner(obj/item/hardpoint/module)
+	if(!istype(src, /obj/vehicle/multitile/apc_max) && !istype(src, /obj/vehicle/multitile/apc))
+		return FALSE
+	if(!(VEHICLE_GUNNER in seats))
+		return FALSE
+	return istype(module, /obj/item/hardpoint/primary/dualcannon) || istype(module, /obj/item/hardpoint/secondary/frontalcannon) || istype(module, /obj/item/hardpoint/support/flare_launcher)
+
 //General proc for putting on hardpoints
 //ALWAYS CALL THIS WHEN ATTACHING HARDPOINTS
 /obj/vehicle/proc/add_hardpoint(obj/item/hardpoint/added, mob/user)
@@ -279,6 +288,8 @@
 	added.forceMove(src)
 	hardpoints += added
 
+	if(uses_apc_gunner(added))
+		added.allowed_seat = VEHICLE_GUNNER
 	added.on_install(src)
 	added.rotate(turning_angle(added.dir, dir))
 
@@ -292,12 +303,19 @@
 	if(!(old in hardpoints))
 		return FALSE
 
+	var/was_gunner_weapon = uses_apc_gunner(old)
+	if(was_gunner_weapon && active_hp[VEHICLE_GUNNER] == old)
+		SEND_SIGNAL(old, COMSIG_GUN_INTERRUPT_FIRE)
+		active_hp[VEHICLE_GUNNER] = null
+
 	if(user)
 		old.forceMove(get_turf(user))
 	else
 		old.forceMove(get_turf(src))
 
 	old.on_uninstall(src)
+	if(was_gunner_weapon)
+		old.allowed_seat = initial(old.allowed_seat)
 	old.reset_rotation()
 	hardpoints -= old
 	old.owner = null
