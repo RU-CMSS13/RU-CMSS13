@@ -218,7 +218,6 @@
 	if(light_state)
 		var/light_consuming = consume_energy_light * delta_time
 		if(!can_consume_energy(light_consuming))
-			light_state = FALSE
 			switch_light_state(FALSE, TRUE)
 		else
 			consume_energy(light_consuming)
@@ -243,6 +242,24 @@
 		. += "It's busted!"
 	else if(isobserver(user) || (ishuman(user) && (skillcheck(user, SKILL_ENGINEER, SKILL_ENGINEER_NOVICE) || skillcheck(user, SKILL_VEHICLE, SKILL_VEHICLE_CREWMAN))))
 		. += "It's at [round(100 * health / max_health)]% integrity!"
+
+// Only the driver's own open M103 EXT slot grid needs a cockpit exception.
+/obj/vehicle/walker/handle_click(mob/living/carbon/human/user, atom/A, params)
+	if(user.loc != src || seats[VEHICLE_DRIVER] != user || !istype(A, /atom/movable/screen/storage))
+		return ..()
+	var/obj/item/storage/belt/tank/walker/rig = user.s_active
+	if(!istype(rig) || rig.loc != user || A != rig.boxes)
+		return ..()
+	if(!params[LEFT_CLICK] || params[ALT_CLICK] || params[SHIFT_CLICK] || params[CTRL_CLICK])
+		return ..()
+	if(user.is_mob_incapacitated() || user.is_mob_restrained())
+		return TRUE
+	var/obj/item/held = user.get_active_hand()
+	if(!held)
+		return ..()
+	// Keep the rig's standard item, capacity and insertion checks.
+	rig.attempt_item_insertion(held, FALSE, user)
+	return TRUE
 
 /obj/vehicle/walker/proc/exit_interaction()
 	SIGNAL_HANDLER
@@ -706,7 +723,7 @@
 	var/list/resist_name = list("Bio" = "acid", "Slash" = "slash", "Bullet" = "bullet", "Explosive" = "explosive", "Fire" = "fire", "Blunt" = "blunt")
 	var/list/resist_data_list = list()
 	for(var/selected in resist_name)
-		var/resist = 1 - dmg_multipliers[resist_name[selected]]
+		var/resist = 1 - get_dmg_multi(resist_name[selected])
 		resist_data_list += list(list(
 			"name" = selected,
 			"pct" = resist
@@ -1055,6 +1072,9 @@
 		return
 
 //Breaking stuff
+	else if(istype(obstacle, /obj/structure/closet) && !istype(obstacle, /obj/structure/closet/crate))
+		crush_locker(obstacle)
+		return
 	else if(istype(obstacle, /obj/structure/fence))
 		var/obj/structure/fence/F = obstacle
 		F.visible_message(SPAN_DANGER("[src.name] smashes through [F]!"))

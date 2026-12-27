@@ -37,14 +37,35 @@
 
 /datum/action/walker/lights/action_activate()
 	. = ..()
-	vessel.switch_light_state(!vessel.light_state)
+	vessel?.toggle_pilot_lights(owner)
+
+/datum/action/walker/lights/give_to(mob/user)
+	. = ..()
+	update_button_icon()
+
+/datum/action/walker/lights/update_button_icon()
+	. = ..()
+	button.icon_state = vessel?.light_state ? "template_on" : "template"
+	button.name = vessel?.light_state ? "Walker lights: ON" : "Walker lights: OFF"
+
+/obj/vehicle/walker/proc/toggle_pilot_lights(mob/user)
+	if(!user || user.loc != src || seats[VEHICLE_DRIVER] != user || user.is_mob_incapacitated())
+		return FALSE
+	return switch_light_state(!light_state)
 
 /obj/vehicle/walker/switch_light_state(new_state, override)
-	if(!can_consume_energy(consume_energy_light) && !override)
-		return
-
-	visible_message("[src]'s system switchs lights state.")
-	. = ..()
+	var/mob/pilot = seats[VEHICLE_DRIVER]
+	if(new_state && !can_consume_energy(consume_energy_light))
+		if(pilot)
+			to_chat(pilot, SPAN_WARNING("Insufficient reactor power for the walker lights."))
+		return FALSE
+	..()
+	// The vehicle parent leaves light_state unchanged on a forced shutdown.
+	light_state = new_state
+	if(pilot)
+		var/datum/action/walker/lights/control = get_action(pilot, /datum/action/walker/lights)
+		control?.update_button_icon()
+	return TRUE
 
 
 /datum/keybinding/human/walker/turn_lights
@@ -108,18 +129,43 @@
 	name = "Toggle Dir Lock"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_DIR_LOCK
 
+/datum/action/walker/dir_look_lock/give_to(mob/user)
+	. = ..()
+	update_button_icon()
+
+/datum/action/walker/dir_look_lock/update_button_icon()
+	. = ..()
+	var/locked = vessel?.dir_look_lock
+	button.icon_state = locked ? "template_on" : "template"
+	button.name = locked ? "Dir Lock: ON" : "Dir Lock: OFF"
+	button.overlays.Cut()
+	var/image/indicator = image(icon_file, button, action_icon_state)
+	if(locked)
+		// Turn the cyan lock green as well as changing the action frame.
+		indicator.color = list(1,0,0, 0,1,0, 0,0,0.25)
+	button.overlays += indicator
+
 /datum/action/walker/dir_look_lock/action_activate()
 	. = ..()
+	if(!vessel || !owner || vessel.seats[VEHICLE_DRIVER] != owner || owner.loc != vessel || owner.is_mob_incapacitated())
+		return
 	vessel.dir_look_lock = !vessel.dir_look_lock
+	update_button_icon()
 
 
 /datum/keybinding/human/walker/dir_lock
-	hotkey_keys = list("Unbound")
-	classic_keys = list("Unbound")
+	hotkey_keys = list("Shift+L")
+	classic_keys = list("Shift+L")
 	name = "walker_dir_lock"
 	full_name = "Dir Lock"
 	description = "Lock walker direction for movement"
 	keybind_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_DIR_LOCK
+
+/datum/keybinding/human/walker/dir_lock/can_use(client/user)
+	if(!..())
+		return FALSE
+	var/obj/vehicle/walker/vessel = user.mob.loc
+	return istype(vessel) && vessel.seats[VEHICLE_DRIVER] == user.mob
 
 
 //////////////////////////////////////////////////////////////

@@ -9,8 +9,8 @@
 
 	damage_multiplier = 0.85
 
-	health = 500
-	max_health = 500
+	health = 450
+	max_health = 450
 
 	weight = 2.5
 
@@ -87,5 +87,5 @@
 	type_multipliers = list(
 		"all" = 0.8,
 		"bullet" = 0.6,
-		"slash" = 0.6,
+		"slash" = 0.65,
 	)

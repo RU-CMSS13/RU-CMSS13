@@ -1,8 +1,27 @@
 /obj/vehicle/walker/Collide(atom/A)
-	if(A && !QDELETED(A))
-		A.last_bumped = world.time
-		A.Collided(src)
+	if(QDELETED(A))
+		return FALSE
+	A.last_bumped = world.time
+	A.Collided(src)
+	if(QDELETED(A))
+		return FALSE
+	if(istype(A, /obj/structure/closet) && !istype(A, /obj/structure/closet/crate))
+		crush_locker(A)
+		return FALSE
 	return A.handle_vehicle_bump(src)
+
+/// Walkers are weak vehicles. Allow ordinary lockers without changing the general ram class.
+/obj/vehicle/walker/proc/crush_locker(obj/structure/closet/locker)
+	if(QDELETED(locker) || !seats[VEHICLE_DRIVER] || chassis_destroyed)
+		return
+	if(!locker.density || locker.wall_mounted || locker.opened || locker.health <= 0)
+		return
+	if(locker.explo_proof || locker.unacidable || istype(locker, /obj/structure/closet/secure_closet))
+		return
+	locker.visible_message(SPAN_DANGER("[src] crushes [locker]!"))
+	// Destroy through the closet's own handler so stored items and occupants are released.
+	locker.take_damage(locker.health)
+	take_damage_type(5, "blunt")
 
 /obj/vehicle/walker/Collided(atom/A)
 	. = ..()

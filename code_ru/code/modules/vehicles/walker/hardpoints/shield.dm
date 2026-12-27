@@ -7,14 +7,15 @@
 
 	weight = 2.5
 
-	var/damage_capacity = 300
-	var/max_damage_capacity = 300
+	var/damage_capacity = 250
+	var/max_damage_capacity = 250
 	var/capacity_recover_rate = 2
 	var/obj/effect/walker_shield_field/field
 	var/next_field_flash = 0
 
-	var/last_coldown_time = 0
-	var/cooldown_timer_id = null
+	var/last_cooldown_time = 0
+	/// Stays with this projector even if it is removed during recharge.
+	var/recharge_at = 0
 	var/delay_between_hits = 30 SECONDS
 
 // One client-animated field per installed projector. No light source or processing object.
@@ -75,12 +76,12 @@
 	data["current_value"] = damage_capacity
 	data["max_value"] = max_damage_capacity
 
-	if(cooldown_timer_id)
+	if(recharge_at > world.time)
 		data = list()
 		.["hardpoint_data_additional"] += list(data)
 		data["value_name"] = "Cooldown"
-		data["current_value"] = timeleft(cooldown_timer_id) / 10
-		data["max_value"] = last_coldown_time / 10
+		data["current_value"] = (recharge_at - world.time) / 10
+		data["max_value"] = last_cooldown_time / 10
 
 /obj/item/hardpoint/walker/spinal/shield/on_source_process(delta_time)
 	. = ..()
@@ -100,8 +101,15 @@
 			return
 		vessel.consume_energy(energy_required)
 
-	if(cooldown_timer_id)
+	if(recharge_at > world.time)
 		return
+	if(recharge_at)
+		// Pay the original restart cost once, even after a refit or power loss.
+		var/restart_cost = capacity_recover_rate * 4
+		if(!vessel.can_consume_energy(restart_cost))
+			return
+		recharge_at = 0
+		vessel.consume_energy(restart_cost)
 
 	var/damage_to_recover = min(capacity_recover_rate * delta_time, max_damage_capacity - damage_capacity)
 	if(!vessel.can_consume_energy(damage_to_recover * 2))
@@ -111,36 +119,33 @@
 	damage_capacity = min(damage_capacity + damage_to_recover * vessel.misc_multipliers["reactor_buff"], max_damage_capacity)
 	sync_field()
 
+/// Return TRUE only when the field absorbed the entire hit.
+/// The caller applies vehicle resistances once to the remaining raw damage.
 /obj/item/hardpoint/walker/spinal/shield/proc/take_hits(list/damages_applied)
-	if(!damage_capacity)
+	var/incoming = damages_applied[WALKER_DAMAGE_REMAINING]
+	if(damage_capacity <= 0 || incoming <= 0)
 		return FALSE
 
-	stop_recovering(delay_between_hits)
+	var/absorbed = min(incoming, damage_capacity)
 	var/obj/vehicle/walker/vessel = owner
-	if(!vessel.can_consume_energy(damages_applied[2]))
+	if(!vessel.can_consume_energy(absorbed))
 		return FALSE
 
-	vessel.consume_energy(damages_applied[2])
-	damage_capacity -= damages_applied[2]
-	if(damage_capacity <= 0)
-		damage_capacity = 0
+	vessel.consume_energy(absorbed)
+	damage_capacity -= absorbed
+	damages_applied[WALKER_DAMAGE_REMAINING] = incoming - absorbed
+	if(!damage_capacity)
 		stop_recovering(delay_between_hits * 4)
 
 		vessel.visible_message(SPAN_WARNING("Arc of sparks coming out from [src] installed on [vessel]. Seems it got disabled for sufficient time!"))
 		if(vessel.seats[VEHICLE_DRIVER])
-			to_chat(vessel.seats[VEHICLE_DRIVER], SPAN_DANGER("SHIELD DISABLED, main system frame overloded. Rebooting, ETA: [last_coldown_time / 10] seconds"))
+			to_chat(vessel.seats[VEHICLE_DRIVER], SPAN_DANGER("SHIELD DISABLED, main system frame overloded. Rebooting, ETA: [last_cooldown_time / 10] seconds"))
 	else
+		stop_recovering(delay_between_hits)
 		vessel.visible_message(SPAN_WARNING("Arc of sparks coming out from aura around [vessel], seems like reflecting an attack."))
 	sync_field(TRUE)
-	return TRUE
-
-/obj/item/hardpoint/walker/spinal/shield/proc/resume_recovering()
-	if(!owner)
-		return
-	cooldown_timer_id = null
-	var/obj/vehicle/walker/vessel = owner
-	vessel.consume_energy(capacity_recover_rate * 4)
+	return absorbed == incoming
 
 /obj/item/hardpoint/walker/spinal/shield/proc/stop_recovering(time_to_resume)
-	last_coldown_time = time_to_resume
-	cooldown_timer_id = addtimer(CALLBACK(src, PROC_REF(resume_recovering)), time_to_resume, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT|TIMER_DELETE_ME|TIMER_STOPPABLE)
+	last_cooldown_time = time_to_resume
+	recharge_at = world.time + time_to_resume
