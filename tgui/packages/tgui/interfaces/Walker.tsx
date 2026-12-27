@@ -6,10 +6,10 @@ import { useBackend } from '../backend';
 import { Collapsible, NoticeBox, ProgressBar, Section } from '../components';
 import { Window } from '../layouts';
 */
-//RUCM START
+// RUCM START
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-//RUCM END
+// RUCM END
 
 interface HardpointValues {
   value_name: string;
@@ -18,10 +18,10 @@ interface HardpointValues {
 }
 
 interface HardpointInfo {
-  //RUCM START
+  // RUCM START
   zone: string;
   weapon?: string;
-  //RUCM END
+  // RUCM END
   name: string;
   integrity: number;
   hardpoint_data_additional: HardpointValues[];
@@ -33,9 +33,9 @@ interface ResistanceInfo {
 }
 
 interface WalkerInfo {
-  //RUCM START
+  // RUCM START
   hull_protection: number;
-  //RUCM END
+  // RUCM END
   resistance_data: ResistanceInfo[];
   integrity: number;
   hardpoint_data: HardpointInfo[];
@@ -136,7 +136,7 @@ const HardpointTable = (props: { readonly hardpoints: HardpointInfo[] }) => {
   );
 };
 */
-//RUCM START
+// RUCM START
 const tone = (value: number) =>
   value <= 25 ? 'critical' : value <= 60 ? 'warning' : 'normal';
 
@@ -169,14 +169,16 @@ const weapons = [
 const missileRackRow = zones.length + weapons.length * 2;
 
 function damageColumn(value?: number) {
-  if (value == null) return 5;
+  if (value === null || value === undefined) return 5;
   if (value <= 0) return 4;
   if (value <= 25) return 3;
   if (value <= 60) return 2;
   return value < 100 ? 1 : 0;
 }
 
-function Schematic({ integrity, hardpoint_data }: WalkerInfo) {
+type SchematicProps = Pick<WalkerInfo, 'integrity' | 'hardpoint_data'>;
+
+function Schematic({ integrity, hardpoint_data }: Readonly<SchematicProps>) {
   return (
     <div className="Walker__scan" aria-hidden="true">
       {zones.map((zone, row) => {
@@ -213,7 +215,7 @@ function Schematic({ integrity, hardpoint_data }: WalkerInfo) {
   );
 }
 
-function Meter({ value }: { value: number }) {
+function Meter({ value }: { readonly value: number }) {
   return (
     <div className="Walker__meter">
       <div style={{ width: Math.min(100, Math.max(0, value)) + '%' }} />
@@ -221,7 +223,7 @@ function Meter({ value }: { value: number }) {
   );
 }
 
-function Module({ part }: { part: HardpointInfo }) {
+function Module({ part }: { readonly part: HardpointInfo }) {
   return (
     <div className={'Walker__part ' + tone(part.integrity)}>
       <div className="Walker__line">
@@ -266,7 +268,7 @@ export const Walker = () => {
       <Window.Content fitted scrollable className="Walker">
         <div className="Walker__body">
           <div className="Walker__hero">
-            <Schematic {...data} />
+            <Schematic integrity={integrity} hardpoint_data={hardpoint_data} />
             <div className={'Walker__summary ' + tone(integrity)}>
               <div className="Walker__label">
                 CW13 &nbsp; / &nbsp; HULL INTEGRITY &nbsp; / &nbsp; DR{' '}
@@ -317,4 +319,4 @@ export const Walker = () => {
     </Window>
   );
 };
-//RUCM END
+// RUCM END
