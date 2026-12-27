@@ -72,7 +72,6 @@
 	return TRUE
 
 /obj/item/weapon/gun/mounted/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE, charged = FALSE)
-	SIGNAL_HANDLER
 	if(!gun_holder && mount_class == GUN_MOUNT_MECHA)
 		return FALSE
 	if(!charge_time || charged)
@@ -105,7 +104,6 @@
 		SEND_SIGNAL(src, COMSIG_GUN_STOP_FIRE)
 
 /obj/item/weapon/gun/mounted/stop_fire(datum/source, atom/object, turf/location, control, params)
-	SIGNAL_HANDLER
 	if(charge_timer && source == get_gun_user() && callback_can_stop_fire?.Invoke(source, object, params))
 		released_during_charge = TRUE
 	return ..()
@@ -441,7 +439,6 @@
 	lineart_ru = TRUE
 
 /obj/item/weapon/gun/launcher/grenade/mounted/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE)
-	SIGNAL_HANDLER
 	var/obj/item/hardpoint/walker/hand/arm = gun_holder
 	var/mob/pilot = get_gun_user()
 	if(!istype(arm) || !arm.owner || arm.mounted_gun != src || !pilot || source != pilot || pilot.throw_mode)
