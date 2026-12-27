@@ -143,6 +143,17 @@ SUBSYSTEM_DEF(tts)
 		return SS_INIT_FAILURE
 	return SS_INIT_SUCCESS
 
+/// Resolve the voice on the mob. Never write a temporary fallback into preferences.
+/datum/controller/subsystem/tts/proc/resolve_voice(preferred, list/voices, current_voice = null)
+	if(!length(voices))
+		return null
+	if(preferred in voices)
+		return preferred
+	// Updating a xeno designation should not reroll its fallback voice.
+	if(current_voice in voices)
+		return current_voice
+	return pick(voices)
+
 /datum/controller/subsystem/tts/proc/should_skip_radio_tts(client/listener, target, radio_volume)
 	var/radio_preference = listener?.prefs.tts_radio_mode
 	if(radio_preference == TTS_RADIO_ALL)
@@ -166,17 +177,24 @@ SUBSYSTEM_DEF(tts)
 			return FALSE
 	return TRUE
 
-/datum/controller/subsystem/tts/proc/play_tts(target, list/listeners, sound/audio, volume_offset = 0, flags, radio_volume)
+/datum/controller/subsystem/tts/proc/play_tts(target, list/listeners, sound/audio, volume_offset = 0, flags, radio_volume, datum/tts_request/speech)
 	for(var/mob/receiver in listeners)
 		if(!receiver.client?.prefs)
 			continue
 		if(receiver.client.prefs.tts_mode == TTS_SOUND_OFF)
 			continue
+		// Global ghost chat is not permission to hear remote speech.
+		if(isobserver(receiver) || receiver.stat == DEAD)
+			if(flags & TTS_FLAG_HIVEMIND)
+				if(!(receiver.client.prefs.toggles_chat & CHAT_GHOSTHIVEMIND))
+					continue
+			else if(!speech || !speech.can_ghost_hear(receiver, target, flags & TTS_FLAG_RADIO))
+				continue
 		if(flags & TTS_FLAG_RADIO)
-			if(should_skip_radio_tts(receiver.client, target))
+			if(should_skip_radio_tts(receiver.client, target, radio_volume))
 				continue
 		else if(flags & TTS_FLAG_HIVEMIND)
-			if(should_skip_hivemind_tts(receiver.client, target, radio_volume))
+			if(should_skip_hivemind_tts(receiver.client, target))
 				continue
 		playsound_client(receiver.client, audio, flags ? null : target, volume_offset, vol_cat = VOLUME_TTS)
 
@@ -278,9 +296,9 @@ SUBSYSTEM_DEF(tts)
 					playsound(tts_target, current_target.start_noise, 5, TRUE)
 				var/turf/turf_source = get_turf(tts_target)
 				if(turf_source)
-					play_tts(turf_source, current_target.listeners[1], audio_file, current_target.volume_offset + 60)
-					play_tts(turf_source, current_target.listeners[2], audio_file, current_target.volume_offset + 30, TTS_FLAG_RADIO, current_target.radio_volume)
-					play_tts(turf_source, current_target.listeners[3], audio_file, current_target.volume_offset + 30, TTS_FLAG_HIVEMIND)
+					play_tts(turf_source, current_target.listeners[1], audio_file, current_target.volume_offset + 60, speech = current_target)
+					play_tts(turf_source, current_target.listeners[2], audio_file, current_target.volume_offset + 30, TTS_FLAG_RADIO, current_target.radio_volume, current_target)
+					play_tts(tts_target, current_target.listeners[3], audio_file, current_target.volume_offset + 30, TTS_FLAG_HIVEMIND)
 				if(length(data) != 1)
 					var/datum/tts_request/next_target = data[2]
 					next_target.when_to_play = world.time + current_target.audio_length
@@ -296,7 +314,7 @@ SUBSYSTEM_DEF(tts)
 
 #undef TTS_ARBRITRARY_DELAY
 
-/datum/controller/subsystem/tts/proc/queue_tts_message(datum/target, message, speaker, list/listeners, volume_offset = 0, pitch = 0, special_filters = "", start_noise = null, local = FALSE, radio_volume = 0)
+/datum/controller/subsystem/tts/proc/queue_tts_message(datum/target, message, speaker, list/listeners, volume_offset = 0, pitch = 0, special_filters = "", start_noise = null, local = FALSE, radio_volume = 0, speech_range = GLOB.world_view_size)
 	if(!tts_enabled)
 		return
 
@@ -325,6 +343,10 @@ SUBSYSTEM_DEF(tts)
 
 	request.prepare(RUSTG_HTTP_METHOD_GET, "[CONFIG_GET(string/tts_http_url)]?speaker=[speaker]&effect=[url_encode(special_filters)]&pitch=[pitch]&ext=ogg&text=[message]", null, headers, file_name)
 	var/datum/tts_request/current_request = new /datum/tts_request(identifier, request, message, target, listeners, volume_offset, pitch, start_noise, local, radio_volume)
+
+	if(!local && isatom(target))
+		current_request.speech_origin = get_turf(target)
+		current_request.speech_range = speech_range
 
 	var/list/player_queued_tts_messages = queued_tts_messages[target]
 	if(!player_queued_tts_messages)
@@ -355,6 +377,9 @@ SUBSYSTEM_DEF(tts)
 	/// Whether this TTS message should be sent to the target only or not.
 	var/local = FALSE
 	var/radio_volume = FALSE
+	/// Where the line was spoken, before asynchronous synthesis.
+	var/turf/speech_origin
+	var/speech_range
 	/// The time at which this request was started
 	var/start_time
 
@@ -386,6 +411,17 @@ BSQL_PROTECT_DATUM(/datum/tts_request)
 	src.local = local
 	src.radio_volume = radio_volume
 	start_time = world.time
+
+/// The speaker or observer can change decks while the audio is pending.
+/datum/tts_request/proc/can_ghost_hear(mob/receiver, turf/current_source, via_radio)
+	var/turf/listener = get_turf(receiver)
+	if(!listener || !speech_origin || !current_source)
+		return FALSE
+	if(listener.z != speech_origin.z || listener.z != current_source.z)
+		return FALSE
+	if(via_radio)
+		return TRUE
+	return get_dist(listener, speech_origin) <= speech_range && get_dist(listener, current_source) <= speech_range
 
 /datum/tts_request/proc/start_requests()
 	request.begin_async()

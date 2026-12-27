@@ -30,7 +30,7 @@
 			final_name = "David"
 //RUCM START
 		if(SStts.tts_enabled)
-			new_human.tts_voice = new_human.client.prefs.synth_voice
+			new_human.tts_voice = SStts.resolve_voice(new_human.client.prefs.synth_voice, GLOB.tts_voices_synth)
 			new_human.tts_voice_pitch = new_human.client.prefs.synth_pitch
 //RUCM END
 	new_human.change_real_name(new_human, final_name)

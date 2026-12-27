@@ -732,24 +732,24 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 		if(MENU_TTS)
 			dat += "<div id='column1'>"
 			dat += "<h2><b><u>Human:</u></b></h2>"
-			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=human;task=input'><b>[human_voice || "Random"]</b></a><br>"
+			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=human;task=input'><b>[html_encode(human_voice || "Random")]</b></a><br>"
 			if(SStts.pitch_enabled)
 				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=voice_pitch;target_voice=human;task=input'><b>[human_voice_pitch]</b></a><br>"
 			dat += "<a href='byond://?_src_=prefs;preference=test_voice;target_voice=human;task=input'><b>Hear Voice</b></a><br>"
 			dat += "<b>Radio TTS:</b> <a href='byond://?_src_=prefs;preference=radio_tts;task=input'><b>[tts_radio_to_text(tts_radio_mode)]</b></a><br>"
 
 			dat += "<h2><b><u>Synth:</u></b></h2>"
-			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=synth;task=input'><b>[synth_voice || "Random"]</b></a><br>"
+			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=synth;task=input'><b>[html_encode(synth_voice || "Random")]</b></a><br>"
 			if(SStts.pitch_enabled)
-				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=synth_voice_pitch;target_voice=synth;task=input'><b>[synth_pitch]</b></a><br>"
+				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=voice_pitch;target_voice=synth;task=input'><b>[synth_pitch]</b></a><br>"
 			dat += "<a href='byond://?_src_=prefs;preference=test_voice;target_voice=synth;task=input'><b>Hear Voice</b></a><br>"
 			dat += "</div>"
 
 			dat += "<div id='column2'>"
 			dat += "<h2><b><u>Xeno:</u></b></h2>"
-			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=xeno;task=input'><b>[xeno_voice || "Random"]</b></a><br>"
+			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=xeno;task=input'><b>[html_encode(xeno_voice || "Random")]</b></a><br>"
 			if(SStts.pitch_enabled)
-				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=xeno_voice_pitch;target_voice=xeno;task=input'><b>[xeno_pitch]</b></a><br>"
+				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=voice_pitch;target_voice=xeno;task=input'><b>[xeno_pitch]</b></a><br>"
 			dat += "<a href='byond://?_src_=prefs;preference=test_voice;target_voice=xeno;task=input'><b>Hear Voice</b></a><br>"
 			dat += "<b>Hivemind TTS:</b> <a href='byond://?_src_=prefs;preference=hivemind_tts;task=input'><b>[tts_hivemind_to_text(tts_hivemind_mode)]</b></a><br>"
 			dat += "</div>"
@@ -2364,8 +2364,8 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 
 //RUCM START
 	if(SStts.tts_enabled)
-		var/availible_voices = gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman
-		character.tts_voice = sanitize_inlist(human_voice, availible_voices, SAFEPICK(availible_voices))
+		var/list/available_voices = gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman
+		character.tts_voice = SStts.resolve_voice(human_voice, available_voices)
 		character.tts_voice_pitch = human_voice_pitch
 //RUCM END
 

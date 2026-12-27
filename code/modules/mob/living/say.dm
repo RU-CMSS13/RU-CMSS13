@@ -127,7 +127,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 /mob/living/say(message, datum/language/speaking = null, verb="says", alt_name="", italics = FALSE, message_range = GLOB.world_view_size, sound/speech_sound, sound_vol, nolog = 0, message_mode = null, bubble_type = bubble_icon, langchat_override = null)
 */
 //RUCM START
-/mob/living/say(message, datum/language/speaking = null, verb="says", alt_name="", italics = FALSE, message_range = GLOB.world_view_size, sound/speech_sound, sound_vol, nolog = 0, message_mode = null, bubble_type = bubble_icon, list/tts_heard_list, langchat_override = null)
+/mob/living/say(message, datum/language/speaking = null, verb="says", alt_name="", italics = FALSE, message_range = GLOB.world_view_size, sound/speech_sound, sound_vol, nolog = 0, message_mode = null, bubble_type = bubble_icon, list/tts_heard_list, langchat_override = null, tts_radio_volume = 0)
 //RUCM END
 	var/turf/T
 
@@ -143,7 +143,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(!tts_heard_list)
 		tts_heard_list = list(list(), list(), list())
 	if(SStts.tts_enabled)
-		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise)
+		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise, FALSE, tts_radio_volume, message_range)
 //RUCM END
 
 	for(var/dst=0; dst<=1; dst++) //Will run twice if src has a clone

@@ -686,7 +686,7 @@
 		if(client.player_data)
 			age_xeno()
 		if(SStts.tts_enabled)
-			tts_voice = client.prefs?.xeno_voice
+			tts_voice = SStts.resolve_voice(client.prefs?.xeno_voice, GLOB.tts_voices_xeno, tts_voice)
 			tts_voice_pitch = client.prefs?.xeno_pitch
 //RUCM END
 	full_designation = "[name_client_prefix][nicknumber][name_client_postfix]"
