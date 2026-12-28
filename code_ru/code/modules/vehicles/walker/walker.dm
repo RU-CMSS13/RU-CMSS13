@@ -61,6 +61,8 @@
 	health = 750
 	var/max_health = 750
 	var/chassis_destroyed = FALSE
+	/// Restore only a pilot marker that was present or requested by the headset.
+	var/restore_pilot_blip = FALSE
 
 	var/selected_group = SELECTED_GROUP_HANDS
 
@@ -185,6 +187,10 @@
 //////////////////////////////////////////////////////////////
 
 
+/obj/structure/walker_wreckage/Initialize(mapload)
+	. = ..()
+	SSminimaps.add_marker(src, MINIMAP_FLAG_USCM, image('code_ru/icons/ui_icons/cw13_blips.dmi', null, "walker_wreck", HIGH_FLOAT_LAYER))
+
 /obj/vehicle/walker/Initialize()
 	. = ..()
 
@@ -196,6 +202,23 @@
 	mob_overplay = new ()
 	shadow_holder = new (src)
 	shadow_holder.appearance_flags |= TILE_BOUND
+
+	// Admin assembly starts in nullspace. Register once, after placement on a map.
+	if(get_turf(src))
+		register_walker_marker()
+	else
+		RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(on_walker_placed))
+
+/obj/vehicle/walker/proc/on_walker_placed()
+	SIGNAL_HANDLER
+	if(!get_turf(src))
+		return
+	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
+	register_walker_marker()
+
+/obj/vehicle/walker/proc/register_walker_marker()
+	// SSminimaps handles movement, Z changes and deletion of the chassis.
+	SSminimaps.add_marker(src, MINIMAP_FLAG_USCM, image('code_ru/icons/ui_icons/cw13_blips.dmi', null, "walker", HIGH_FLOAT_LAYER))
 
 /obj/vehicle/walker/Destroy(force)
 	STOP_PROCESSING(SSobj, src)
@@ -280,6 +303,9 @@
 	if(pilot_map)
 		pilot_map.toggle_minimap(FALSE)
 		pilot_map.override_locator(src)
+	restore_pilot_blip = SSminimaps.has_marker(user)
+	if(restore_pilot_blip)
+		SSminimaps.remove_marker(user)
 	user.forceMove(src)
 	mob_overplay.add_mob_vis(user)
 	user.reset_view(src)
@@ -339,6 +365,10 @@
 	seats[VEHICLE_DRIVER] = null
 	mob_overplay.remove_mob_vis(user)
 	user.forceMove(get_turf(src))
+	if(restore_pilot_blip && ishuman(user) && !QDELETED(user))
+		var/mob/living/carbon/human/pilot = user
+		pilot.update_minimap_icon()
+	restore_pilot_blip = FALSE
 	user.setDir(dir)
 	user.visible_message(SPAN_NOTICE("[user] jumps out of [src]."), SPAN_NOTICE("You jump out of [src]."))
 
