@@ -34,7 +34,7 @@
 				marine_rk = "tc"
 //RUCM START
 			if(JOB_WALKER)
-				marine_rk = "tc"
+				marine_rk = "cw13"
 //RUCM END
 			if(JOB_INTEL)
 				marine_rk = "io"
@@ -177,7 +177,7 @@
 			marine_rk = "tc"
 //RUCM START
 		if(JOB_WALKER)
-			marine_rk = "tc"
+			marine_rk = "cw13"
 //RUCM END
 		if(JOB_WARDEN)
 			marine_rk = "warden"
