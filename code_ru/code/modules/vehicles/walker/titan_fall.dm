@@ -37,14 +37,15 @@
 	layer = ABOVE_FLY_LAYER
 	animate(src, pixel_y = 32 * 15, time = raise_time, easing = LINEAR_EASING)
 
-	addtimer(CALLBACK(src, PROC_REF(reset_titan_raise), raise_target, effect), raise_time, TIMER_UNIQUE|TIMER_DELETE_ME)
+	addtimer(CALLBACK(src, PROC_REF(reset_titan_raise), raise_target, effect, module), raise_time, TIMER_UNIQUE|TIMER_DELETE_ME)
 
-/obj/vehicle/walker/proc/reset_titan_raise(turf/raise_target, obj/landing_dust_effect/effect)
+/obj/vehicle/walker/proc/reset_titan_raise(turf/raise_target, obj/landing_dust_effect/effect, obj/item/hardpoint/walker/spinal/jetpack/module)
 	qdel(effect)
 	shadow_holder.alpha = 255
 	layer = initial(layer)
 	pixel_y = get_pixels_y()
 	forceMove(raise_target)
+	module?.finish_transfer(src)
 
 
 //////////////////////////////////////////////////////////////
@@ -53,16 +54,17 @@
 // TITAN HAS FALLEN
 /obj/vehicle/walker/proc/prepare_titan_fall(obj/docking_port/mobile/marine_dropship/our_dropship)
 	var/mob/user = seats[VEHICLE_DRIVER]
-	if(!user)
+	if(!user?.client)
 		return
 
 	var/obj/item/hardpoint/walker/spinal/jetpack/module = hardpoints_by_slot[WALKER_HARDPOIN_SPINAL]
 	if(!istype(module))
 		return
 
-	if(!module.flying)
+	if(!module.health || module.performing_action || module.fuel < module.fuel_max)
 		return
 
+	var/turf/launch_turf = get_turf(src)
 	var/atom/movable/screen/minimap/targeting = SSminimaps.fetch_minimap_object(GLOB.railgun_eye_location.z_pos, MINIMAP_FLAG_USCM, live = TRUE, popup = FALSE, drawing = FALSE, for_client = user.client)
 	user.client.add_to_screen(targeting)
 	var/list/polled_coords = targeting.clicked(user)
@@ -74,11 +76,16 @@
 
 	var/turf/fall_target = locate(polled_coords[1], polled_coords[2], GLOB.railgun_eye_location.z_pos)
 	var/area/targ_area = get_area(fall_target)
-	if(!fall_target || fall_target.density || targ_area.ceiling > CEILING_GLASS || !our_dropship.in_flyby)
+	if(!fall_target || fall_target.density || targ_area.ceiling > CEILING_GLASS || !our_dropship?.in_flyby)
 		to_chat(user, SPAN_WARNING("Seems there nowhere to fall."))
 		return
 
-	if(!module.use_fuel(module.fuel_max))
+	// Map selection sleeps. The pilot, module or dropship can change meanwhile.
+	if(QDELETED(src) || QDELETED(module) || !user?.client || seats[VEHICLE_DRIVER] != user || user.loc != src)
+		return
+	if(hardpoints_by_slot[WALKER_HARDPOIN_SPINAL] != module || get_turf(src) != launch_turf)
+		return
+	if(!module.begin_transfer(src))
 		to_chat(user, SPAN_WARNING("Not enough fuel."))
 		return
 
@@ -99,6 +106,7 @@
 	shadow_holder.alpha = 0
 	shadow_holder.forceMove(fall_target)
 	animate(shadow_holder, alpha = 255, time = fall_time, easing = LINEAR_EASING)
+	addtimer(CALLBACK(module, TYPE_PROC_REF(/obj/item/hardpoint/walker/spinal/jetpack, finish_transfer), src), fall_time, TIMER_DELETE_ME)
 
 	FOR_DVIEW(var/mob/mob, 7, fall_target, HIDE_INVISIBLE_OBSERVER)
 		shake_camera(mob, 4, 5)
@@ -119,7 +127,16 @@
 	animate(src, pixel_y = 32, time = raise_time, easing = LINEAR_EASING)
 	addtimer(VARSET_CALLBACK(src, pixel_y, get_pixels_y()), raise_time, TIMER_UNIQUE|TIMER_DELETE_ME)
 
-	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, forceMove), raise_target), raise_time, TIMER_UNIQUE|TIMER_DELETE_ME)
+	addtimer(CALLBACK(src, PROC_REF(finish_jetpack_climb), module, raise_target), raise_time, TIMER_UNIQUE|TIMER_DELETE_ME)
+
+/obj/vehicle/walker/proc/finish_jetpack_climb(obj/item/hardpoint/walker/spinal/jetpack/module, turf/raise_target)
+	if(QDELETED(module) || module.owner != src || !module.flying)
+		return
+	module.burn_fuel()
+	if(!module.fuel)
+		module.end_flight(src)
+		return
+	forceMove(raise_target)
 
 
 /obj/vehicle/walker/proc/flight_end(obj/item/hardpoint/walker/spinal/jetpack/module, turf/fall_target, fall_time)

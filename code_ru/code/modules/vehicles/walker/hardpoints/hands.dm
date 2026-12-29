@@ -8,6 +8,28 @@
 
 	mount_class = GUN_MOUNT_MECHA
 
+/obj/item/hardpoint/walker/hand/insert_gun(obj/item/weapon/gun/target)
+	. = ..()
+	RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_mounted_gun_destroyed))
+
+/obj/item/hardpoint/walker/hand/remove_gun(mob/user, delete = FALSE)
+	// Normal servicing and arm-first destruction must not trigger a second break.
+	UnregisterSignal(mounted_gun, COMSIG_PARENT_QDELETING)
+	return ..()
+
+/obj/item/hardpoint/walker/hand/proc/on_mounted_gun_destroyed(obj/item/weapon/gun/source)
+	SIGNAL_HANDLER
+	if(source != mounted_gun || QDELETED(src))
+		return
+	// The gun is already being deleted. Do not delete it again in Destroy().
+	mounted_gun = null
+	var/obj/vehicle/walker/vessel = owner
+	if(QDELETED(vessel) || vessel.chassis_destroyed || vessel.hardpoints_by_slot[slot] != src || health <= 0)
+		return
+	health = 0
+	spawn_walker_scrap(source)
+	on_destroy()
+
 /obj/item/hardpoint/walker/hand/deactivate(obj/vehicle/walker/vessel)
 	. = ..()
 	if(health > 0 || !vessel || owner != vessel)

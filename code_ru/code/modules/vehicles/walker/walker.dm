@@ -297,12 +297,6 @@
 
 	seats[VEHICLE_DRIVER] = user
 	vehicle_faction = user.faction
-	var/datum/action/minimap/pilot_map = get_action(user, /datum/action/minimap)
-	if(!pilot_map && user.faction == FACTION_MARINE)
-		pilot_map = give_action(user, /datum/action/minimap/marine/walker)
-	if(pilot_map)
-		pilot_map.toggle_minimap(FALSE)
-		pilot_map.override_locator(src)
 	restore_pilot_blip = SSminimaps.has_marker(user)
 	if(restore_pilot_blip)
 		SSminimaps.remove_marker(user)
@@ -329,10 +323,6 @@
 		selected.pilot_entered(user)
 	update_icon()
 
-// Keep the standard minimap keybind available without adding a cockpit button.
-/datum/action/minimap/marine/walker
-	player_hidden = TRUE
-
 /obj/vehicle/walker/proc/client_login_interaction(mob/living/user)
 	SIGNAL_HANDLER
 
@@ -344,17 +334,6 @@
 		add_verb(user.client, selected.verbs_list)
 
 /obj/vehicle/walker/on_unset_interaction(mob/living/user)
-	var/datum/action/minimap/pilot_map = get_action(user, /datum/action/minimap)
-	if(pilot_map)
-		pilot_map.toggle_minimap(FALSE)
-		if(pilot_map.locator_override == src)
-			pilot_map.clear_locator_override()
-		if(istype(pilot_map, /datum/action/minimap/marine/walker))
-			qdel(pilot_map)
-			if(!get_action(user, /datum/action/minimap))
-				var/datum/action/minimap_ceiling/ceiling_action = get_action(user, /datum/action/minimap_ceiling)
-				QDEL_NULL(ceiling_action)
-
 	remove_action(user, /datum/action/human_action/mg_exit/walker)
 
 	if(user.client)

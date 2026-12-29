@@ -39,7 +39,7 @@
 	name = "destroyed walker component"
 	desc = "The housing is ripped open and the internals are ruined. This part cannot be repaired or installed."
 	icon = 'code_ru/icons/obj/vehicles/mech_scrap.dmi'
-	icon_state = "arm_l"
+	icon_state = null
 	pixel_x = -16
 	w_class = SIZE_LARGE
 	appearance_flags = TILE_BOUND
@@ -53,18 +53,23 @@
 /obj/item/hardpoint/walker/proc/drop_wreckage()
 	if(owner || health > 0 || QDELETED(src))
 		return
-	var/turf/drop_turf = get_turf(src)
-	if(drop_turf)
-		var/obj/item/broken_part = src
-		// An armed hand leaves just the ruined weapon. The M2558 is a single back module.
-		if(istype(src, /obj/item/hardpoint/walker/hand) && mounted_gun)
-			broken_part = mounted_gun
-		var/obj/item/walker_scrap/debris = new(drop_turf)
-		debris.icon_state = initial(broken_part.icon_state)
-		debris.name = "destroyed [initial(broken_part.name)]"
-		debris.w_class = broken_part.w_class
+	// The arm and its mount are one assembly. Empty arms leave no item.
+	if(istype(src, /obj/item/hardpoint/walker/hand))
+		if(mounted_gun)
+			spawn_walker_scrap(mounted_gun)
+	else
+		spawn_walker_scrap(src)
 	// Destroy disposes of the installed gun without dropping a working copy.
 	qdel(src)
+
+/obj/item/hardpoint/walker/proc/spawn_walker_scrap(obj/item/broken_part)
+	var/turf/drop_turf = get_turf(src)
+	if(!drop_turf)
+		return
+	var/obj/item/walker_scrap/debris = new(drop_turf)
+	debris.icon_state = initial(broken_part.icon_state)
+	debris.name = "destroyed [initial(broken_part.name)]"
+	debris.w_class = broken_part.w_class
 
 /obj/item/hardpoint/walker/handle_repair(obj/item/tool/weldingtool/welder, mob/user)
 	if(health <= 0)

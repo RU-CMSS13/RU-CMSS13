@@ -217,7 +217,7 @@
 /datum/action/walker/jetpack_evac/action_activate()
 	. = ..()
 	var/obj/item/hardpoint/walker/spinal/jetpack/action_holder = hardpoint
-	if(action_holder.performing_action || !action_holder.flying)
+	if(!action_holder?.health || action_holder.performing_action || !vessel || action_holder.owner != vessel || vessel.seats[VEHICLE_DRIVER] != owner)
 		return FALSE
 	action_holder.prepare_titan_raise(owner, action_holder.owner)
 
