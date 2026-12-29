@@ -431,7 +431,6 @@
 
 	if(user.action_busy)
 		return
-	addtimer(CALLBACK(src, PROC_REF(raise_service_indicator), user), 1)
 	if(!do_after(user, 5 SECONDS, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_GENERIC, src, INTERRUPT_MOVED) || QDELETED(src) || seats[VEHICLE_DRIVER])
 		return
 
@@ -1051,25 +1050,7 @@
 
 	if(user.action_busy)
 		return
-	RegisterSignal(user, COMSIG_LIVING_PRE_DOAFTER, PROC_REF(queue_service_indicator))
-	. = service_walker(attacking_item, user)
-	if(!QDELETED(src) && !QDELETED(user))
-		UnregisterSignal(user, COMSIG_LIVING_PRE_DOAFTER)
 
-/// The busy ring is attached after PRE_DOAFTER, so adjust its layer on the next tick.
-/obj/vehicle/walker/proc/queue_service_indicator(mob/user)
-	SIGNAL_HANDLER
-	addtimer(CALLBACK(src, PROC_REF(raise_service_indicator), user), 1)
-
-/obj/vehicle/walker/proc/raise_service_indicator(mob/user)
-	if(QDELETED(user) || !user.action_busy || user.loc == src || get_dist(user, src) > 1)
-		return
-	for(var/obj/effect/overlay/busy_ring/ring in user.vis_contents)
-		// Keep the normal head offset and draw independently of the mob's render group.
-		ring.appearance_flags |= KEEP_APART
-		ring.layer = FLY_LAYER + 1
-
-/obj/vehicle/walker/proc/service_walker(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/walker_scrap))
 		to_chat(user, SPAN_WARNING("[attacking_item] is beyond repair. You need a replacement."))
 		return
