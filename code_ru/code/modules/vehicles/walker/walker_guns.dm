@@ -16,6 +16,8 @@
 		return FALSE
 	if(vessel.hardpoints_by_slot[mount.slot] != mount || vessel.seats[VEHICLE_DRIVER] != user || user.loc != vessel)
 		return FALSE
+	if(!vessel.can_consume_energy(0, mount.accepts_reserve_power()))
+		return FALSE
 	return (mount.slot in weapon_groups[vessel.selected_group])
 
 //////////////////////////////////////////////////////////////
@@ -321,8 +323,11 @@
 	SIGNAL_HANDLER
 
 	overheat = 0
-	current_mag.default_ammo = ammo_overheat_map["[overheat]"]
-	set_fire_delay(basic_fire_delay)
+	var/obj/item/hardpoint/walker/arm = gun_holder
+	if(arm?.owner && arm.mounted_gun == src)
+		arm.recalculate_hardpoint_bonuses()
+	else
+		set_gun_config_values()
 
 	to_chat(user, SPAN_WARNING("[src] beeps as it's extinguish."))
 
@@ -566,6 +571,19 @@
 	var/f_aiming_time = 3.5 SECONDS
 	var/aiming = FALSE
 
+/obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/proc/clear_missile_path(turf/origin, atom/target)
+	var/turf/destination = get_turf(target)
+	if(!origin || !destination || destination.z != origin.z || (target != destination && target.loc != destination))
+		return FALSE
+	var/list/turf/path = get_line(origin, destination, include_start_atom = FALSE)
+	for(var/turf/tile in path)
+		if(tile.opacity && tile != target)
+			return FALSE
+		for(var/obj/blocker in tile)
+			if(blocker.opacity && blocker != target)
+				return FALSE
+	return TRUE
+
 /obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/handle_fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield, check_for_attachment_fire, akimbo, fired_by_akimbo)
 	if(aiming)
 		return
@@ -578,11 +596,9 @@
 	if(!current_mag?.current_rounds)
 		return
 
-	var/list/turf/path = get_line(start_turf, target, include_start_atom = FALSE)
-	for(var/turf/turf_path in path)
-		if(turf_path.opacity && turf_path != target)
-			to_chat(user, SPAN_WARNING("Target obscured!"))
-			return
+	if(!clear_missile_path(start_turf, target))
+		to_chat(user, SPAN_WARNING("Target obscured!"))
+		return
 
 	aiming = TRUE
 	var/beam = "laser_beam_guided"
@@ -599,11 +615,18 @@
 	animate(laser_beam.visuals, alpha = initial(laser_beam.visuals.alpha), f_aiming_time, easing = SINE_EASING|EASE_OUT)
 
 	if(do_after(user, f_aiming_time, INTERRUPT_ALL, BUSY_ICON_HOSTILE))
-		if(!QDELETED(target) && check_walker_pilot(user))
-			. = ..()
+		if(!QDELETED(target) && check_walker_pilot(user) && current_mag?.current_rounds)
+			var/obj/vehicle/walker/vessel = user.loc
+			if(!vessel.can_consume_energy(0))
+				to_chat(user, SPAN_WARNING("Reactor offline. Launch cancelled."))
+			else if(clear_missile_path(get_turf(user), target))
+				. = ..()
+			else
+				to_chat(user, SPAN_WARNING("Target obscured. Launch cancelled."))
 
-	target.overlays -= lockon_icon
-	target.overlays -= lockon_direction_icon
+	if(!QDELETED(target))
+		target.overlays -= lockon_icon
+		target.overlays -= lockon_direction_icon
 	qdel(laser_beam)
 	aiming = FALSE
 

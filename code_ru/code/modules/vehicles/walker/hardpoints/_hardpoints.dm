@@ -157,8 +157,8 @@
 	if(!mounted_gun)
 		return
 	mounted_gun.set_gun_config_values()
-	mounted_gun.set_fire_delay(mounted_gun.get_fire_delay() * owner.misc_multipliers["fire_delay"])
-	mounted_gun.scatter = mounted_gun.scatter * owner.misc_multipliers["scatter"]
+	mounted_gun.set_fire_delay(mounted_gun.get_fire_delay() * max(0.70, owner.misc_multipliers["fire_delay"]))
+	mounted_gun.scatter = mounted_gun.scatter * max(0.60, owner.misc_multipliers["scatter"])
 
 /obj/item/hardpoint/walker/get_origin_turf()
 	return get_turf(src)
@@ -212,6 +212,11 @@
 /obj/item/hardpoint/walker/proc/pilot_ejected(mob/user)
 	if(length(verbs_list))
 		remove_verb(user, verbs_list)
+		if(user.client)
+			remove_verb(user.client, verbs_list)
+	zoom = FALSE
+	if(motion_detector?.active)
+		motion_detector.turn_off(null, TRUE)
 	for(var/datum/action/action as anything in actions_list)
 		remove_action(user, action)
 
@@ -305,6 +310,7 @@
 	if(!owner)
 		return
 
+	recalculate_hardpoint_bonuses()
 	owner.update_icon()
 	if(!owner.seats[VEHICLE_DRIVER])
 		return
@@ -344,11 +350,14 @@
 			modificator[2] = (SCATTER_AMOUNT_TIER_2 + SCATTER_AMOUNT_TIER_2) * owner.misc_multipliers["same_guns_debuff"]
 			return modificator
 
+/obj/item/hardpoint/walker/proc/accepts_reserve_power()
+	return istype(src, /obj/item/hardpoint/walker/hand) && !istype(mounted_gun, /obj/item/weapon/gun/mounted/mecha_plasma)
+
 /obj/item/hardpoint/walker/proc/can_fire(datum/source, atom/object, params, consume_energy = TRUE)
 	if(!health || !mounted_gun || !mounted_gun.check_walker_pilot(source))
 		return FALSE
 	var/obj/vehicle/walker/vessel = owner
-	if(!vessel.can_consume_energy(mounted_gun.charge_cost))
+	if(!vessel.can_consume_energy(mounted_gun.charge_cost, accepts_reserve_power()))
 		return FALSE
 	var/list/modifiers = params2list(params)
 	if(length(modifiers) && !check_modifiers(modifiers))
@@ -361,7 +370,7 @@
 
 /obj/item/hardpoint/walker/proc/can_stop_fire(datum/source, atom/object, params)
 	var/obj/vehicle/walker/vessel = owner
-	if(!vessel.can_consume_energy(mounted_gun.charge_cost) || !health)
+	if(!vessel.can_consume_energy(mounted_gun.charge_cost, accepts_reserve_power()) || !health)
 		return TRUE
 	var/list/modifiers = params2list(params)
 	if(length(modifiers) && !check_modifiers(modifiers, TRUE))

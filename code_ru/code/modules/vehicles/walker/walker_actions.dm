@@ -55,7 +55,7 @@
 
 /obj/vehicle/walker/switch_light_state(new_state, override)
 	var/mob/pilot = seats[VEHICLE_DRIVER]
-	if(new_state && !can_consume_energy(consume_energy_light))
+	if(new_state && !can_consume_energy(consume_energy_light, TRUE))
 		if(pilot)
 			to_chat(pilot, SPAN_WARNING("Insufficient reactor power for the walker lights."))
 		return FALSE
@@ -149,6 +149,7 @@
 	. = ..()
 	if(!vessel || !owner || vessel.seats[VEHICLE_DRIVER] != owner || owner.loc != vessel || owner.is_mob_incapacitated())
 		return
+	vessel.cancel_pivot()
 	vessel.dir_look_lock = !vessel.dir_look_lock
 	update_button_icon()
 
@@ -201,7 +202,7 @@
 /datum/action/walker/jetpack/action_activate()
 	. = ..()
 	var/obj/item/hardpoint/walker/spinal/jetpack/action_holder = hardpoint
-	if(action_holder.performing_action)
+	if(!action_holder?.health || action_holder.performing_action || (!action_holder.flying && !vessel.can_consume_energy(0)))
 		return FALSE
 
 	if(!action_holder.flying && action_holder.fuel < action_holder.fuel_consumption_rate)
@@ -286,6 +287,27 @@
 	name = "Toggle Reactor"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_REACTOR
 
+/datum/action/walker/reactor/give_to(mob/user)
+	. = ..()
+	update_button_icon()
+
+/datum/action/walker/reactor/update_button_icon()
+	. = ..()
+	var/obj/item/hardpoint/walker/reactor/core = hardpoint
+	if(!button || !core)
+		return
+	animate(button)
+	if(core.reserve_timer)
+		button.name = "Reactor ALARM - reserve power"
+		button.color = "#ff3333"
+		animate(button, color = "#ffaaaa", time = 5, loop = -1)
+		animate(color = "#ff3333", time = 5)
+	else if(!core.health)
+		button.name = "Reactor destroyed - replace"
+		button.color = "#777777"
+	else
+		button.name = "Toggle Reactor"
+
 /datum/action/walker/reactor/action_activate()
 	. = ..()
 	var/obj/item/hardpoint/walker/reactor/action_holder = hardpoint
@@ -312,7 +334,7 @@
 /datum/action/walker/art_zoom/action_activate()
 	. = ..()
 	var/consumption = ceil(hardpoint.zoom_size * 0.5)
-	if(!vessel.can_consume_energy(consumption))
+	if(!hardpoint.zoom && (!hardpoint.health || !vessel.can_consume_energy(consumption)))
 		return
 	hardpoint.zoom = !hardpoint.zoom
 	vessel.update_zoom_pixels(TRUE)
@@ -324,7 +346,7 @@
 
 /datum/action/walker/motion_detector/action_activate()
 	. = ..()
-	if(!vessel.can_consume_energy(hardpoint.motion_detector.detector_range))
+	if(!hardpoint.motion_detector.active && (!hardpoint.health || !vessel.can_consume_energy(hardpoint.motion_detector.detector_range)))
 		return FALSE
 	hardpoint.motion_detector.toggle_active(owner, hardpoint.motion_detector.active)
 

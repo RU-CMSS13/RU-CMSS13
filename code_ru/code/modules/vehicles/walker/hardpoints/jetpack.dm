@@ -18,7 +18,8 @@
 	var/fuel_recover_rate = 2
 
 	var/flying = FALSE
-	var/fuel_consumption_rate = 6
+	var/fuel_consumption_rate = 8
+	var/fuel_timer_id
 	/// Account for short flights between SSobj ticks, in world.time units.
 	var/last_fuel_check = 0
 	var/prepaid_flight = FALSE
@@ -72,11 +73,21 @@
 /obj/item/hardpoint/walker/spinal/jetpack/proc/burn_fuel()
 	var/elapsed = (world.time - last_fuel_check) / (1 SECONDS)
 	last_fuel_check = world.time
+	var/previous_fuel = fuel
 	fuel = max(0, fuel - fuel_consumption_rate * elapsed)
+	// Crossing the threshold catches ticks that skip past 30% without repeating the alert.
+	var/low_fuel_threshold = fuel_max * 0.3
+	if(previous_fuel > low_fuel_threshold && fuel <= low_fuel_threshold)
+		var/obj/vehicle/walker/vessel = owner
+		if(!vessel)
+			return
+		var/mob/pilot = vessel.seats[VEHICLE_DRIVER]
+		if(pilot?.client && pilot.loc == vessel)
+			playsound_client(pilot.client, 'code_ru/sound/vehicle/walker/jetpack_low_fuel.ogg', null, 50)
 
 /obj/item/hardpoint/walker/spinal/jetpack/proc/begin_transfer(obj/vehicle/walker/vessel)
 	// A full tank buys the entire dropship transfer, including its animation.
-	if(!health || performing_action || prepaid_flight || fuel < fuel_max || owner != vessel)
+	if(!health || performing_action || prepaid_flight || fuel < fuel_max || owner != vessel || !vessel.can_consume_energy(0))
 		return FALSE
 	if(flying)
 		burn_fuel()
@@ -84,6 +95,9 @@
 			return FALSE
 	else
 		start_flying(vessel)
+	if(fuel_timer_id)
+		deltimer(fuel_timer_id)
+		fuel_timer_id = null
 	prepaid_flight = TRUE
 	fuel = 0
 	return TRUE
@@ -103,7 +117,19 @@
 	vessel.update_shadow(src)
 	vessel.recalculate_hardpoints()
 
+/obj/item/hardpoint/walker/spinal/jetpack/proc/on_fuel_empty()
+	fuel_timer_id = null
+	if(!flying || prepaid_flight || !owner)
+		return
+	var/obj/vehicle/walker/vessel = owner
+	fuel = 0
+	vessel.visible_message(SPAN_WARNING("[vessel]'s jetpack runs out of fuel!"))
+	end_flight(vessel)
+
 /obj/item/hardpoint/walker/spinal/jetpack/proc/end_flight(obj/vehicle/walker/vessel)
+	if(fuel_timer_id)
+		deltimer(fuel_timer_id)
+		fuel_timer_id = null
 	if(!prepaid_flight)
 		burn_fuel()
 	prepaid_flight = FALSE
@@ -151,6 +177,9 @@
 	else
 		owner.visible_message(SPAN_WARNING("[owner] ignites [src] nozzles."))
 		start_flying(owner)
+		// SSobj checks every two seconds. Land at the actual fuel deadline.
+		var/flight_duration = ceil(fuel * (1 SECONDS) / fuel_consumption_rate)
+		fuel_timer_id = addtimer(CALLBACK(src, PROC_REF(on_fuel_empty)), flight_duration, TIMER_STOPPABLE|TIMER_DELETE_ME)
 		owner.update_icon()
 
 /obj/item/hardpoint/walker/spinal/jetpack/proc/handle_move_z_up(mob/user, obj/vehicle/walker/vessel)

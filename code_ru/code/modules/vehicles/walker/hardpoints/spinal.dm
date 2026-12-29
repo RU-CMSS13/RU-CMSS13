@@ -14,7 +14,7 @@
 	disp_icon_state = "cooling"
 
 	name = "Active Cooling Circuit"
-	desc = "This very powerful cooling can take twice as much heat out of system! Allows do actions much faster, however consume a lot of energy."
+	desc = "Uses 10 power per second to reduce scatter by 30% and firing delay by 20%. Combined reductions are capped at 40% and 30%."
 
 	var/consume_rate = 10
 
@@ -32,13 +32,13 @@
 	vessel.consume_energy(energy_required)
 
 /obj/item/hardpoint/walker/spinal/powerful_cooling/apply_buff(obj/vehicle/walker/vessel)
-	if(!health)
+	if(!health || !vessel.can_consume_energy(0))
 		return
 	if(buff_applied)
 		return
 
-	vessel.misc_multipliers["scatter"] -= 0.6
-	vessel.misc_multipliers["fire_delay"] -= 0.4
+	vessel.misc_multipliers["scatter"] -= 0.3
+	vessel.misc_multipliers["fire_delay"] -= 0.2
 	buff_applied = TRUE
 	SEND_SIGNAL(vessel, COMSIG_GUN_RECALCULATE_ATTACHMENT_BONUSES)
 
@@ -46,8 +46,8 @@
 	if(!buff_applied)
 		return
 
-	vessel.misc_multipliers["scatter"] += 0.6
-	vessel.misc_multipliers["fire_delay"] += 0.4
+	vessel.misc_multipliers["scatter"] += 0.3
+	vessel.misc_multipliers["fire_delay"] += 0.2
 	buff_applied = FALSE
 	SEND_SIGNAL(vessel, COMSIG_GUN_RECALCULATE_ATTACHMENT_BONUSES)
 

@@ -35,6 +35,8 @@ interface ResistanceInfo {
 interface WalkerInfo {
   // RUCM START
   hull_protection: number;
+  hull_integrity: number;
+  lost_modules: number;
   // RUCM END
   resistance_data: ResistanceInfo[];
   integrity: number;
@@ -233,7 +235,7 @@ function Module({ part }: { readonly part: HardpointInfo }) {
       <Meter value={part.integrity} />
       {part.hardpoint_data_additional.map((item, index) => (
         <div
-          className={item.value_name === 'Meltdown' ? 'critical' : 'aux'}
+          className={item.value_name === 'Reserve (s)' ? 'critical' : 'aux'}
           key={item.value_name + index}
         >
           <div className="Walker__line">
@@ -251,13 +253,23 @@ function Module({ part }: { readonly part: HardpointInfo }) {
   );
 }
 
+function conditionLabel(value: number) {
+  if (value <= 0) return 'DESTROYED';
+  if (value <= 25) return 'CRITICAL';
+  if (value <= 60) return 'WARNING';
+  return value < 100 ? 'DAMAGED' : 'STABLE';
+}
+
 export const Walker = () => {
   const { data } = useBackend<WalkerInfo>();
   const { resistance_data, integrity, hardpoint_data } = data;
+  const hull = data.hull_integrity;
+  const condition = Math.min(hull, integrity);
   const damaged = hardpoint_data.filter(
     (part) => part.integrity > 0 && part.integrity < 100,
   ).length;
   const broken = hardpoint_data.filter((part) => part.integrity <= 0).length;
+  const losses = broken + data.lost_modules;
   const count = hardpoint_data.length;
   return (
     <Window
@@ -268,28 +280,19 @@ export const Walker = () => {
       <Window.Content fitted scrollable className="Walker">
         <div className="Walker__body">
           <div className="Walker__hero">
-            <Schematic integrity={integrity} hardpoint_data={hardpoint_data} />
-            <div className={'Walker__summary ' + tone(integrity)}>
+            <Schematic integrity={hull} hardpoint_data={hardpoint_data} />
+            <div className={'Walker__summary ' + tone(condition)}>
               <div className="Walker__label">
-                CW13 &nbsp; / &nbsp; HULL INTEGRITY &nbsp; / &nbsp; DR{' '}
-                {data.hull_protection}%
+                TOTAL / HULL {hull}% / DR {data.hull_protection}%
               </div>
               <div className="Walker__line">
                 <strong>{Math.max(0, integrity)}%</strong>
-                <b>
-                  {integrity <= 0
-                    ? 'DESTROYED'
-                    : integrity <= 25
-                      ? 'CRITICAL'
-                      : integrity <= 60
-                        ? 'WARNING'
-                        : 'STABLE'}
-                </b>
+                <b>{conditionLabel(condition)}</b>
               </div>
               <Meter value={integrity} />
               <div className="Walker__caption">
                 {count} installed &nbsp; / &nbsp; {damaged} damaged &nbsp; /
-                &nbsp; {broken} broken
+                &nbsp; {losses} broken
               </div>
             </div>
           </div>
