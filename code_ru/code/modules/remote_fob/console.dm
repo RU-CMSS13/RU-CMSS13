@@ -149,7 +149,9 @@ GLOBAL_VAR(remote_fob_landing_id)
 		to_chat(user, SPAN_WARNING("That landing zone is no longer available."))
 		return
 	var/turf/landing = get_turf(port)
-	if(port.multiz_ship)
+	// Older multi-Z pads place their stationary port in open space above the surface.
+	var/project_below = istype(port, /obj/docking_port/stationary/marine_dropship/multiz) && istype(landing, /turf/open_space)
+	if(project_below)
 		landing = SSmapping.get_turf_below(landing)
 	if(!istype(landing, /turf/open) || istype(landing, /turf/open/space) || !is_ground_level(landing.z))
 		to_chat(user, SPAN_WARNING("No usable landing surface found."))
@@ -159,9 +161,8 @@ GLOBAL_VAR(remote_fob_landing_id)
 	if(!landing_center)
 		landing_center = landing
 		landing_id = port.id
-		// Multi-Z docking ports can be one level above the construction surface.
 		for(var/turf/tile as anything in port.return_turfs())
-			var/turf/pad = port.multiz_ship ? SSmapping.get_turf_below(tile) : tile
+			var/turf/pad = project_below ? SSmapping.get_turf_below(tile) : tile
 			if(pad)
 				landing_pad[pad] = TRUE
 		// Either landing triggers deployment at the originally selected zone.
