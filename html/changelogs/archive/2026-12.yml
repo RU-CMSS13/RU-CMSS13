@@ -257,12 +257,6 @@
   - rscadd: If the USS Almayer self-destructs, the planet will be briefly illuminated
       during the detonation.
 2026-12-11:
-  Drathek:
-  - code_imp: Various long lists formatted differently for new long list linting
-  KCartridge:
-  - bugfix: missing sprite for headset on hats
-  - qol: allows ear option for USCM headset
-2026-12-11:
   Mary-Marilyn:
   - bugfix: Fixes various bugs with the new dropships.
   - rscadd: Added the queen being able to send off the dropship on forward base.
@@ -494,3 +488,11 @@
   Puckaboo2:
   - spellcheck: Fixed a typo where 'We' was 'Wer' and a grammar error where "our queen
       commands us to follow" was "the queen to follow"
+2026-12-28:
+  ComboTombo:
+  - bugfix: Fixed a bug that prevented players from inserting tapes into cassette
+      players
+2026-12-30:
+  rinoglaz:
+  - balance: Restored marine squad population limits. Squads stay closed at round
+      start if the estimated marine count falls below their activation threshold.

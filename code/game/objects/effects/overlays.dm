@@ -9,7 +9,12 @@
 	icon = 'icons/mob/do_afters.dmi'
 	icon_state = "busy_generic"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+/* RUCM CHANGE
 	layer = FLY_LAYER
+*/
+//RUCM START
+	layer = ABOVE_FLY_LAYER
+//RUCM END
 	plane = ABOVE_GAME_PLANE
 
 /obj/effect/overlay/busy_ring/Initialize(mapload, image/indicator, duration, datum/maintained_by)
@@ -17,6 +22,10 @@
 	if(!indicator)
 		return INITIALIZE_HINT_QDEL
 
+//RUCM START
+	// Draw the ring independently of its holder's render group, even behind a vehicle.
+	appearance_flags |= KEEP_APART
+//RUCM END
 	pixel_y = indicator.pixel_y
 	if(maintained_by)
 		icon = indicator.icon
