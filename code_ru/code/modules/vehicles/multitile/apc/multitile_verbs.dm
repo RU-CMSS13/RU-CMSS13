@@ -146,7 +146,6 @@
 	var/turf/target_turf = get_turf(object)
 	if(!target_turf || target_turf.z != z || (!isturf(object) && !isturf(object.loc)))
 		return
-	// #664 sends a modifier list. Master passes the original BYOND parameter string.
 	// Keep the original argument when forwarding to the hardpoint.
 	var/list/mods = islist(params) ? params : params2list(params)
 	if(mods[CTRL_CLICK] || mods[ALT_CLICK] || mods[RIGHT_CLICK] || mods[BUTTON4] || mods[BUTTON5])
