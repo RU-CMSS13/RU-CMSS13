@@ -12234,9 +12234,15 @@
 /turf/open/floor/almayer/no_build,
 /area/almayer/shipboard/brig/execution)
 "aFb" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/hallways/hangar)
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#5a2d5a";
+	pixel_y = 31
+	},
+/turf/open/floor/almayer/emeraldcorner/east,
+/area/almayer/squads/charlie)
 "aFc" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
@@ -12460,16 +12466,13 @@
 /turf/open/floor/almayer/orange/west,
 /area/almayer/engineering/upper_engineering)
 "aFE" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "E";
-	layer = 3.33;
-	pixel_x = 2
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#5a2d5a";
+	pixel_x = 32;
+	pixel_y = 30
 	},
-/obj/effect/decal/warning_stripes{
-	icon_state = "S"
-	},
-/turf/open/floor/almayer/plating/northeast,
-/area/almayer/hallways/hangar)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/charlie)
 "aFF" = (
 /obj/item/frame/rack,
 /turf/open/floor/plating/plating_catwalk,
@@ -12480,15 +12483,13 @@
 /turf/open_space,
 /area/almayer/middeck/hanger)
 "aFH" = (
-/obj/structure/platform/metal/almayer/west{
-	layer = 2.9
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#9c7825";
+	pixel_x = 32;
+	pixel_y = -23
 	},
-/obj/structure/platform/metal/almayer/east{
-	layer = 2.9
-	},
-/obj/vehicle/multitile/blackfoot,
 /turf/open/floor/plating/plating_catwalk,
-/area/almayer/hallways/hangar)
+/area/almayer/squads/bravo)
 "aFI" = (
 /obj/structure/machinery/light,
 /turf/open/floor/almayer/plate,
@@ -12637,14 +12638,12 @@
 /turf/open/floor/almayer/cargo_arrow,
 /area/almayer/living/synthcloset)
 "aGf" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "E";
-	layer = 3.33;
-	pixel_x = 2
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#9c7825";
+	pixel_y = -23
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/almayer/plating/northeast,
-/area/almayer/hallways/hangar)
+/turf/open/floor/almayer/orange/east,
+/area/almayer/squads/bravo)
 "aGg" = (
 /obj/structure/surface/table/almayer,
 /obj/structure/machinery/computer/emails{
@@ -14932,31 +14931,18 @@
 /turf/open_space,
 /area/almayer/middeck/maintenance/bow)
 "aML" = (
-/obj/structure/platform/metal/almayer,
-/obj/structure/platform/metal/almayer/west,
-/obj/structure/platform_decoration/metal/almayer/southwest,
-/obj/structure/surface/table/reinforced/almayer_B,
-/obj/item/reagent_container/food/drinks/coffeecup{
-	pixel_x = 6
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
 	},
-/obj/item/ashtray/bronze{
-	pixel_x = 8;
-	pixel_y = 9
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/obj/item/trash/cigbutt/cigarbutt{
-	pixel_x = 12;
-	pixel_y = 21
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#791e27";
+	pixel_y = -23
 	},
-/obj/item/device/radio/marine{
-	pixel_x = -4;
-	pixel_y = 24
-	},
-/obj/item/device/radio/marine{
-	pixel_x = -2;
-	pixel_y = 17
-	},
-/turf/open/floor/almayer/plating/northeast,
-/area/almayer/hallways/hangar)
+/turf/open/floor/almayer/orange,
+/area/almayer/squads/bravo)
 "aMM" = (
 /obj/structure/platform/metal/almayer_smooth,
 /obj/structure/platform/metal/almayer_smooth/east,
@@ -16948,12 +16934,15 @@
 /turf/open/floor/almayer/orangecorner/east,
 /area/almayer/squads/bravo)
 "aSa" = (
-/obj/structure/platform_decoration/metal/almayer/north,
-/obj/structure/pipes/vents/scrubber{
-	dir = 8
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/turf/open/floor/almayer/plating/northeast,
-/area/almayer/hallways/hangar)
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#22478b";
+	pixel_y = 31
+	},
+/turf/open/floor/almayer/bluecorner/east,
+/area/almayer/squads/delta)
 "aSb" = (
 /obj/structure/pipes/standard/manifold/hidden/supply,
 /obj/structure/disposalpipe/segment{
@@ -17204,6 +17193,10 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = -23;
+	squad_color = "#9c7825"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/bravo)
@@ -20931,12 +20924,13 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/medical)
 "bbi" = (
-/obj/structure/bed/chair/office/dark{
-	dir = 8;
-	layer = 3.25
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#22478b";
+	pixel_x = 32;
+	pixel_y = 30
 	},
-/turf/open/floor/almayer/plating/northeast,
-/area/almayer/hallways/hangar)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/delta)
 "bbj" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "NW-out";
@@ -21397,6 +21391,14 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
+"bcd" = (
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#791e27";
+	pixel_x = 32;
+	pixel_y = -23
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/alpha)
 "bce" = (
 /obj/structure/barricade/handrail/no_vault{
 	dir = 8
@@ -22798,6 +22800,13 @@
 "bfs" = (
 /turf/closed/wall/almayer/reinforced,
 /area/almayer/maint/hull/lower/l_f_s)
+"bft" = (
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
+/turf/open/floor/almayer/red/east,
+/area/almayer/squads/alpha)
 "bfu" = (
 /turf/open/floor/almayer/red/east,
 /area/almayer/squads/alpha)
@@ -23339,6 +23348,19 @@
 /obj/structure/surface/rack,
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/aft)
+"bgG" = (
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
+/turf/open/floor/almayer/red,
+/area/almayer/squads/alpha)
 "bgH" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "NW-out";
@@ -23504,6 +23526,10 @@
 	},
 /turf/open/floor/almayer/flooredge/east,
 /area/almayer/medical/containment)
+"bha" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/hallways/hangar)
 "bhb" = (
 /turf/open/floor/almayer/sterile_green_side,
 /area/almayer/medical/containment)
@@ -23566,6 +23592,17 @@
 	},
 /turf/open/floor/almayer/plating_striped/south,
 /area/almayer/shipboard/port_point_defense)
+"bhk" = (
+/obj/effect/decal/warning_stripes{
+	icon_state = "E";
+	layer = 3.33;
+	pixel_x = 2
+	},
+/obj/effect/decal/warning_stripes{
+	icon_state = "S"
+	},
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/hallways/hangar)
 "bhl" = (
 /obj/structure/largecrate/random/barrel/true_random,
 /obj/effect/decal/heavy_cable/cable_vertical,
@@ -23673,6 +23710,16 @@
 /obj/effect/spawner/random/tool,
 /turf/open/floor/almayer/plate,
 /area/almayer/maint/hull/lower/l_m_p)
+"bhz" = (
+/obj/structure/platform/metal/almayer/west{
+	layer = 2.9
+	},
+/obj/structure/platform/metal/almayer/east{
+	layer = 2.9
+	},
+/obj/vehicle/multitile/blackfoot,
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/hallways/hangar)
 "bhA" = (
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/medical/containment)
@@ -23701,6 +23748,15 @@
 	remote_id = "W_Containment_Cell_Umbilical_2"
 	},
 /area/almayer/medical/containment/cell)
+"bhG" = (
+/obj/effect/decal/warning_stripes{
+	icon_state = "E";
+	layer = 3.33;
+	pixel_x = 2
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/hallways/hangar)
 "bhH" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "S"
@@ -23875,6 +23931,32 @@
 /obj/item/storage/firstaid/regular/empty,
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/middeck/medical)
+"bic" = (
+/obj/structure/platform/metal/almayer,
+/obj/structure/platform/metal/almayer/west,
+/obj/structure/platform_decoration/metal/almayer/southwest,
+/obj/structure/surface/table/reinforced/almayer_B,
+/obj/item/reagent_container/food/drinks/coffeecup{
+	pixel_x = 6
+	},
+/obj/item/ashtray/bronze{
+	pixel_x = 8;
+	pixel_y = 9
+	},
+/obj/item/trash/cigbutt/cigarbutt{
+	pixel_x = 12;
+	pixel_y = 21
+	},
+/obj/item/device/radio/marine{
+	pixel_x = -4;
+	pixel_y = 24
+	},
+/obj/item/device/radio/marine{
+	pixel_x = -2;
+	pixel_y = 17
+	},
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/hallways/hangar)
 "bid" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/almayer/no_build/plate,
@@ -24218,6 +24300,13 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/sb)
+"biO" = (
+/obj/structure/platform_decoration/metal/almayer/north,
+/obj/structure/pipes/vents/scrubber{
+	dir = 8
+	},
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/hallways/hangar)
 "biP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/warning_stripes{
@@ -24696,6 +24785,13 @@
 	},
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/sb)
+"bjI" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 8;
+	layer = 3.25
+	},
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/hallways/hangar)
 "bjJ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/warning_stripes{
@@ -34551,10 +34647,6 @@
 "bFI" = (
 /turf/open/floor/almayer/test_floor5,
 /area/almayer/engineering/lower/workshop/hangar)
-"bFJ" = (
-/obj/docking_port/stationary/marine_dropship/almayer_hangar_2,
-/turf/open/floor/plating,
-/area/almayer/hallways/hangar)
 "bFK" = (
 /obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/almayer/plating_striped/northeast,
@@ -34600,7 +34692,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/engineering/lower/workshop/hangar)
 "bFR" = (
-/obj/docking_port/stationary/marine_dropship/almayer_hangar_1,
+/obj/docking_port/stationary/marine_dropship/multiz/almayer_hangar_1,
 /turf/open/floor/plating,
 /area/almayer/hallways/hangar)
 "bFS" = (
@@ -44599,6 +44691,10 @@
 /obj/structure/machinery/camera/autoname/almayer{
 	name = "ship-grade camera"
 	},
+/obj/structure/sign/safety/squad/spec/grenaider{
+	pixel_y = 31;
+	squad_color = "#5a2d5a"
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/charlie)
 "cdg" = (
@@ -46640,6 +46736,10 @@
 /obj/structure/sign/poster{
 	pixel_y = 32
 	},
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#22478b";
+	pixel_y = 31
+	},
 /turf/open/floor/almayer/blue/east,
 /area/almayer/squads/delta)
 "chM" = (
@@ -46723,6 +46823,10 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/sign/safety/squad/engi{
+	pixel_y = 31;
+	squad_color = "#5a2d5a"
 	},
 /turf/open/floor/almayer/emeraldcorner/east,
 /area/almayer/squads/charlie)
@@ -51292,6 +51396,10 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = 31;
+	squad_color = "#22478b"
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/delta)
 "cuq" = (
@@ -52324,6 +52432,10 @@
 	dir = 4
 	},
 /obj/structure/pipes/standard/manifold/hidden/supply,
+/obj/structure/sign/safety/squad/engi{
+	squad_color = "#9c7825";
+	pixel_y = -23
+	},
 /turf/open/floor/almayer/orange,
 /area/almayer/squads/bravo)
 "cTf" = (
@@ -56317,6 +56429,10 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = -23;
+	squad_color = "#791e27"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/alpha)
@@ -65519,6 +65635,10 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/sign/safety/squad/engi{
+	pixel_y = 31;
+	squad_color = "#22478b"
+	},
 /turf/open/floor/almayer/bluecorner/east,
 /area/almayer/squads/delta)
 "iHG" = (
@@ -71919,6 +72039,10 @@
 	dir = 1;
 	name = "ship-grade camera"
 	},
+/obj/structure/sign/safety/squad/spec{
+	squad_color = "#9c7825";
+	pixel_y = -23
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/bravo)
 "lmz" = (
@@ -73857,6 +73981,10 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = 31;
+	squad_color = "#5a2d5a"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/charlie)
@@ -76774,6 +76902,10 @@
 	dir = 1;
 	name = "ship-grade camera"
 	},
+/obj/structure/sign/safety/squad/spec{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/alpha)
 "nuK" = (
@@ -78639,6 +78771,10 @@
 "oiQ" = (
 /obj/structure/machinery/camera/autoname/almayer{
 	name = "ship-grade camera"
+	},
+/obj/structure/sign/safety/squad/spec/pyro{
+	pixel_y = 31;
+	squad_color = "#22478b"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/delta)
@@ -85382,6 +85518,10 @@
 	dir = 4
 	},
 /obj/structure/pipes/standard/manifold/hidden/supply,
+/obj/structure/sign/safety/squad/engi{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
 /turf/open/floor/almayer/red,
 /area/almayer/squads/alpha)
 "qYq" = (
@@ -98439,6 +98579,10 @@
 "wqc" = (
 /obj/structure/sign/poster{
 	pixel_y = 32
+	},
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#5a2d5a";
+	pixel_y = 31
 	},
 /turf/open/floor/almayer/emerald/east,
 /area/almayer/squads/charlie)
@@ -142630,7 +142774,7 @@ bfs
 aso
 riC
 eqd
-aFH
+bhz
 njO
 bYW
 lpl
@@ -142733,9 +142877,9 @@ bfs
 asp
 arI
 arI
-aGf
-aFE
-aFb
+bhG
+bhk
+bha
 lpl
 xyw
 bHB
@@ -142939,7 +143083,7 @@ bfs
 wVN
 arY
 qmM
-aML
+bic
 aqR
 wFN
 tGH
@@ -143041,8 +143185,8 @@ onv
 bfs
 pjh
 arZ
-bbi
-aSa
+bjI
+biO
 aqT
 qxI
 bcm
@@ -143368,7 +143512,7 @@ baI
 baI
 baI
 baI
-bFJ
+baI
 baI
 baI
 baI
@@ -154467,13 +154611,13 @@ aLT
 aFO
 jQL
 clo
-bdr
+bcd
 bdz
 bdr
 aFj
 clg
 ack
-clg
+bbi
 azW
 hFK
 aUj
@@ -154511,13 +154655,13 @@ aQL
 bjs
 blA
 bno
-bpC
+aFH
 brn
 bpC
 clM
 cfo
 cgq
-cfo
+aFE
 chM
 cjd
 cjA
@@ -155084,7 +155228,7 @@ aLT
 bdJ
 aMC
 atN
-lNw
+bgG
 aLT
 aPj
 bdr
@@ -155092,7 +155236,7 @@ aBR
 clg
 kWT
 bSJ
-scN
+aSa
 brr
 aUZ
 buN
@@ -155128,7 +155272,7 @@ aQL
 bMA
 bMx
 blB
-bnu
+aML
 aQL
 aRt
 bpC
@@ -155136,7 +155280,7 @@ xYJ
 cfo
 ckX
 bJC
-chN
+aFb
 cjf
 bVn
 bVy
@@ -156321,7 +156465,7 @@ bdJ
 aMC
 atN
 bry
-bfu
+bft
 aLT
 jVr
 bTa
@@ -156365,7 +156509,7 @@ bMA
 bMx
 qer
 kvg
-lAl
+aGf
 aQL
 lok
 huw
