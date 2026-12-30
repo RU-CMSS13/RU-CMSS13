@@ -1,5 +1,3 @@
-// Exterior riders for the M34A2. Based on BugWasabi's rideable tank
-// (cmss13-devs/cmss13#10580, RU-CMSS13#570 and #588).
 // Keep riders in the world, separate from the vehicle's interior and seats.
 
 #define HULL_ITEM_LAYER (ABOVE_MOB_LAYER + HDPT_LAYER_MAX * 0.1 + 0.005)
