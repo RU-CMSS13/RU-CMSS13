@@ -571,19 +571,6 @@
 	var/f_aiming_time = 3.5 SECONDS
 	var/aiming = FALSE
 
-/obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/proc/clear_missile_path(turf/origin, atom/target)
-	var/turf/destination = get_turf(target)
-	if(!origin || !destination || destination.z != origin.z || (target != destination && target.loc != destination))
-		return FALSE
-	var/list/turf/path = get_line(origin, destination, include_start_atom = FALSE)
-	for(var/turf/tile in path)
-		if(tile.opacity && tile != target)
-			return FALSE
-		for(var/obj/blocker in tile)
-			if(blocker.opacity && blocker != target)
-				return FALSE
-	return TRUE
-
 /obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/handle_fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield, check_for_attachment_fire, akimbo, fired_by_akimbo)
 	if(aiming)
 		return
@@ -629,6 +616,19 @@
 		target.overlays -= lockon_direction_icon
 	qdel(laser_beam)
 	aiming = FALSE
+
+/obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/proc/clear_missile_path(turf/origin, atom/target)
+	var/turf/destination = get_turf(target)
+	if(!origin || !destination || destination.z != origin.z || (target != destination && target.loc != destination))
+		return FALSE
+	var/list/turf/path = get_line(origin, destination, include_start_atom = FALSE)
+	for(var/turf/tile in path)
+		if(tile.opacity && tile != target)
+			return FALSE
+		for(var/obj/blocker in tile)
+			if(blocker.opacity && blocker != target)
+				return FALSE
+	return TRUE
 
 /obj/item/weapon/gun/launcher/rocket/mounted/mecha_tactical_missile/make_rocket(mob/user, drop_override = 0, empty = TRUE)
 	if(empty)
