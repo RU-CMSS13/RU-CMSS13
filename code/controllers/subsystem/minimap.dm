@@ -1132,12 +1132,7 @@ SUBSYSTEM_DEF(minimaps)
 			owner.client.add_to_screen(tool_references)
 			map.show_to(owner.client)
 			owner.client.add_to_screen(locator)
-/* RUCM CHANGE
 		locator.link_locator(map, owner)
-*/
-//RUCM START
-		locator.link_locator(map, tracking)
-//RUCM END
 		locator.update(tracking, null, null)
 		locator.RegisterSignal(tracking, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
 		// Show ceiling protection toggle action when minimap opens
@@ -1197,20 +1192,17 @@ SUBSYSTEM_DEF(minimaps)
 
 	if(map && minimap_displayed && owner.client)
 		map.show_to(owner.client)
-/* RUCM CHANGE
 		locator.link_locator(map, owner)
 		locator.update(locator_override || owner)
-*/
-//RUCM START
-		var/atom/movable/tracking = locator_override ? locator_override : owner
-		locator.link_locator(map, tracking)
-		locator.update(tracking)
-//RUCM END
 		for(var/atom/movable/screen/minimap_tool/tool in owner.client.screen)
 			tool.linked_map = map
 
 ///Overrides the minimap locator to a given atom
 /datum/action/minimap/proc/override_locator(atom/movable/to_track)
+	var/atom/movable/tracking = locator_override ? locator_override : owner
+	var/atom/movable/new_track = to_track ? to_track : owner
+	if(tracking == new_track)
+		return // No work to do
 // RUCM START
 	// enter() asks before capacity and entrance checks. Do not follow a vehicle
 	// until the player is actually inside its reserved map block.
@@ -1220,10 +1212,6 @@ SUBSYSTEM_DEF(minimaps)
 		if(!position || !carrier.interior?.reservation || SSmapping.used_turfs[position] != carrier.interior.reservation)
 			return
 // RUCM END
-	var/atom/movable/tracking = locator_override ? locator_override : owner
-	var/atom/movable/new_track = to_track ? to_track : owner
-	if(tracking == new_track)
-		return // No work to do
 
 	if(locator_override)
 		clear_locator_override()
@@ -1268,42 +1256,19 @@ SUBSYSTEM_DEF(minimaps)
 	SIGNAL_HANDLER
 	if(!locator_override)
 		return
-// RUCM START
-	if(owner)
-		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
-	// exit() clears the override before moving the passenger out of the cabin.
-	if(istype(locator_override, /obj/vehicle/multitile) && minimap_displayed)
-		toggle_minimap(FALSE)
-// RUCM END
 	locator.UnregisterSignal(locator_override, COMSIG_MOVABLE_MOVED)
 	UnregisterSignal(locator_override, list(COMSIG_PARENT_QDELETING, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED))
-/* RUCM CHANGE
 	if(!QDELETED(owner))
 		RegisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
 		var/turf/owner_turf = get_turf(owner)
 		var/turf/locator_turf = get_turf(locator_override)
 		if(owner_turf.z != locator_turf.z)
 			on_owner_z_change(owner, locator_turf.z, owner_turf.z)
-*/
-//RUCM START
-	var/turf/locator_turf = get_turf(locator_override)
-	locator_override = null
-	if(!QDELETED(owner))
-		RegisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
-		var/turf/owner_turf = get_turf(owner)
-		if(!owner_turf)
-			toggle_minimap(FALSE)
-			return
-		if(owner_turf.z != locator_turf?.z)
-			on_owner_z_change(owner, locator_turf?.z, owner_turf.z)
-//RUCM END
 		else if(minimap_displayed)
 			locator.RegisterSignal(owner, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
 			locator.link_locator(map, owner)
 			locator.update(owner)
-/* RUCM CHANGE
 	locator_override = null
-*/
 
 /datum/action/minimap/give_to(mob/mob)
 	. = ..()
