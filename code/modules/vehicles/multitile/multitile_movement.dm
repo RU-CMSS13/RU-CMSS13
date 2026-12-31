@@ -93,6 +93,8 @@
 	if(!new_loc || !can_move(direction, new_loc, ramp))
 		return FALSE
 
+	before_move(direction)
+
 	if(!force)
 		var/should_move = update_momentum(direction)
 		update_next_move()
@@ -117,6 +119,9 @@
 		interior.drop_human_bodies(old_turf)
 
 	return TRUE
+
+/obj/vehicle/multitile/proc/before_move(direction)
+	return
 
 // Rotates the vehicle by deg degrees if possible
 /* RUCM CHANGE

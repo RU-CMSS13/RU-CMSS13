@@ -1358,6 +1358,9 @@ and you're good to go.
 	if(active_attachable?.flags_attach_features & ATTACH_WEAPON) //Attachment activated and is a weapon.
 		check_for_attachment_fire = TRUE
 		if(!(active_attachable.flags_attach_features & ATTACH_PROJECTILE)) //If it's unique projectile, this is where we fire it.
+			if(istype(user.interactee, /obj/structure/blackfoot_bar))
+				to_chat(user, SPAN_WARNING("You can't use this attachment through the firing port."))
+				return NONE
 			if((active_attachable.current_rounds <= 0) && !(active_attachable.flags_attach_features & ATTACH_IGNORE_EMPTY))
 				click_empty(user) //If it's empty, let them know.
 				to_chat(user, SPAN_WARNING("[active_attachable] is empty!"))
@@ -1399,6 +1402,15 @@ and you're good to go.
 	return AUTOFIRE_CONTINUE
 
 /obj/item/weapon/gun/proc/handle_fire(atom/target, mob/living/user, params, reflex = FALSE, dual_wield, check_for_attachment_fire, akimbo, fired_by_akimbo)
+	var/turf/exterior_muzzle
+	var/obj/structure/blackfoot_bar/bar = user?.interactee
+	if(istype(bar))
+		var/obj/vehicle/multitile/blackfoot/aircraft = bar.module?.owner
+		target = aircraft?.resolve_target(target)
+		exterior_muzzle = bar.get_muzzle(user, target)
+		if(!exterior_muzzle || exterior_muzzle == get_turf(target))
+			flags_gun_features &= ~GUN_BURST_FIRING
+			return NONE
 	var/turf/curloc = get_turf(user) //In case the target or we are expired.
 	var/turf/targloc = get_turf(target)
 
@@ -1424,7 +1436,7 @@ and you're good to go.
 	var/original_accuracy = projectile_to_fire.accuracy
 	apply_bullet_scatter(projectile_to_fire, user, reflex, dual_wield) //User can be passed as null.
 
-	curloc = get_turf(user)
+	curloc = exterior_muzzle || get_turf(user)
 	if(QDELETED(original_target)) //If the target's destroyed, shoot at where it was last.
 		target = targloc
 	else
@@ -1511,6 +1523,8 @@ and you're good to go.
 	//This is where the projectile leaves the barrel and deals with projectile code only.
 	//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 	in_chamber = null // It's not in the gun anymore
+	if(exterior_muzzle)
+		projectile_to_fire.forceMove(exterior_muzzle)
 	INVOKE_ASYNC(projectile_to_fire, TYPE_PROC_REF(/obj/projectile, fire_at), target, user, src, projectile_to_fire?.ammo?.max_range + projectile_max_range_add, bullet_velocity, original_target, null, damage_mult, projectile_max_range_add, bonus_proj_scatter)
 	projectile_to_fire = null // Important: firing might have made projectile collide early and ALREADY have deleted it. We clear it too.
 	//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

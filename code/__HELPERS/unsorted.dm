@@ -1342,6 +1342,16 @@ GLOBAL_LIST_INIT(WALLITEMS, list(
 
 	var/step_count = get_dist(start_turf, end_turf)
 	if(!step_count)
+		// Looking straight down has no horizontal steps. Follow connected open
+		// levels, stopping at the first floor instead of skipping through it.
+		if(z_level_transitions && !reservation && start_turf.z > end_turf.z && SSmapping.same_z_map(start_turf.z, end_turf.z))
+			var/turf/current = start_turf
+			while(istype(current, /turf/open_space) && current != end_turf)
+				var/turf/below = SSmapping.get_turf_below(current)
+				if(!below || below.z >= current.z || below.z < end_turf.z)
+					break
+				line += below
+				current = below
 		return line
 
 	//as step_count and step size (1) are known can pre-calculate a lerp step, tiny number (1e-5) for rounding consistency
