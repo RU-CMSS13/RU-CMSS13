@@ -63,11 +63,10 @@ GLOBAL_LIST_INIT(cm_vending_walker, list(
 
 	list("INTERNAL PARTS (ONE)", 0, null, null, null),
 	list("Shielded Mecha Reactor", 0, /obj/item/hardpoint/walker/reactor, MECH_CAN_BUY_REACTOR, VENDOR_ITEM_RECOMMENDED),
-	list("Enhanced Mecha Reactor", 15, /obj/item/hardpoint/walker/reactor/enhanced, MECH_CAN_BUY_REACTOR, VENDOR_ITEM_REGULAR),
-	list("Overclocked Mecha Reactor", 25, /obj/item/hardpoint/walker/reactor/overclocked, MECH_CAN_BUY_REACTOR, VENDOR_ITEM_REGULAR),
+	list("Enhanced Mecha Reactor", 10, /obj/item/hardpoint/walker/reactor/enhanced, MECH_CAN_BUY_REACTOR, VENDOR_ITEM_REGULAR),
 
 	list("HEAD PARTS (ONE)", 0, null, null, null),
-	list("Mecha Cockpit Glass", 0, /obj/item/hardpoint/walker/head, MECH_CAN_BUY_HEAD, VENDOR_ITEM_RECOMMENDED),
+	list("Mecha Cockpit Glass", 5, /obj/item/hardpoint/walker/head, MECH_CAN_BUY_HEAD, VENDOR_ITEM_RECOMMENDED),
 
 	list("SPINAL PARTS (ONE)", 0, null, null, null),
 	list("M2558 \"Anti Tsiganskij Khutor\" Tactical Rocket Launcher", 60, /obj/effect/essentials_set/walker/tactical_missile, MECH_CAN_BUY_SPINAL, VENDOR_ITEM_REGULAR),
