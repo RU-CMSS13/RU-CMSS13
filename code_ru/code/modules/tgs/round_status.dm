@@ -30,8 +30,7 @@
 				round_status = "Finishing"
 		if(SSticker.HasRoundStarted() && SSticker.mode)
 			mode_name = SSticker.mode.name
-
-	// As in TGMC, round time includes the lobby and is measured from world startup.
+			
 	var/hours = floor(world.time / (1 HOURS))
 	var/minutes = floor(world.time / (1 MINUTES)) % 60
 	var/round_time = "[hours < 10 ? "0" : ""][hours]:[minutes < 10 ? "0" : ""][minutes]"

@@ -3860,7 +3860,8 @@ Defined in conflicts.dm of the #defines folder.
 		return FALSE
 
 	var/datum/reagent/flamer_reagent = gun.current_mag.reagents.reagent_list[1]
-	if(flamer_reagent.volume < FLAME_REAGENT_USE_AMOUNT * fuel_per_projectile)
+	var/fuel_cost = flamer_reagent.fuel_per_flame * fuel_per_projectile
+	if(flamer_reagent.volume < fuel_cost)
 		to_chat(user, SPAN_WARNING("\The [gun] doesn't have enough fuel to launch a projectile!"))
 		return FALSE
 
@@ -3873,7 +3874,6 @@ Defined in conflicts.dm of the #defines folder.
 		return FALSE
 
 	gun.last_fired = world.time
-	gun.current_mag.reagents.remove_reagent(flamer_reagent.id, FLAME_REAGENT_USE_AMOUNT * fuel_per_projectile)
 
 	var/obj/projectile/P = new(src, create_cause_data(initial(name), user, src))
 	var/datum/ammo/flamethrower/ammo_datum = new projectile_type
@@ -3882,6 +3882,7 @@ Defined in conflicts.dm of the #defines folder.
 	P.icon_state = "naptha_ball"
 	P.color = flamer_reagent.burncolor
 	P.hit_effect_color = flamer_reagent.burncolor
+	gun.current_mag.reagents.remove_reagent(flamer_reagent.id, fuel_cost)
 	P.fire_at(target, user, user, max_range, AMMO_SPEED_TIER_2, null)
 	var/turf/user_turf = get_turf(user)
 	playsound(user_turf, pick(fire_sounds), 50, TRUE)
