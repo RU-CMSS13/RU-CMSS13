@@ -44,6 +44,8 @@
 #include "code\game\turfs\open.dm"
 #include "code\modules\almayer\machinery.dm"
 #include "code\modules\character_traits\skills.dm"
+#include "code\modules\client\tts_voice_explorer.dm"
+#include "code\modules\client\tts_volume_mixer.dm"
 #include "code\modules\clothing\gloves\marine_gloves.dm"
 #include "code\modules\clothing\head\helmet.dm"
 #include "code\modules\clothing\head\WY\goons.dm"

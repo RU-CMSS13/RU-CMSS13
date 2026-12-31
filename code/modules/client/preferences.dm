@@ -732,32 +732,27 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 		if(MENU_TTS)
 			dat += "<div id='column1'>"
 			dat += "<h2><b><u>Human:</u></b></h2>"
-			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=human;task=input'><b>[html_encode(human_voice || "Random")]</b></a><br>"
+			dat += "<b>Voice:</b> [html_encode(get_tts_voice("human"))] <a href='byond://?_src_=prefs;preference=voice;target_voice=human;task=input'><b>Browse Voices</b></a><br>"
 			if(SStts.pitch_enabled)
 				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=voice_pitch;target_voice=human;task=input'><b>[human_voice_pitch]</b></a><br>"
-			dat += "<a href='byond://?_src_=prefs;preference=test_voice;target_voice=human;task=input'><b>Hear Voice</b></a><br>"
-			dat += "<b>Radio TTS:</b> <a href='byond://?_src_=prefs;preference=radio_tts;task=input'><b>[tts_radio_to_text(tts_radio_mode)]</b></a><br>"
 
 			dat += "<h2><b><u>Synth:</u></b></h2>"
-			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=synth;task=input'><b>[html_encode(synth_voice || "Random")]</b></a><br>"
+			dat += "<b>Voice:</b> [html_encode(get_tts_voice("synth"))] <a href='byond://?_src_=prefs;preference=voice;target_voice=synth;task=input'><b>Browse Voices</b></a><br>"
 			if(SStts.pitch_enabled)
 				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=voice_pitch;target_voice=synth;task=input'><b>[synth_pitch]</b></a><br>"
-			dat += "<a href='byond://?_src_=prefs;preference=test_voice;target_voice=synth;task=input'><b>Hear Voice</b></a><br>"
 			dat += "</div>"
 
 			dat += "<div id='column2'>"
 			dat += "<h2><b><u>Xeno:</u></b></h2>"
-			dat += "<b>Voice:</b> <a href='byond://?_src_=prefs;preference=voice;target_voice=xeno;task=input'><b>[html_encode(xeno_voice || "Random")]</b></a><br>"
+			dat += "<b>Voice:</b> [html_encode(get_tts_voice("xeno"))] <a href='byond://?_src_=prefs;preference=voice;target_voice=xeno;task=input'><b>Browse Voices</b></a><br>"
 			if(SStts.pitch_enabled)
 				dat += "<b>Voice Pitch:</b> <a href='byond://?_src_=prefs;preference=voice_pitch;target_voice=xeno;task=input'><b>[xeno_pitch]</b></a><br>"
-			dat += "<a href='byond://?_src_=prefs;preference=test_voice;target_voice=xeno;task=input'><b>Hear Voice</b></a><br>"
-			dat += "<b>Hivemind TTS:</b> <a href='byond://?_src_=prefs;preference=hivemind_tts;task=input'><b>[tts_hivemind_to_text(tts_hivemind_mode)]</b></a><br>"
 			dat += "</div>"
 
 			dat += "<div id='column3'>"
 			dat += "<h2><b><u>Game:</u></b></h2>"
 			dat += "<b>TTS Mode:</b> <a href='byond://?_src_=prefs;preference=tts_mode;task=input'><b>[tts_mode]</b></a><br>"
-			dat += "<a href='byond://?_src_=prefs;preference=tts_volume;task=input'>Adjust TTS Volume</a><br>"
+			dat += "<a href='byond://?_src_=prefs;preference=tts_volume;task=input'>TTS Volume Mixer</a><br>"
 			dat += "</div>"
 //RUCM END
 		if(MENU_SPECIAL) //wart
@@ -1702,23 +1697,8 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 
 //RUCM START
 				if("voice")
-					var/list/available_voices
-					switch(href_list["target_voice"])
-						if("human")
-							available_voices = gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman
-						if("synth")
-							available_voices = GLOB.tts_voices_synth
-						if("xeno")
-							available_voices = GLOB.tts_voices_xeno
-					var/new_voice = tgui_input_list(user, "Choose your character's voice", "Voice selection", available_voices)
-					if(new_voice)
-						switch(href_list["target_voice"])
-							if("human")
-								human_voice = new_voice
-							if("synth")
-								synth_voice = new_voice
-							if("xeno")
-								xeno_voice = new_voice
+					open_tts_explorer(user, href_list["target_voice"])
+					return
 
 				if("voice_pitch")
 					var/new_voice_pitch = tgui_input_number(user, "Choose your voice's pitch:\n([-12] to [12])", "Voice Pitch", 0, 12, -12)
@@ -1731,62 +1711,17 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 							if("xeno")
 								xeno_pitch = new_voice_pitch
 
-				if("test_voice")
-					if(!COOLDOWN_FINISHED(src, tts_test_cooldown))
-						return
-
-					COOLDOWN_START(src, tts_test_cooldown, 0.5 SECONDS)
-					var/target_voice
-					var/target_pitch
-					switch(href_list["target_voice"])
-						if("human")
-							target_voice = human_voice
-							target_pitch = human_voice_pitch
-						if("synth")
-							target_voice = synth_voice
-							target_pitch = synth_pitch
-						if("xeno")
-							target_voice = xeno_voice
-							target_pitch = xeno_pitch
-
-					if(!target_voice)
-						return
-
-					var/random_text = pick_weight(list("Это мой голос." = 50, "Ксеноморф в вентиляции!" = 50, "КО опять убил просто так." = 50, "Эти ебланоиды опять сделали неправильный перевод." = 1))
-					INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), user.client, random_text, target_voice, null, 0, target_pitch, "", null, TRUE)
-
-				if("radio_tts")
-					var/list/options = list(
-						tts_radio_to_text(TTS_RADIO_ALL) = TTS_RADIO_ALL,
-						tts_radio_to_text(TTS_RADIO_BIG_VOICE_ONLY) = TTS_RADIO_BIG_VOICE_ONLY,
-						tts_radio_to_text(TTS_RADIO_OFF) = TTS_RADIO_OFF,
-					)
-					var/result_text = tgui_input_list(user, "Select radio TTS mode.", "Radio TTS Mode Selection", options)
-					if(!result_text)
-						return
-					var/result_value = options[result_text]
-					tts_radio_mode = result_value
-
-				if("hivemind_tts")
-					var/list/options = list(
-						tts_hivemind_to_text(TTS_HIVEMIND_ALL) = TTS_HIVEMIND_ALL,
-						tts_hivemind_to_text(TTS_HIVEMIND_LEADERS) = TTS_HIVEMIND_LEADERS,
-						tts_hivemind_to_text(TTS_HIVEMIND_QUEEN) = TTS_HIVEMIND_QUEEN,
-						tts_hivemind_to_text(TTS_HIVEMIND_OFF) = TTS_HIVEMIND_OFF,
-					)
-					var/result_text = tgui_input_list(user, "Select hivemind TTS mode.", "Hivemind TTS Mode Selection", options, theme = "hive_status")
-					if(!result_text)
-						return
-					var/result_value = options[result_text]
-					tts_hivemind_mode = result_value
-
 				if("tts_mode")
-					var/new_mode = tgui_input_list(user, "Select the new TTS mode for yourself.", "Set TTS mode", list(TTS_SOUND_ENABLED, TTS_SOUND_BLIPS, TTS_SOUND_OFF))
-					if(new_mode)
+					var/new_mode = tgui_input_list(user, "Choose whether to hear text-to-speech.", "TTS Mode", list(TTS_SOUND_ENABLED, TTS_SOUND_OFF), default = tts_mode)
+					if(new_mode && new_mode != tts_mode)
 						tts_mode = new_mode
+						save_tts_audio()
+						if(tts_mixer)
+							SStgui.update_uis(tts_mixer)
 
 				if("tts_volume")
-					user.client.adjust_volume_prefs(VOLUME_TTS, "Set the volume for TTS", 0)
+					user.client.adjust_volume_tts()
+					return
 //RUCM END
 
 				if("metadata")
@@ -2364,8 +2299,7 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 
 //RUCM START
 	if(SStts.tts_enabled)
-		var/list/available_voices = gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman
-		character.tts_voice = SStts.resolve_voice(human_voice, available_voices)
+		character.tts_voice = SStts.resolve_human_voice(human_voice, gender)
 		character.tts_voice_pitch = human_voice_pitch
 //RUCM END
 
@@ -2631,6 +2565,13 @@ GLOBAL_LIST_INIT(be_special_flags, list(
 
 	picker_ui = SStgui.get_open_ui(user, traits_picker)
 	picker_ui?.close()
+
+//RUCM START
+	if(tts_explorer)
+		SStgui.close_uis(tts_explorer)
+	if(tts_mixer)
+		SStgui.close_uis(tts_mixer)
+//RUCM END
 
 /datum/preferences/proc/get_body_presentation()
 	return body_presentation || gender

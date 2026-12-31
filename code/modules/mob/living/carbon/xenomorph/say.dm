@@ -112,9 +112,14 @@
 	var/rendered
 
 //RUCM START
-	var/list/tts_heard_list = list(list(), list(), list())
-	if(SStts.tts_enabled)
-		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise)
+	var/list/tts_listeners = list()
+	var/mob/living/carbon/xenomorph/speaker = src
+	var/tts_role = 0
+	if(SStts.tts_enabled && istype(speaker))
+		if(isqueen(speaker))
+			tts_role = TTS_HIVE_QUEEN
+		else if(IS_XENO_LEADER(speaker))
+			tts_role = TTS_HIVE_LEADERS
 //RUCM END
 
 	for (var/mob/S in GLOB.player_list)
@@ -128,7 +133,8 @@
 			var/mob/living/carbon/xenomorph/X = src
 			if(istype(S,/mob/dead/observer))
 //RUCM START
-				tts_heard_list[3] += S
+				if(tts_role && (S.client?.prefs?.toggles_chat & CHAT_GHOSTHIVEMIND) && S.client.prefs.hears_hive_tts(tts_role))
+					tts_listeners += S
 //RUCM END
 				if(S.client.prefs && S.client.prefs.toggles_chat & CHAT_GHOSTHIVEMIND)
 					track = "(<a href='byond://?src=\ref[S];track=\ref[src]'>F</a>)"
@@ -147,7 +153,8 @@
 
 			else if(hive.hivenumber == xeno_hivenumber(S) || hive.hivenumber == hear_hivemind)
 //RUCM START
-				tts_heard_list[3] += S
+				if(tts_role && S.client?.prefs?.hears_hive_tts(tts_role))
+					tts_listeners += S
 //RUCM END
 				if(isxeno(src) && isxeno(S))
 					overwatch_insert = " (<a href='byond://?src=\ref[S];[overwatch_target]=\ref[src];[overwatch_src]=\ref[S]'>watch</a>)"
@@ -160,4 +167,9 @@
 					rendered = SPAN_XENO("Hivemind, [src.name][overwatch_insert] hisses, <span class='normal'>'[message]'</span>")
 
 				S.show_message(rendered, SHOW_MESSAGE_AUDIBLE)
+
+//RUCM START
+	if(length(tts_listeners))
+		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, list(list(), list(), tts_listeners), 0, tts_voice_pitch, "", null, FALSE, GLOB.world_view_size, tts_role)
+//RUCM END
 

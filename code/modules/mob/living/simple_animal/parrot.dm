@@ -703,8 +703,6 @@
 
 //RUCM START
 	var/list/tts_heard_list = list(list(), list(), list())
-	if(SStts.tts_enabled)
-		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise)
 //RUCM END
 
 	if(message_mode)
@@ -716,9 +714,12 @@
 //RUCM START
 				ears.talk_into(src,message, message_mode, verb, null, tts_heard_list = tts_heard_list)
 //RUCM END
-
-
+/* RUCM CHANGE
 	..(message)
+*/
+//RUCM START
+	..(message, tts_heard_list = tts_heard_list)
+//RUCM END
 
 
 /* RUCM CHANGE

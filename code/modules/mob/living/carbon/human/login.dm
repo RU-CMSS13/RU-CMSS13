@@ -10,8 +10,7 @@
 			tts_voice = SStts.resolve_voice(voice_prefs?.synth_voice, GLOB.tts_voices_synth)
 			tts_voice_pitch = voice_prefs?.synth_pitch || 0
 		else
-			var/list/voices = gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman
-			tts_voice = SStts.resolve_voice(voice_prefs?.human_voice, voices)
+			tts_voice = SStts.resolve_human_voice(voice_prefs?.human_voice, gender)
 			tts_voice_pitch = voice_prefs?.human_voice_pitch || 0
 //RUCM END
 

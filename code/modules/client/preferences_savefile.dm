@@ -362,8 +362,7 @@
 	toggles_langchat = savefile.tree["toggles_langchat"]
 //RUCM START
 	tts_mode = savefile.tree["tts_mode"]
-	tts_radio_mode = savefile.tree["tts_radio_mode"]
-	tts_hivemind_mode = savefile.tree["tts_hivemind_mode"]
+	load_tts_volumes()
 //RUCM END
 	toggles_sound = savefile.tree["toggles_sound"]
 	volume_preferences = savefile.tree["volume_preferences"]
@@ -661,9 +660,7 @@
 		xeno_voice = initial(xeno_voice)
 	synth_pitch = sanitize_integer(synth_pitch, -12, 12, 0)
 	xeno_pitch = sanitize_integer(xeno_pitch, -12, 12, 0)
-	tts_mode = sanitize_inlist(tts_mode, list(TTS_SOUND_ENABLED, TTS_SOUND_BLIPS, TTS_SOUND_OFF), TTS_SOUND_ENABLED)
-	tts_radio_mode = sanitize_integer(tts_radio_mode, TTS_RADIO_OFF, TTS_RADIO_ALL, TTS_RADIO_BIG_VOICE_ONLY)
-	tts_hivemind_mode = sanitize_integer(tts_hivemind_mode, TTS_HIVEMIND_OFF, TTS_HIVEMIND_ALL, TTS_HIVEMIND_LEADERS)
+	tts_mode = sanitize_inlist(tts_mode, list(TTS_SOUND_ENABLED, TTS_SOUND_OFF), TTS_SOUND_ENABLED)
 //RUCM END
 
 	loadout = sanitize_loadout(loadout, owner)
@@ -717,9 +714,7 @@
 	savefile.tree["toggles_ghost"] = toggles_ghost
 	savefile.tree["toggles_langchat"] = toggles_langchat
 //RUCM START
-	savefile.tree["tts_mode"] = tts_mode
-	savefile.tree["tts_radio_mode"] = tts_radio_mode
-	savefile.tree["tts_hivemind_mode"] = tts_hivemind_mode
+	save_tts_audio(write = FALSE)
 //RUCM END
 	savefile.tree["toggles_sound"] = toggles_sound
 	savefile.tree["volume_preferences"] = volume_preferences

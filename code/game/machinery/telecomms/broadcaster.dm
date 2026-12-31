@@ -240,6 +240,11 @@
 		if(display_freq in M.important_radio_channels)
 			volume = RADIO_VOLUME_IMPORTANT
 
+//RUCM START
+		// One line can reach a listener on several frequencies. Keep the largest displayed size.
+		var/list/tts_radio_listeners = length(tts_heard_list) >= 2 ? tts_heard_list[2] : null
+//RUCM END
+
 		// --- Filter the message; place it in quotes apply a verb ---
 
 		/* ###### Send the message ###### */
@@ -248,7 +253,8 @@
 		if (length(heard_masked))
 			for (var/mob/R in heard_masked)
 //RUCM START
-				tts_heard_list[2] += R
+				if(tts_radio_listeners)
+					tts_radio_listeners[R] = max(tts_radio_listeners[R] || RADIO_VOLUME_QUIET, volume)
 //RUCM END
 				R.hear_radio(message,verbage, speaking, part_a, part_b, M, 0, name, volume)
 
@@ -256,7 +262,8 @@
 		if (length(heard_normal))
 			for (var/mob/R in heard_normal)
 //RUCM START
-				tts_heard_list[2] += R
+				if(tts_radio_listeners)
+					tts_radio_listeners[R] = max(tts_radio_listeners[R] || RADIO_VOLUME_QUIET, volume)
 //RUCM END
 				R.hear_radio(message, verbage, speaking, part_a, part_b, M, 0, realname, volume)
 

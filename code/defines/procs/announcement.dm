@@ -265,7 +265,7 @@
 		return
 
 //RUCM START
-	INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), usr, original_message || message, CONFIG_GET(string/tts_announce_voice), list(targets, list(), list()), 100, 0, "announce")
+	var/list/tts_targets = list()
 //RUCM END
 
 	var/garbled_message
@@ -282,8 +282,17 @@
 			to_chat_spaced(target, html = "[SPAN_ANNOUNCEMENT_HEADER(title)]<br><br>[SPAN_ANNOUNCEMENT_BODY(garbled_message)]", type = MESSAGE_TYPE_RADIO)
 		else
 			to_chat_spaced(target, html = "[SPAN_ANNOUNCEMENT_HEADER(title)]<br><br>[SPAN_ANNOUNCEMENT_BODY(message)]", type = MESSAGE_TYPE_RADIO)
+//RUCM START
+			if(!quiet && SStts.tts_enabled && target.client?.prefs?.tts_mode == TTS_SOUND_ENABLED)
+				tts_targets += target
+//RUCM END
 
 		if(!quiet && sound_to_play)
 			if(isobserver(target) && !(target.client?.prefs?.toggles_sound & SOUND_OBSERVER_ANNOUNCEMENTS))
 				continue
 			playsound_client(target.client, sound_to_play, target, vol = 45)
+
+//RUCM START
+	if(length(tts_targets))
+		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), SStts, original_message || message, CONFIG_GET(string/tts_announce_voice), list(tts_targets), 0, 0, "announce")
+//RUCM END
