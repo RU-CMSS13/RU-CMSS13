@@ -13295,12 +13295,20 @@
 /turf/open/floor/almayer/no_build,
 /area/almayer/shipboard/brig/execution)
 "aFb" = (
-/obj/effect/landmark/start/marine/medic/charlie,
-/obj/effect/landmark/late_join/charlie,
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/turf/open/floor/plating/plating_catwalk,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#5a2d5a";
+	pixel_y = 31
+	},
+/turf/open/floor/almayer/emeraldcorner/east,
 /area/almayer/squads/charlie)
 "aFc" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
@@ -13528,11 +13536,14 @@
 /turf/open/floor/almayer/orange/west,
 /area/almayer/engineering/upper_engineering)
 "aFE" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/landmark/late_join/charlie,
-/obj/effect/landmark/start/marine/engineer/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	dir = 4;
+	pixel_x = -23
+	},
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#5a2d5a";
+	pixel_x = 32;
+	pixel_y = 30
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/charlie)
@@ -13546,14 +13557,17 @@
 /turf/open_space,
 /area/almayer/middeck/hanger)
 "aFH" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/landmark/late_join/charlie,
-/obj/effect/landmark/start/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	dir = 4;
+	pixel_x = -23
+	},
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#9c7825";
+	pixel_x = 32;
+	pixel_y = -23
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/charlie)
+/area/almayer/squads/bravo)
 "aFI" = (
 /obj/structure/machinery/light,
 /turf/open/floor/almayer/plate,
@@ -13724,13 +13738,16 @@
 /turf/open/floor/almayer/cargo_arrow,
 /area/almayer/living/synthcloset)
 "aGf" = (
-/obj/effect/landmark/late_join/charlie,
-/obj/effect/landmark/start/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	dir = 8;
+	pixel_x = 24
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/charlie)
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#9c7825";
+	pixel_y = -23
+	},
+/turf/open/floor/almayer/orange/east,
+/area/almayer/squads/bravo)
 "aGg" = (
 /obj/structure/surface/table/almayer,
 /obj/structure/machinery/computer/emails{
@@ -16102,12 +16119,27 @@
 /turf/open_space,
 /area/almayer/middeck/maintenance/bow)
 "aML" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
 	},
-/turf/open/floor/almayer/green/northeast,
-/area/almayer/hallways/lower/port_midship_hallway)
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
+/turf/open/floor/almayer/orange,
+/area/almayer/squads/bravo)
 "aMM" = (
 /obj/structure/platform/metal/almayer_smooth,
 /obj/structure/platform/metal/almayer_smooth/east,
@@ -18152,12 +18184,21 @@
 /turf/open/floor/almayer/orangecorner/east,
 /area/almayer/squads/bravo)
 "aSa" = (
-/obj/structure/machinery/cm_vending/clothing/marine/charlie,
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/squads/charlie)
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#22478b";
+	pixel_y = 31
+	},
+/turf/open/floor/almayer/bluecorner/east,
+/area/almayer/squads/delta)
 "aSb" = (
 /obj/structure/pipes/standard/manifold/hidden/supply,
 /obj/structure/disposalpipe/segment{
@@ -18421,6 +18462,16 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
+	},
+/obj/structure/machinery/firealarm{
+	pixel_y = -28
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = -23;
+	squad_color = "#9c7825"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/bravo)
@@ -20442,7 +20493,8 @@
 "aXh" = (
 /obj/structure/largecrate/random/secure,
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 4;
+	pixel_x = -23
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
@@ -20454,6 +20506,13 @@
 	},
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/paft)
+"aXj" = (
+/obj/structure/largecrate/random/barrel/white,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/hangar)
 "aXk" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating/plating_catwalk/no_build,
@@ -22249,16 +22308,17 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/medical)
 "bbi" = (
-/obj/structure/machinery/cm_vending/clothing/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	dir = 4;
+	pixel_x = -23
 	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#22478b";
+	pixel_x = 32;
+	pixel_y = 30
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/squads/charlie)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/delta)
 "bbj" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "NW-out";
@@ -22730,8 +22790,13 @@
 	dir = 4;
 	pixel_x = -23
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_midship_hallway)
+/obj/structure/sign/safety/squad/sg{
+	squad_color = "#791e27";
+	pixel_x = 32;
+	pixel_y = -23
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/alpha)
 "bce" = (
 /obj/structure/barricade/handrail/no_vault{
 	dir = 8
@@ -24217,12 +24282,12 @@
 /turf/closed/wall/almayer/reinforced,
 /area/almayer/maint/hull/lower/l_f_s)
 "bft" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#791e27";
+	pixel_y = -23
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_midship_hallway)
+/turf/open/floor/almayer/red/east,
+/area/almayer/squads/alpha)
 "bfu" = (
 /turf/open/floor/almayer/red/east,
 /area/almayer/squads/alpha)
@@ -24798,11 +24863,27 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/aft)
 "bgG" = (
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/charlie_delta_shared)
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/medic{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
+/turf/open/floor/almayer/red,
+/area/almayer/squads/alpha)
 "bgH" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "NW-out";
@@ -24980,11 +25061,16 @@
 /turf/open/floor/almayer/flooredge/east,
 /area/almayer/medical/containment)
 "bha" = (
+/obj/structure/closet,
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
-/turf/open/floor/almayer/emerald,
-/area/almayer/squads/charlie)
+/turf/open/floor/almayer/plate,
+/area/almayer/living/port_emb)
 "bhb" = (
 /turf/open/floor/almayer/sterile_green_side,
 /area/almayer/medical/containment)
@@ -25051,14 +25137,12 @@
 /turf/open/floor/almayer/plating_striped/south,
 /area/almayer/shipboard/port_point_defense)
 "bhk" = (
-/obj/structure/machinery/cryopod{
-	pixel_y = 6
-	},
+/obj/effect/landmark/start/marine/medic/charlie,
+/obj/effect/landmark/late_join/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 1
 	},
-/turf/open/floor/almayer/cargo,
+/turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/charlie)
 "bhl" = (
 /obj/structure/largecrate/random/barrel/true_random,
@@ -25172,18 +25256,13 @@
 /turf/open/floor/almayer/plate,
 /area/almayer/maint/hull/lower/l_m_p)
 "bhz" = (
-/obj/structure/machinery/cryopod/right{
-	layer = 3.1;
-	pixel_y = 13
-	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/landmark/late_join/charlie,
+/obj/effect/landmark/start/marine/engineer/charlie,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/cargo,
+/turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/charlie)
 "bhA" = (
 /turf/open/floor/almayer/test_floor4,
@@ -25214,12 +25293,14 @@
 	},
 /area/almayer/medical/containment/cell)
 "bhG" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/landmark/late_join/charlie,
+/obj/effect/landmark/start/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 1
 	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/charlie_delta_shared)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/charlie)
 "bhH" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "S"
@@ -25406,11 +25487,13 @@
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/middeck/medical)
 "bic" = (
+/obj/effect/landmark/late_join/charlie,
+/obj/effect/landmark/start/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
-/turf/open/floor/almayer/test_floor5,
-/area/almayer/engineering/lower/workshop/hangar)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/charlie)
 "bid" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/almayer/no_build/plate,
@@ -25763,10 +25846,11 @@
 /area/almayer/middeck/maintenance/sb)
 "biO" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	dir = 8;
+	pixel_x = 24
 	},
-/turf/open/floor/plating,
-/area/almayer/engineering/lower/workshop/hangar)
+/turf/open/floor/almayer/green/northeast,
+/area/almayer/hallways/lower/port_midship_hallway)
 "biP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/warning_stripes{
@@ -26259,13 +26343,11 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/maintenance/sb)
 "bjI" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
+/obj/structure/machinery/cm_vending/clothing/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 1
 	},
-/turf/open/floor/almayer/emeraldcorner/north,
+/turf/open/floor/almayer/plate,
 /area/almayer/squads/charlie)
 "bjJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -34716,13 +34798,15 @@
 /turf/open/floor/plating/plating_catwalk/no_build,
 /area/almayer/underdeck/hangar)
 "bBU" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
+/obj/structure/machinery/cm_vending/clothing/marine/charlie,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
 	},
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 8;
+	pixel_x = 24
 	},
-/turf/open/floor/almayer/emeraldcorner/east,
+/turf/open/floor/almayer/plate,
 /area/almayer/squads/charlie)
 "bBV" = (
 /obj/effect/decal/heavy_cable/cable_horizontal,
@@ -35832,7 +35916,7 @@
 "bEc" = (
 /obj/structure/machinery/computer/supply/asrs,
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/req)
@@ -36513,9 +36597,12 @@
 /turf/open/floor/almayer/test_floor5,
 /area/almayer/engineering/lower/workshop/hangar)
 "bFJ" = (
-/obj/docking_port/stationary/marine_dropship/almayer_hangar_2,
-/turf/open/floor/plating,
-/area/almayer/hallways/hangar)
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/port_midship_hallway)
 "bFK" = (
 /obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/almayer/plating_striped/northeast,
@@ -36567,7 +36654,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/engineering/lower/workshop/hangar)
 "bFR" = (
-/obj/docking_port/stationary/marine_dropship/almayer_hangar_1,
+/obj/docking_port/stationary/marine_dropship/multiz/almayer_hangar_1,
 /turf/open/floor/plating,
 /area/almayer/hallways/hangar)
 "bFS" = (
@@ -38329,15 +38416,12 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/shipboard/starboard_point_defense)
 "bKI" = (
-/obj/structure/machinery/cryopod/right{
-	pixel_y = 6
-	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/charlie)
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/port_midship_hallway)
 "bKJ" = (
 /obj/effect/decal/heavy_cable/cable_vertical,
 /turf/open/floor/plating/plating_catwalk,
@@ -38568,11 +38652,10 @@
 /area/almayer/shipboard/navigation)
 "bLn" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 1
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/charlie)
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/charlie_delta_shared)
 "bLo" = (
 /obj/structure/surface/table/almayer,
 /obj/item/tool/pen,
@@ -38595,13 +38678,9 @@
 /area/almayer/shipboard/navigation)
 "bLr" = (
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 1
 	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/emerald/west,
+/turf/open/floor/almayer/emerald,
 /area/almayer/squads/charlie)
 "bLs" = (
 /obj/structure/disposalpipe/segment{
@@ -38709,12 +38788,15 @@
 /turf/open/floor/almayer/silver/north,
 /area/almayer/command/cichallway)
 "bLF" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+/obj/structure/machinery/cryopod{
+	pixel_y = 6
 	},
-/turf/open/floor/almayer/cargo_arrow/north,
-/area/almayer/squads/charlie_delta_shared)
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/charlie)
 "bLG" = (
 /obj/structure/machinery/door_control{
 	id = "C_Sub";
@@ -42910,12 +42992,18 @@
 /turf/open/floor/almayer/orange/north,
 /area/almayer/engineering/upper_engineering/port)
 "bVg" = (
-/obj/effect/landmark/late_join/charlie,
-/obj/effect/landmark/start/marine/charlie,
-/obj/structure/prop/holidays/string_lights{
+/obj/structure/machinery/cryopod/right{
+	layer = 3.1;
 	pixel_y = 13
 	},
-/turf/open/floor/plating/plating_catwalk,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo,
 /area/almayer/squads/charlie)
 "bVh" = (
 /obj/structure/surface/table/almayer,
@@ -42963,16 +43051,12 @@
 /turf/open/floor/almayer/cargo_arrow,
 /area/almayer/squads/charlie)
 "bVo" = (
-/obj/structure/machinery/cryopod/right,
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 4;
+	pixel_x = -23
 	},
 /turf/open/floor/almayer/cargo,
-/area/almayer/squads/charlie)
+/area/almayer/squads/charlie_delta_shared)
 "bVp" = (
 /obj/structure/machinery/camera/autoname/almayer{
 	dir = 4;
@@ -43021,15 +43105,16 @@
 /turf/open/floor/almayer/plate,
 /area/almayer/engineering/upper_engineering)
 "bVu" = (
-/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad_prep{
-	req_one_access = list()
-	},
+/obj/structure/machinery/cryopod/right,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/almayer/cargo_arrow/north,
-/area/almayer/squads/charlie_delta_shared)
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/charlie)
 "bVv" = (
 /obj/structure/pipes/standard/simple/hidden/supply,
 /turf/open/floor/plating/plating_catwalk,
@@ -43476,39 +43561,36 @@
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/req)
 "bWM" = (
-/obj/structure/machinery/cm_vending/sorted/marine_food{
-	density = 0;
-	pixel_y = 16
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer/test_floor5,
+/area/almayer/engineering/lower/workshop/hangar)
+"bWN" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/almayer/engineering/lower/workshop/hangar)
+"bWO" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/plate,
+/turf/open/floor/almayer/emeraldcorner/north,
 /area/almayer/squads/charlie)
-"bWN" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer{
-	dir = 2
+"bWP" = (
+/obj/structure/machinery/cryopod/right{
+	pixel_y = 6
 	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/hallways/lower/port_midship_hallway)
-"bWO" = (
-/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad_prep{
-	req_one_access = list()
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/cargo_arrow,
-/area/almayer/squads/charlie_delta_shared)
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/charlie)
 "bWQ" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -43517,24 +43599,22 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/shipboard/brig/visitation)
 "bWR" = (
-/obj/effect/landmark/start/marine/tl/bravo,
-/obj/effect/landmark/late_join/bravo,
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	dir = 4;
+	pixel_x = -23
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/bravo)
+/turf/open/floor/prison/kitchen,
+/area/almayer/living/grunt_rnr)
 "bWS" = (
-/obj/structure/machinery/cryopod/right{
-	layer = 3.1;
+/obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 4;
+	pixel_x = -23
 	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/bravo)
+/turf/open/floor/almayer/emerald/west,
+/area/almayer/squads/charlie)
 "bWT" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
@@ -43547,36 +43627,24 @@
 /turf/open/floor/almayer/plate,
 /area/almayer/living/grunt_rnr)
 "bWU" = (
-/obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
-/obj/structure/sign/safety/airlock{
-	pixel_y = -25
-	},
-/obj/structure/sign/safety/hazard{
-	pixel_x = 15;
-	pixel_y = -25
-	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_umbilical)
+/turf/open/floor/almayer/cargo_arrow/north,
+/area/almayer/squads/charlie_delta_shared)
 "bWV" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/almayer/red/northeast,
 /area/almayer/lifeboat_pumps/north1)
 "bWW" = (
-/obj/structure/pipes/vents/scrubber{
-	dir = 1
-	},
+/obj/effect/landmark/late_join/charlie,
+/obj/effect/landmark/start/marine/charlie,
 /obj/structure/prop/holidays/string_lights{
-	dir = 1
+	pixel_y = 13
 	},
-/turf/open/floor/prison/kitchen,
-/area/almayer/living/grunt_rnr)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/charlie)
 "bWX" = (
 /obj/structure/sign/safety/hazard{
 	desc = "A sign that warns of a hazardous environment nearby";
@@ -44706,12 +44774,16 @@
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/middeck/medical)
 "bZa" = (
+/obj/structure/machinery/cryopod/right,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/almayer/cargo_arrow,
-/area/almayer/squads/charlie_delta_shared)
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/charlie)
 "bZb" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "N";
@@ -47315,6 +47387,13 @@
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
+/obj/structure/machinery/camera/autoname/almayer{
+	name = "ship-grade camera"
+	},
+/obj/structure/sign/safety/squad/spec/grenaider{
+	pixel_y = 31;
+	squad_color = "#5a2d5a"
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/charlie)
 "cdg" = (
@@ -47742,13 +47821,15 @@
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/maint/upper/u_m_s)
 "cea" = (
-/obj/effect/landmark/start/marine/bravo,
-/obj/effect/landmark/late_join/bravo,
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
+/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad_prep{
+	req_one_access = list()
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/bravo)
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo_arrow/north,
+/area/almayer/squads/charlie_delta_shared)
 "ceb" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 10
@@ -49490,6 +49571,13 @@
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
+/obj/structure/sign/poster{
+	pixel_y = 32
+	},
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#22478b";
+	pixel_y = 31
+	},
 /turf/open/floor/almayer/blue/east,
 /area/almayer/squads/delta)
 "chM" = (
@@ -49583,6 +49671,16 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
+	},
+/obj/structure/machinery/alarm/almayer{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/engi{
+	pixel_y = 31;
+	squad_color = "#5a2d5a"
 	},
 /turf/open/floor/almayer/emeraldcorner/east,
 /area/almayer/squads/charlie)
@@ -51186,13 +51284,19 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/delta)
 "clm" = (
-/obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
+/obj/structure/machinery/cm_vending/sorted/marine_food{
+	density = 0;
+	pixel_y = 16
+	},
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
 	},
 /turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_umbilical)
+/area/almayer/squads/charlie)
 "cln" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -52759,12 +52863,20 @@
 /turf/open/floor/almayer/red/north,
 /area/almayer/shipboard/brig/yard)
 "cov" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+/obj/structure/machinery/cm_vending/sorted/marine_food{
+	density = 0;
+	pixel_y = 16
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/bravo)
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/squads/charlie)
 "cow" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 6
@@ -53531,11 +53643,10 @@
 /area/almayer/hallways/upper/fore_hallway)
 "cqi" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	pixel_y = 13
 	},
-/turf/open/floor/almayer/orange/west,
-/area/almayer/squads/bravo)
+/turf/closed/wall/almayer,
+/area/almayer/living/grunt_rnr)
 "cqj" = (
 /obj/structure/largecrate/random/barrel/green,
 /turf/open/floor/almayer/plate,
@@ -54206,83 +54317,94 @@
 /turf/open/floor/almayer/red/west,
 /area/almayer/shipboard/starboard_missiles)
 "crR" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer{
+	dir = 2
+	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/almayer/orange/east,
-/area/almayer/squads/bravo)
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/hallways/lower/port_midship_hallway)
 "crS" = (
-/obj/structure/machinery/cryopod{
-	pixel_y = 6
+/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad_prep{
+	req_one_access = list()
 	},
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo_arrow,
+/area/almayer/squads/charlie_delta_shared)
+"crT" = (
+/obj/effect/landmark/start/marine/tl/bravo,
+/obj/effect/landmark/late_join/bravo,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/bravo)
+"crU" = (
+/obj/structure/machinery/cryopod/right{
+	layer = 3.1;
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/bravo)
-"crT" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "N";
-	pixel_y = 1
+"crV" = (
+/obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
+/obj/structure/sign/safety/airlock{
+	pixel_y = -25
 	},
+/obj/structure/sign/safety/hazard{
+	pixel_x = 15;
+	pixel_y = -25
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/port_umbilical)
+"crW" = (
+/obj/structure/pipes/vents/scrubber{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/prison/kitchen,
+/area/almayer/living/grunt_rnr)
+"crX" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo_arrow,
+/area/almayer/squads/charlie_delta_shared)
+"crY" = (
+/obj/effect/landmark/start/marine/bravo,
+/obj/effect/landmark/late_join/bravo,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/bravo)
+"crZ" = (
+/obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/plate,
-/area/almayer/maint/lower/constr)
-"crU" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/hangar)
-"crV" = (
-/obj/structure/machinery/cryopod/right{
-	pixel_y = 6
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/bravo)
-"crW" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/hangar)
-"crX" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/no_build,
-/area/almayer/stair_clone/lower/port_fore)
-"crY" = (
-/obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep,
-/obj/structure/machinery/light{
-	dir = 8
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer,
-/area/almayer/squads/charlie_delta_shared)
-"crZ" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/charlie_delta_shared)
+/area/almayer/hallways/lower/port_umbilical)
 "csa" = (
 /obj/structure/barricade/handrail{
 	dir = 4;
@@ -54297,41 +54419,138 @@
 /area/almayer/underdeck/hangar)
 "csb" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 4;
+	pixel_x = -23
 	},
-/turf/open/floor/almayer/cargo_arrow/north,
-/area/almayer/squads/bravo)
+/turf/open/floor/almayer/green/west,
+/area/almayer/living/grunt_rnr)
 "csc" = (
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 4;
+	pixel_x = -23
 	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/maint/lower/constr)
+/turf/open/floor/almayer/orange/west,
+/area/almayer/squads/bravo)
 "csd" = (
 /obj/structure/closet/firecloset,
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/maint/hull/lower/stern)
 "cse" = (
+/obj/structure/machinery/cryopod{
+	pixel_y = 6
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/bravo)
+"csf" = (
+/obj/effect/decal/warning_stripes{
+	icon_state = "N";
+	pixel_y = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/maint/lower/constr)
+"csg" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+"csh" = (
+/obj/structure/machinery/cryopod/right{
+	pixel_y = 6
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/bravo)
+"csi" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+"csj" = (
+/obj/structure/flora/pottedplant{
+	desc = "It is made of Fiberbush(tm). It contains asbestos.";
+	icon_state = "pottedplant_22";
+	name = "synthetic potted plant";
+	pixel_y = 8
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/red/northeast,
+/area/almayer/squads/alpha)
+"csk" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer/no_build,
+/area/almayer/stair_clone/lower/port_fore)
+"csl" = (
+/obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep,
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer,
+/area/almayer/squads/charlie_delta_shared)
+"csm" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/charlie_delta_shared)
+"csn" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo_arrow/north,
+/area/almayer/squads/bravo)
+"cso" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/maint/lower/constr)
+"csp" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/stair_clone/lower/port_fore)
-"csf" = (
+"csq" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/stair_clone/lower/port_fore)
-"csg" = (
+"csr" = (
 /obj/structure/machinery/cm_vending/clothing/marine/bravo,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/bravo)
-"csh" = (
+"css" = (
 /obj/structure/machinery/cm_vending/clothing/marine/bravo,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
@@ -54342,7 +54561,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/bravo)
-"csi" = (
+"cst" = (
 /obj/structure/machinery/cm_vending/sorted/marine_food{
 	density = 0;
 	pixel_y = 16
@@ -54357,19 +54576,20 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/bravo)
-"csj" = (
-/obj/structure/flora/pottedplant{
-	desc = "It is made of Fiberbush(tm). It contains asbestos.";
-	icon_state = "pottedplant_22";
-	name = "synthetic potted plant";
-	pixel_y = 8
+"csu" = (
+/obj/structure/machinery/cryopod{
+	pixel_y = 6
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
-/turf/open/floor/almayer/red/northeast,
-/area/almayer/squads/alpha)
-"csk" = (
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/bravo)
+"csv" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/start/marine/bravo,
 /obj/effect/landmark/late_join/bravo,
@@ -54378,7 +54598,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/bravo)
-"csl" = (
+"csw" = (
 /obj/structure/machinery/cryopod{
 	pixel_y = 6
 	},
@@ -54391,7 +54611,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/bravo)
-"csm" = (
+"csx" = (
 /obj/effect/landmark/start/marine/bravo,
 /obj/effect/landmark/late_join/bravo,
 /obj/structure/prop/holidays/string_lights{
@@ -54399,7 +54619,14 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/bravo)
-"csn" = (
+"csy" = (
+/obj/structure/pipes/standard/manifold/fourway/hidden/supply,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/shipboard/brig/visitation)
+"csz" = (
 /obj/structure/machinery/cryopod/right{
 	pixel_y = 6
 	},
@@ -54412,28 +54639,28 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/bravo)
-"cso" = (
+"csA" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/hangar)
-"csp" = (
+"csB" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/hangar)
-"csq" = (
+"csC" = (
 /obj/structure/closet/firecloset,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/hallways/hangar)
-"csr" = (
+"csD" = (
 /obj/structure/barricade/handrail{
 	dir = 1;
 	pixel_y = 6
@@ -54443,33 +54670,26 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/lower/port_fore_hallway)
-"css" = (
+"csE" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_midship_hallway)
-"csu" = (
+"csF" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_midship_hallway)
+"csG" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/port_midship_hallway)
-"csv" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_midship_hallway)
-"csw" = (
-/obj/structure/machinery/light,
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_midship_hallway)
-"csx" = (
+"csH" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "W"
 	},
@@ -54478,51 +54698,47 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"csy" = (
-/obj/structure/pipes/standard/manifold/fourway/hidden/supply,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/shipboard/brig/visitation)
-"csz" = (
+"csI" = (
+/turf/open/floor/almayer/red/west,
+/area/almayer/lifeboat_pumps/south1)
+"csJ" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/hangar)
-"csA" = (
+"csK" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/hangar)
-"csB" = (
+"csL" = (
 /obj/structure/machinery/light,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/hangar)
-"csC" = (
+"csM" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"csD" = (
+"csN" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_fore_hallway)
-"csE" = (
+"csO" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/flooredge/north,
 /area/almayer/hallways/lower/port_fore_hallway)
-"csF" = (
+"csP" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 9
 	},
@@ -54531,7 +54747,7 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_fore_hallway)
-"csG" = (
+"csQ" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 9
 	},
@@ -54540,7 +54756,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/port_fore_hallway)
-"csH" = (
+"csR" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 9
 	},
@@ -54549,10 +54765,7 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_midship_hallway)
-"csI" = (
-/turf/open/floor/almayer/red/west,
-/area/almayer/lifeboat_pumps/south1)
-"csJ" = (
+"csS" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 5
 	},
@@ -54561,13 +54774,13 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_midship_hallway)
-"csK" = (
+"csT" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_aft_hallway)
-"csM" = (
+"csU" = (
 /obj/structure/prop/holidays/wreath{
 	dir = 5;
 	pixel_y = 28
@@ -54577,63 +54790,13 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"csN" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_fore_hallway)
-"csO" = (
-/obj/structure/prop/holidays/wreath{
-	dir = 9;
-	pixel_y = 28
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_fore_hallway)
-"csP" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_fore_hallway)
-"csQ" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/hallways/lower/port_midship_hallway)
-"csR" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_midship_hallway)
-"csS" = (
-/obj/structure/prop/holidays/wreath{
-	dir = 9;
-	pixel_y = 28
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_aft_hallway)
-"csT" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_aft_hallway)
-"csU" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_aft_hallway)
 "csV" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_fore_hallway)
+"csW" = (
 /obj/structure/prop/holidays/wreath{
 	dir = 9;
 	pixel_y = 28
@@ -54641,40 +54804,20 @@
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/port_aft_hallway)
-"csW" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 10;
-	pixel_x = 24;
-	pixel_y = -22
-	},
 /turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_aft_hallway)
+/area/almayer/hallways/lower/port_fore_hallway)
 "csX" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer{
-	dir = 2
-	},
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	pixel_y = 13
 	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/living/briefing)
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/port_fore_hallway)
 "csY" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer{
-	dir = 2
-	},
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	pixel_y = 13
 	},
 /turf/open/floor/almayer/test_floor4,
-/area/almayer/living/briefing)
+/area/almayer/hallways/lower/port_midship_hallway)
 "csZ" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
@@ -54704,6 +54847,80 @@
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/almayer/squads/delta)
 "cta" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_midship_hallway)
+"ctb" = (
+/obj/structure/prop/holidays/wreath{
+	dir = 9;
+	pixel_y = 28
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_aft_hallway)
+"ctc" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_aft_hallway)
+"ctd" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/port_aft_hallway)
+"cte" = (
+/obj/structure/prop/holidays/wreath{
+	dir = 9;
+	pixel_y = 28
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/port_aft_hallway)
+"ctf" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 10;
+	pixel_x = 24;
+	pixel_y = -22
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_aft_hallway)
+"ctg" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer{
+	dir = 2
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/living/briefing)
+"cth" = (
+/obj/structure/largecrate/random/barrel/red,
+/turf/open/floor/almayer/plate,
+/area/almayer/maint/hull/upper/s_bow)
+"cti" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer{
+	dir = 2
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/living/briefing)
+"ctj" = (
 /obj/structure/machinery/light{
 	dir = 1
 	},
@@ -54712,32 +54929,32 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/port_midship_hallway)
-"ctb" = (
+"ctk" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/port_midship_hallway)
-"ctc" = (
+"ctl" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/green/north,
 /area/almayer/hallways/lower/port_midship_hallway)
-"ctd" = (
+"ctm" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/lower/port_aft_hallway)
-"cte" = (
+"ctn" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/flooredgesmooth2/north,
 /area/almayer/hallways/lower/port_aft_hallway)
-"ctf" = (
+"cto" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -54747,63 +54964,6 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/lower/port_aft_hallway)
-"ctg" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/medical/lower_medical_lobby)
-"cth" = (
-/obj/structure/largecrate/random/barrel/red,
-/turf/open/floor/almayer/plate,
-/area/almayer/maint/hull/upper/s_bow)
-"cti" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/redcorner/east,
-/area/almayer/living/briefing)
-"ctj" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/briefing)
-"ctk" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/briefing)
-"ctl" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/briefing)
-"ctm" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_aft_hallway)
-"cto" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/red/east,
-/area/almayer/living/briefing)
 "ctp" = (
 /obj/structure/prop/invuln/lattice_prop{
 	icon_state = "lattice12";
@@ -54813,40 +54973,41 @@
 /area/almayer/maint/hull/lower/l_a_s)
 "ctq" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 1
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/briefing)
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/medical/lower_medical_lobby)
 "ctr" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/medical/lower_medical_lobby)
+/turf/open/floor/almayer/redcorner/east,
+/area/almayer/living/briefing)
 "cts" = (
 /obj/structure/pipes/standard/simple/hidden/supply,
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south1)
 "ctt" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 1
 	},
-/turf/open/floor/almayer/sterile_green_side/east,
-/area/almayer/medical/lower_medical_medbay)
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/living/briefing)
 "ctu" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 1
 	},
-/turf/open/floor/almayer/redcorner,
+/turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
 "ctv" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
@@ -54885,11 +55046,63 @@
 /area/almayer/engineering/upper_engineering/port)
 "cty" = (
 /obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_aft_hallway)
+"ctz" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/red/east,
+/area/almayer/living/briefing)
+"ctA" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/living/briefing)
+"ctB" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/medical/lower_medical_lobby)
+"ctC" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/sterile_green_side/east,
+/area/almayer/medical/lower_medical_medbay)
+"ctD" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/redcorner,
+/area/almayer/living/briefing)
+"ctE" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/living/briefing)
+"ctF" = (
+/obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plating_striped/west,
 /area/almayer/squads/req)
-"ctz" = (
+"ctG" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
@@ -54899,21 +55112,21 @@
 	},
 /turf/open/floor/almayer/plating_striped/east,
 /area/almayer/squads/req)
-"ctA" = (
+"ctH" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/cargo_arrow,
 /area/almayer/hallways/lower/vehiclehangar)
-"ctB" = (
+"ctI" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"ctC" = (
+"ctJ" = (
 /obj/structure/machinery/cryopod/right{
 	pixel_y = 6
 	},
@@ -54922,7 +55135,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/medical/lower_medical_medbay)
-"ctD" = (
+"ctK" = (
 /obj/structure/machinery/cryopod/right{
 	pixel_y = 6
 	},
@@ -54935,13 +55148,13 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/medical/lower_medical_medbay)
-"ctE" = (
+"ctL" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/living/briefing)
-"ctF" = (
+"ctM" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
@@ -54951,14 +55164,14 @@
 	},
 /turf/closed/wall/almayer,
 /area/almayer/hallways/hangar)
-"ctG" = (
+"ctN" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/sterile_green,
 /area/almayer/medical/lower_medical_lobby)
-"ctH" = (
+"ctO" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	layer = 1.9
 	},
@@ -54970,63 +55183,12 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/medical/lower_medical_medbay)
-"ctI" = (
+"ctP" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/sterile_green_side,
 /area/almayer/medical/lower_medical_medbay)
-"ctJ" = (
-/obj/effect/landmark/start/doctor,
-/obj/effect/landmark/late_join/doctor,
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/medical/lower_medical_medbay)
-"ctK" = (
-/obj/structure/disposalpipe/segment,
-/obj/structure/largecrate/random/barrel/blue,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/hangar)
-"ctL" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer,
-/area/almayer/living/briefing)
-"ctM" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/living/briefing)
-"ctN" = (
-/obj/structure/machinery/computer/supply/asrs,
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/squads/req)
-"ctO" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plating/northeast,
-/area/almayer/squads/req)
-"ctP" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/port_aft_hallway)
 "ctQ" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "S";
@@ -55039,10 +55201,60 @@
 /turf/open/floor/almayer/silver,
 /area/almayer/hallways/lower/repair_bay)
 "ctR" = (
+/obj/effect/landmark/start/doctor,
+/obj/effect/landmark/late_join/doctor,
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/medical/lower_medical_medbay)
+"ctS" = (
+/obj/structure/disposalpipe/segment,
+/obj/structure/largecrate/random/barrel/blue,
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+"ctT" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer{
+	dir = 2
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/shipboard/brig/general_equipment)
+"ctU" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer,
+/area/almayer/living/briefing)
+"ctV" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/living/briefing)
+"ctW" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer/plating/northeast,
+/area/almayer/squads/req)
+"ctX" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_aft_hallway)
+"ctY" = (
 /obj/structure/flora/tree/pine/xmas,
 /turf/open/floor/almayer/sterile_green,
 /area/almayer/medical/lower_medical_lobby)
-"ctS" = (
+"ctZ" = (
 /obj/structure/machinery/cryopod{
 	pixel_y = 6
 	},
@@ -55055,13 +55267,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/medical/lower_medical_medbay)
-"ctT" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer{
-	dir = 2
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/shipboard/brig/general_equipment)
-"ctU" = (
+"cua" = (
 /obj/structure/machinery/cryopod/right{
 	pixel_y = 6
 	},
@@ -55074,25 +55280,25 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/medical/lower_medical_medbay)
-"ctV" = (
+"cub" = (
 /obj/structure/flora/tree/pine/xmas,
 /turf/open/floor/almayer,
 /area/almayer/living/briefing)
-"ctW" = (
+"cuc" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/starboard_aft_hallway)
-"ctX" = (
+"cud" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/starboard_aft_hallway)
-"ctY" = (
+"cue" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	layer = 1.9
 	},
@@ -55110,7 +55316,7 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/medical/lower_medical_medbay)
-"ctZ" = (
+"cuf" = (
 /obj/structure/ladder/multiz,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
@@ -55121,14 +55327,14 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/vehiclehangar)
-"cua" = (
+"cug" = (
 /obj/structure/pipes/standard/manifold/hidden/supply,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/hallways/hangar)
-"cub" = (
+"cuh" = (
 /obj/structure/medical_supply_link,
 /obj/structure/machinery/cm_vending/sorted/medical/marinemed,
 /obj/structure/machinery/light{
@@ -55143,14 +55349,21 @@
 	},
 /turf/open/floor/almayer/sterile_green,
 /area/almayer/medical/lower_medical_lobby)
-"cuc" = (
+"cui" = (
 /obj/structure/barricade/handrail/medical,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/sterile_green,
 /area/almayer/medical/lower_medical_lobby)
-"cud" = (
+"cuj" = (
+/obj/structure/machinery/computer/supply/asrs,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/squads/req)
+"cuk" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 1
 	},
@@ -55161,7 +55374,7 @@
 	},
 /turf/open/floor/almayer/plating_striped/west,
 /area/almayer/squads/req)
-"cue" = (
+"cul" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	layer = 1.9
 	},
@@ -55173,20 +55386,20 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/medical/lower_medical_medbay)
-"cuf" = (
+"cum" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/sterile_green_side/north,
 /area/almayer/medical/lower_medical_medbay)
-"cug" = (
+"cun" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty3,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/sterile_green,
 /area/almayer/medical/lower_medical_medbay)
-"cuh" = (
+"cuo" = (
 /obj/structure/prop/holidays/wreath{
 	dir = 5;
 	pixel_y = 28
@@ -55196,58 +55409,6 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/hangar)
-"cui" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/hangar)
-"cuj" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/closed/wall/almayer/white,
-/area/almayer/medical/lower_medical_medbay)
-"cuk" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer,
-/area/almayer/squads/req)
-"cul" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/orange/east,
-/area/almayer/hallways/lower/starboard_aft_hallway)
-"cum" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/pilotbunks)
-"cun" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/medical/lower_medical_lobby)
-"cuo" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "E";
-	pixel_x = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/briefing)
 "cup" = (
 /obj/structure/machinery/firealarm{
 	pixel_y = 28
@@ -55258,6 +55419,16 @@
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
+/obj/structure/machinery/firealarm{
+	pixel_y = 28
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = 31;
+	squad_color = "#22478b"
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/delta)
 "cuq" = (
@@ -55267,57 +55438,53 @@
 /area/almayer/command/corporateliaison)
 "cur" = (
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+"cus" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/closed/wall/almayer/white,
+/area/almayer/medical/lower_medical_medbay)
+"cut" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/req)
-"cus" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/req)
-"cut" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/briefing)
 "cuu" = (
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 8;
+	pixel_x = 24
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/medical/lower_medical_lobby)
+/turf/open/floor/almayer/orange/east,
+/area/almayer/hallways/lower/starboard_aft_hallway)
 "cuv" = (
-/obj/structure/machinery/light{
-	dir = 4
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/living/pilotbunks)
+"cuw" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
 	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/medical/lower_medical_lobby)
-"cuw" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/redcorner/west,
-/area/almayer/living/briefing)
 "cux" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+/obj/effect/decal/warning_stripes{
+	icon_state = "E";
+	pixel_x = 1
 	},
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
@@ -55336,12 +55503,71 @@
 	dir = 8;
 	pixel_x = 24
 	},
+/turf/open/floor/almayer,
+/area/almayer/squads/req)
+"cuA" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/req)
+"cuB" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
-"cuA" = (
+"cuC" = (
+/turf/closed/wall/almayer/outer,
+/area/almayer/engineering/upper_engineering/starboard)
+"cuD" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/medical/lower_medical_lobby)
+"cuE" = (
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/medical/lower_medical_lobby)
+"cuF" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/redcorner/west,
+/area/almayer/living/briefing)
+"cuG" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/living/briefing)
+"cuH" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/living/briefing)
+"cuI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -55349,28 +55575,25 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/living/pilotbunks)
-"cuB" = (
+"cuJ" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cuC" = (
-/turf/closed/wall/almayer/outer,
-/area/almayer/engineering/upper_engineering/starboard)
-"cuD" = (
+"cuK" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/green,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cuE" = (
+"cuL" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cuF" = (
+"cuM" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -55380,62 +55603,6 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/lower/starboard_aft_hallway)
-"cuG" = (
-/obj/structure/largecrate/random/secure,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/hangar)
-"cuH" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/starboard_fore_hallway)
-"cuI" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/starboard_fore_hallway)
-"cuJ" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/starboard_aft_hallway)
-"cuK" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "W"
-	},
-/obj/structure/prop/holidays/wreath{
-	dir = 5;
-	pixel_y = 28
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/hangar)
-"cuL" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/hangar)
-"cuM" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "N";
-	pixel_y = 1
-	},
-/obj/structure/pipes/standard/simple/hidden/supply,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/hangar)
 "cuN" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "W"
@@ -55450,6 +55617,58 @@
 /turf/open/floor/almayer/red/west,
 /area/almayer/hallways/upper/starboard)
 "cuO" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/starboard_fore_hallway)
+"cuP" = (
+/obj/structure/machinery/door/airlock/almayer/maint,
+/turf/open/floor/almayer/no_build/plate,
+/area/almayer/underdeck/hangar)
+"cuQ" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/starboard_fore_hallway)
+"cuR" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/starboard_aft_hallway)
+"cuS" = (
+/obj/effect/decal/warning_stripes{
+	icon_state = "W"
+	},
+/obj/structure/prop/holidays/wreath{
+	dir = 5;
+	pixel_y = 28
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/hangar)
+"cuT" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/hangar)
+"cuU" = (
+/obj/effect/decal/warning_stripes{
+	icon_state = "N";
+	pixel_y = 1
+	},
+/obj/structure/pipes/standard/simple/hidden/supply,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/hangar)
+"cuV" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "NW-out";
 	pixel_y = 1
@@ -55463,11 +55682,14 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"cuP" = (
-/obj/structure/machinery/door/airlock/almayer/maint,
-/turf/open/floor/almayer/no_build/plate,
-/area/almayer/underdeck/hangar)
-"cuQ" = (
+"cuW" = (
+/obj/structure/largecrate/random/secure,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/hangar)
+"cuX" = (
 /obj/structure/prop/holidays/wreath{
 	dir = 9;
 	pixel_y = 28
@@ -55477,14 +55699,17 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"cuR" = (
-/obj/structure/largecrate/random/barrel/white,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+"cuY" = (
+/obj/structure/machinery/door/airlock/multi_tile/almayer/marine/shared/alpha_bravo{
+	dir = 2;
+	req_one_access = list(15,19)
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/hangar)
-"cuS" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/squads/alpha)
+"cuZ" = (
 /obj/structure/machinery/light{
 	dir = 1
 	},
@@ -55497,7 +55722,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"cuT" = (
+"cva" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "W"
 	},
@@ -55506,56 +55731,6 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/hangar)
-"cuU" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/hallways/lower/starboard_fore_hallway)
-"cuV" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/starboard_fore_hallway)
-"cuW" = (
-/obj/structure/prop/holidays/wreath{
-	dir = 9;
-	pixel_y = 28
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/starboard_fore_hallway)
-"cuX" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/starboard_fore_hallway)
-"cuY" = (
-/obj/structure/machinery/door/airlock/multi_tile/almayer/marine/shared/alpha_bravo{
-	dir = 2;
-	req_one_access = list(15,19)
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/squads/alpha)
-"cuZ" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/hallways/lower/starboard_midship_hallway)
-"cva" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/hallways/lower/starboard_midship_hallway)
 "cvb" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/pipes/standard/simple/hidden/supply{
@@ -55568,38 +55743,33 @@
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/req)
 "cvc" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/hallways/lower/starboard_fore_hallway)
+"cvd" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/starboard_fore_hallway)
+"cve" = (
 /obj/structure/prop/holidays/wreath{
-	dir = 10;
+	dir = 9;
 	pixel_y = 28
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer,
-/area/almayer/hallways/lower/starboard_midship_hallway)
-"cvd" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/starboard_midship_hallway)
-"cve" = (
-/obj/structure/prop/holidays/wreath{
-	dir = 5;
-	pixel_y = 28
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/hallways/lower/starboard_midship_hallway)
+/area/almayer/hallways/lower/starboard_fore_hallway)
 "cvf" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/hallways/lower/starboard_aft_hallway)
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/starboard_fore_hallway)
 "cvg" = (
 /obj/structure/machinery/cm_vending/sorted/medical/wall_med{
 	pixel_y = 25
@@ -55613,15 +55783,60 @@
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/hallways/lower/starboard_midship_hallway)
+"cvi" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/starboard_midship_hallway)
+"cvj" = (
+/obj/structure/prop/holidays/wreath{
+	dir = 10;
+	pixel_y = 28
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/starboard_midship_hallway)
+"cvk" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/starboard_midship_hallway)
+"cvl" = (
+/obj/structure/prop/holidays/wreath{
+	dir = 5;
+	pixel_y = 28
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/lower/starboard_midship_hallway)
+"cvm" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/hallways/lower/starboard_aft_hallway)
+"cvn" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/starboard_aft_hallway)
-"cvi" = (
+"cvo" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_aft_hallway)
-"cvj" = (
+"cvp" = (
 /obj/structure/prop/holidays/wreath{
 	dir = 5;
 	pixel_y = 28
@@ -55631,7 +55846,7 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/starboard_aft_hallway)
-"cvk" = (
+"cvq" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -55641,32 +55856,32 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/lower/starboard_umbilical)
-"cvl" = (
+"cvr" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cvm" = (
+"cvs" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/living/gym)
-"cvn" = (
+"cvt" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/stair_clone/lower/starboard_fore)
-"cvo" = (
+"cvu" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/stair_clone/lower/starboard_fore)
-"cvp" = (
+"cvv" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
@@ -55680,7 +55895,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
-"cvq" = (
+"cvw" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -55690,14 +55905,21 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cvr" = (
+"cvx" = (
+/turf/closed/wall/almayer,
+/area/almayer/maint/lower/cryo_cells)
+"cvy" = (
 /obj/structure/machinery/cm_vending/clothing/marine/delta,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/delta)
-"cvs" = (
+"cvz" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/almayer/no_build/plate,
+/area/almayer/underdeck/hangar)
+"cvA" = (
 /obj/structure/machinery/cm_vending/clothing/marine/delta,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
@@ -55708,14 +55930,14 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/delta)
-"cvt" = (
+"cvB" = (
 /obj/structure/machinery/cm_vending/sorted/marine_food,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/delta)
-"cvu" = (
+"cvC" = (
 /obj/structure/machinery/cm_vending/sorted/marine_food,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
@@ -55726,7 +55948,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/delta)
-"cvv" = (
+"cvD" = (
 /obj/effect/landmark/late_join/delta,
 /obj/effect/landmark/start/marine/delta,
 /obj/structure/prop/holidays/string_lights{
@@ -55734,7 +55956,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/delta)
-"cvw" = (
+"cvE" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/late_join/delta,
 /obj/effect/landmark/start/marine/delta,
@@ -55743,10 +55965,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/delta)
-"cvx" = (
-/turf/closed/wall/almayer,
-/area/almayer/maint/lower/cryo_cells)
-"cvy" = (
+"cvF" = (
 /obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
 /obj/effect/decal/warning_stripes{
 	icon_state = "S"
@@ -55757,75 +55976,17 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_umbilical)
-"cvz" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/almayer/no_build/plate,
-/area/almayer/underdeck/hangar)
-"cvA" = (
+"cvG" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/alpha_bravo_shared)
-"cvB" = (
+"cvH" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/blue,
-/area/almayer/squads/delta)
-"cvC" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/no_build,
-/area/almayer/stair_clone/lower/starboard_fore)
-"cvD" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/alpha_bravo_shared)
-"cvE" = (
-/obj/structure/machinery/cryopod/right{
-	pixel_y = 6
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/delta)
-"cvF" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/bluecorner/north,
-/area/almayer/squads/delta)
-"cvG" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/bluecorner/east,
-/area/almayer/squads/delta)
-"cvH" = (
-/obj/structure/machinery/cryopod{
-	pixel_y = 6
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
 "cvI" = (
 /obj/effect/decal/warning_stripes{
@@ -55838,6 +55999,51 @@
 /turf/open/floor/almayer/red/east,
 /area/almayer/hallways/upper/port)
 "cvJ" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/no_build,
+/area/almayer/stair_clone/lower/starboard_fore)
+"cvK" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/alpha_bravo_shared)
+"cvL" = (
+/obj/structure/machinery/cryopod/right{
+	pixel_y = 6
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/delta)
+"cvM" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/bluecorner/north,
+/area/almayer/squads/delta)
+"cvN" = (
+/obj/structure/machinery/cryopod{
+	pixel_y = 6
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/squads/delta)
+"cvO" = (
 /obj/structure/machinery/cryopod/right{
 	pixel_y = 6
 	},
@@ -55847,7 +56053,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
-"cvK" = (
+"cvP" = (
 /obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -55855,7 +56061,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_umbilical)
-"cvL" = (
+"cvQ" = (
 /obj/structure/machinery/suit_storage_unit/compression_suit/uscm,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
@@ -55863,14 +56069,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_umbilical)
-"cvM" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/delta)
-"cvN" = (
+"cvR" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
@@ -55880,14 +56079,14 @@
 	},
 /turf/open/floor/almayer/blue/west,
 /area/almayer/squads/delta)
-"cvO" = (
+"cvS" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/living/gym)
-"cvP" = (
+"cvT" = (
 /obj/structure/machinery/cryopod{
 	pixel_y = 6
 	},
@@ -55900,7 +56099,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
-"cvQ" = (
+"cvU" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/late_join/delta,
 /obj/effect/landmark/start/marine/delta,
@@ -55909,7 +56108,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/delta)
-"cvR" = (
+"cvV" = (
 /obj/structure/machinery/cm_vending/sorted/cargo_guns/squad_prep{
 	req_one_access = list()
 	},
@@ -55919,7 +56118,7 @@
 	},
 /turf/open/floor/almayer/cargo_arrow/north,
 /area/almayer/squads/alpha_bravo_shared)
-"cvS" = (
+"cvW" = (
 /obj/structure/machinery/cryopod{
 	pixel_y = 6
 	},
@@ -55935,7 +56134,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
-"cvT" = (
+"cvX" = (
 /obj/effect/landmark/late_join/delta,
 /obj/effect/landmark/start/marine/tl/delta,
 /obj/structure/prop/holidays/string_lights{
@@ -55943,7 +56142,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/delta)
-"cvU" = (
+"cvY" = (
 /obj/structure/machinery/cryopod/right,
 /obj/structure/machinery/light{
 	dir = 4
@@ -55957,7 +56156,13 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
-"cvV" = (
+"cvZ" = (
+/obj/structure/stairs/perspective{
+	layer = 3.5
+	},
+/turf/open/floor/almayer,
+/area/almayer/command/cic)
+"cwa" = (
 /obj/structure/machinery/cryopod,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -55968,7 +56173,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
-"cvW" = (
+"cwb" = (
 /obj/structure/machinery/cryopod/right,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
@@ -55979,7 +56184,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/delta)
-"cvX" = (
+"cwc" = (
 /obj/structure/machinery/cm_vending/sorted/cargo_guns/squad_prep{
 	req_one_access = list()
 	},
@@ -55989,20 +56194,14 @@
 	},
 /turf/open/floor/almayer/cargo_arrow,
 /area/almayer/squads/alpha_bravo_shared)
-"cvY" = (
+"cwd" = (
 /obj/structure/machinery/cm_vending/sorted/marine_food,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/alpha)
-"cvZ" = (
-/obj/structure/stairs/perspective{
-	layer = 3.5
-	},
-/turf/open/floor/almayer,
-/area/almayer/command/cic)
-"cwa" = (
+"cwe" = (
 /obj/structure/machinery/cm_vending/sorted/marine_food,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
@@ -56013,20 +56212,20 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/alpha)
-"cwb" = (
+"cwf" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/red,
 /area/almayer/squads/alpha)
-"cwc" = (
+"cwg" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/red,
 /area/almayer/squads/alpha)
-"cwd" = (
+"cwh" = (
 /obj/effect/landmark/start/marine/alpha,
 /obj/effect/landmark/late_join/alpha,
 /obj/structure/prop/holidays/string_lights{
@@ -56034,41 +56233,34 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/alpha)
-"cwe" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/alpha)
-"cwf" = (
+"cwi" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/red/west,
 /area/almayer/squads/alpha)
-"cwg" = (
+"cwj" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/red/north,
 /area/almayer/squads/alpha)
-"cwh" = (
+"cwk" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cwi" = (
+"cwl" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cwj" = (
+"cwm" = (
 /obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep,
 /obj/structure/machinery/light{
 	dir = 8
@@ -56082,34 +56274,12 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/alpha_bravo_shared)
-"cwk" = (
+"cwn" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/squads/alpha_bravo_shared)
-"cwl" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/cargo_arrow/north,
-/area/almayer/squads/alpha)
-"cwm" = (
-/obj/effect/landmark/start/marine/alpha,
-/obj/effect/landmark/late_join/alpha,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/squads/alpha)
-"cwn" = (
-/obj/structure/machinery/cm_vending/clothing/marine/alpha,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/squads/alpha)
 "cwo" = (
 /obj/structure/largecrate/random/mini/chest{
 	pixel_x = 4
@@ -56121,6 +56291,28 @@
 /turf/open/floor/almayer,
 /area/almayer/squads/req)
 "cwp" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/cargo_arrow/north,
+/area/almayer/squads/alpha)
+"cwq" = (
+/obj/effect/landmark/start/marine/alpha,
+/obj/effect/landmark/late_join/alpha,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/squads/alpha)
+"cwr" = (
+/obj/structure/machinery/cm_vending/clothing/marine/alpha,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/squads/alpha)
+"cws" = (
 /obj/structure/machinery/cm_vending/clothing/marine/alpha,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
@@ -56131,13 +56323,19 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/squads/alpha)
-"cwq" = (
+"cwt" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/green/southeast,
 /area/almayer/hallways/lower/starboard_midship_hallway)
-"cwr" = (
+"cwu" = (
+/obj/structure/cargo_container/uscm/mid{
+	layer = 3.1
+	},
+/turf/open/floor/almayer/plating_striped/south,
+/area/almayer/underdeck/req)
+"cwv" = (
 /obj/effect/landmark/start/marine/medic/alpha,
 /obj/effect/landmark/late_join/alpha,
 /obj/structure/prop/holidays/string_lights{
@@ -56145,7 +56343,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/alpha)
-"cws" = (
+"cww" = (
 /obj/effect/landmark/start/marine/engineer/alpha,
 /obj/effect/landmark/late_join/alpha,
 /obj/structure/prop/holidays/string_lights{
@@ -56153,7 +56351,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/alpha)
-"cwt" = (
+"cwx" = (
 /obj/effect/landmark/start/marine/alpha,
 /obj/effect/landmark/late_join/alpha,
 /obj/effect/decal/cleanable/dirt,
@@ -56162,13 +56360,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/squads/alpha)
-"cwu" = (
-/obj/structure/cargo_container/uscm/mid{
-	layer = 3.1
-	},
-/turf/open/floor/almayer/plating_striped/south,
-/area/almayer/underdeck/req)
-"cwv" = (
+"cwy" = (
 /obj/structure/stairs/multiz/up{
 	dir = 1
 	},
@@ -56178,7 +56370,7 @@
 	},
 /turf/open/floor/plating/almayer/no_build,
 /area/almayer/stair_clone/lower/starboard_aft)
-"cww" = (
+"cwz" = (
 /obj/structure/stairs/multiz/up{
 	dir = 1
 	},
@@ -56188,14 +56380,14 @@
 	},
 /turf/open/floor/plating/almayer/no_build,
 /area/almayer/stair_clone/lower/starboard_aft)
-"cwx" = (
+"cwA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/stair_clone/upper/port_aft)
-"cwy" = (
+"cwB" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
@@ -56205,46 +56397,46 @@
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/stair_clone/upper/port_aft)
-"cwz" = (
+"cwC" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/plating/plating_catwalk/no_build,
 /area/almayer/stair_clone/upper/port_aft)
-"cwA" = (
+"cwD" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/no_build/plate,
 /area/almayer/stair_clone/upper/port_aft)
-"cwB" = (
-/obj/structure/stairs/multiz/down,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/stair_clone/lower/port_aft)
-"cwC" = (
-/obj/structure/stairs/multiz/down,
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/stair_clone/lower/port_aft)
-"cwD" = (
-/obj/structure/stairs{
-	dir = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/stair_clone/upper/port_aft)
 "cwE" = (
+/obj/structure/stairs/multiz/down,
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/stair_clone/lower/port_aft)
+"cwF" = (
+/obj/structure/stairs/multiz/down,
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/stair_clone/lower/port_aft)
+"cwG" = (
+/obj/structure/stairs{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/stair_clone/upper/port_aft)
+"cwH" = (
 /obj/structure/stairs{
 	dir = 1
 	},
@@ -56254,7 +56446,7 @@
 	},
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/stair_clone/upper/port_aft)
-"cwF" = (
+"cwI" = (
 /obj/structure/stairs/multiz/up{
 	dir = 1
 	},
@@ -56264,7 +56456,7 @@
 	},
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/stair_clone/upper/port_aft)
-"cwG" = (
+"cwJ" = (
 /obj/structure/platform/metal/almayer_smooth/west,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
@@ -56276,20 +56468,20 @@
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/stair_clone/upper/port_fore)
-"cwH" = (
+"cwK" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/stair_clone/upper/port_fore)
-"cwI" = (
+"cwL" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/no_build/test_floor4,
 /area/almayer/medical/containment)
-"cwJ" = (
+"cwM" = (
 /obj/structure/closet/l3closet/scientist,
 /obj/structure/machinery/door/window/westright{
 	dir = 4;
@@ -56301,7 +56493,7 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/medical/containment)
-"cwK" = (
+"cwN" = (
 /obj/structure/closet/l3closet/scientist,
 /obj/structure/machinery/door/window/westright{
 	dir = 4;
@@ -56316,62 +56508,34 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/medical/containment)
-"cwL" = (
+"cwO" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/sterile_green_side/north,
 /area/almayer/medical/containment)
-"cwM" = (
-/obj/structure/stairs/multiz/up,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/maint/hull/lower/stairs)
-"cwN" = (
-/obj/structure/stairs/multiz/up,
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/maint/hull/lower/stairs)
-"cwO" = (
-/obj/structure/stairs,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/maint/hull/lower/stairs)
 "cwP" = (
-/obj/structure/stairs,
+/obj/structure/stairs/multiz/up,
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 4;
+	pixel_x = -23
 	},
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/maint/hull/lower/stairs)
 "cwQ" = (
-/obj/structure/stairs/multiz/down{
-	dir = 1
-	},
+/obj/structure/stairs/multiz/up,
 /obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
+	dir = 8;
+	pixel_x = 24
 	},
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/maint/hull/lower/stairs)
 "cwR" = (
-/obj/structure/stairs/multiz/down{
-	dir = 1
-	},
+/obj/structure/stairs,
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 4;
+	pixel_x = -23
 	},
 /turf/open/floor/almayer/no_build/plating,
 /area/almayer/maint/hull/lower/stairs)
@@ -56380,31 +56544,39 @@
 /turf/open/floor/almayer/aicore/no_build,
 /area/almayer/command/airoom)
 "cwT" = (
+/obj/structure/stairs,
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/maint/hull/lower/stairs)
+"cwU" = (
+/obj/structure/stairs/multiz/down{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/maint/hull/lower/stairs)
+"cwV" = (
+/obj/structure/stairs/multiz/down{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/maint/hull/lower/stairs)
+"cwW" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/no_build/plate,
-/area/almayer/maint/hull/lower/stairs)
-"cwU" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/maint/hull/lower/stairs)
-"cwV" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/no_build,
-/area/almayer/maint/hull/lower/stairs)
-"cwW" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/no_build,
 /area/almayer/maint/hull/lower/stairs)
 "cwX" = (
 /obj/effect/decal/warning_stripes{
@@ -56417,6 +56589,26 @@
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
 "cwY" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/maint/hull/lower/stairs)
+"cwZ" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/no_build,
+/area/almayer/maint/hull/lower/stairs)
+"cxa" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/no_build,
+/area/almayer/maint/hull/lower/stairs)
+"cxb" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
@@ -56427,33 +56619,6 @@
 	},
 /turf/open/floor/almayer/no_build,
 /area/almayer/maint/hull/lower/stairs)
-"cwZ" = (
-/obj/structure/stairs/multiz/down{
-	dir = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/plating/almayer/no_build,
-/area/almayer/stair_clone/upper/port_aft)
-"cxa" = (
-/obj/structure/stairs/multiz/down{
-	dir = 1
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/plating/almayer/no_build,
-/area/almayer/stair_clone/upper/port_aft)
-"cxb" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/mono,
-/area/almayer/lifeboat_pumps/south2)
 "cxc" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "S";
@@ -56462,13 +56627,40 @@
 /turf/open/floor/almayer/aicore/glowing/no_build,
 /area/almayer/command/airoom)
 "cxd" = (
+/obj/structure/stairs/multiz/down{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/plating/almayer/no_build,
+/area/almayer/stair_clone/upper/port_aft)
+"cxe" = (
+/obj/structure/stairs/multiz/down{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/plating/almayer/no_build,
+/area/almayer/stair_clone/upper/port_aft)
+"cxf" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/open/floor/almayer/mono,
+/area/almayer/lifeboat_pumps/south2)
+"cxg" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south2)
-"cxe" = (
+"cxh" = (
 /obj/structure/reagent_dispensers/tank/fuel,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -56476,7 +56668,7 @@
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/south1)
-"cxf" = (
+"cxi" = (
 /obj/structure/reagent_dispensers/tank/water,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -56484,7 +56676,7 @@
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/south1)
-"cxg" = (
+"cxj" = (
 /obj/structure/surface/rack,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -56492,43 +56684,43 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south1)
-"cxh" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/red/northeast,
-/area/almayer/lifeboat_pumps/south1)
-"cxi" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/lifeboat_pumps/south1)
-"cxj" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/red/northwest,
-/area/almayer/lifeboat_pumps/south1)
 "cxk" = (
 /obj/structure/machinery/light,
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south1)
 "cxl" = (
 /obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/red/northeast,
+/area/almayer/lifeboat_pumps/south1)
+"cxm" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/lifeboat_pumps/south1)
+"cxn" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/red/northwest,
+/area/almayer/lifeboat_pumps/south1)
+"cxo" = (
+/obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south1)
-"cxm" = (
+"cxp" = (
 /obj/structure/closet/emcloset,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/lifeboat_pumps/south1)
-"cxn" = (
+"cxq" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -56538,32 +56730,32 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/upper/fore_hallway)
-"cxo" = (
+"cxr" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/green/west,
 /area/almayer/hallways/upper/fore_hallway)
-"cxp" = (
+"cxs" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/south2)
-"cxq" = (
+"cxt" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/upper/fore_hallway)
-"cxr" = (
+"cxu" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northeast,
 /area/almayer/lifeboat_pumps/south2)
-"cxs" = (
+"cxv" = (
 /obj/structure/surface/table/almayer,
 /obj/structure/flora/pottedplant{
 	icon_state = "pottedplant_22";
@@ -56575,13 +56767,13 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south1)
-"cxt" = (
+"cxw" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/hallways/upper/fore_hallway)
-"cxu" = (
+"cxx" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
@@ -56591,13 +56783,13 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south2)
-"cxv" = (
+"cxy" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/south2)
-"cxw" = (
+"cxz" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -56607,14 +56799,18 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/lifeboat_pumps/south1)
-"cxx" = (
+"cxA" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/south2)
-"cxy" = (
+"cxB" = (
+/obj/structure/platform/metal/almayer/west,
+/turf/open/floor/almayer/red/west,
+/area/almayer/lifeboat_pumps/south2)
+"cxC" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
@@ -56624,13 +56820,13 @@
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/south2)
-"cxz" = (
+"cxD" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/green/north,
 /area/almayer/hallways/upper/fore_hallway)
-"cxA" = (
+"cxE" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -56640,11 +56836,14 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/upper/midship_hallway)
-"cxB" = (
-/obj/structure/platform/metal/almayer/west,
-/turf/open/floor/almayer/red/west,
-/area/almayer/lifeboat_pumps/south2)
-"cxC" = (
+"cxF" = (
+/obj/structure/barricade/handrail{
+	dir = 8
+	},
+/obj/structure/barricade/handrail,
+/turf/open/floor/almayer/test_floor5,
+/area/almayer/hallways/lower/port_midship_hallway)
+"cxG" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 1
 	},
@@ -56654,14 +56853,14 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/upper/midship_hallway)
-"cxD" = (
+"cxH" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/silvercorner/north,
 /area/almayer/shipboard/brig/cic_hallway)
-"cxE" = (
+"cxI" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -56674,34 +56873,27 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/command/cichallway)
-"cxF" = (
-/obj/structure/barricade/handrail{
-	dir = 8
-	},
-/obj/structure/barricade/handrail,
-/turf/open/floor/almayer/test_floor5,
-/area/almayer/hallways/lower/port_midship_hallway)
-"cxG" = (
+"cxJ" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/prison/kitchen,
 /area/almayer/living/captain_mess)
-"cxH" = (
+"cxK" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/greenfull,
 /area/almayer/hallways/upper/fore_hallway)
-"cxI" = (
+"cxL" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/upper/fore_hallway)
-"cxJ" = (
+"cxM" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
@@ -56711,45 +56903,45 @@
 	},
 /turf/open/floor/almayer/blue/northwest,
 /area/almayer/hallways/upper/midship_hallway)
-"cxK" = (
+"cxN" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/silver/northwest,
 /area/almayer/hallways/upper/midship_hallway)
-"cxL" = (
+"cxO" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/silver/north,
 /area/almayer/hallways/upper/midship_hallway)
-"cxM" = (
+"cxP" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/orange/northwest,
 /area/almayer/hallways/upper/midship_hallway)
-"cxN" = (
+"cxQ" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/hallways/upper/aft_hallway)
-"cxO" = (
+"cxR" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/orangecorner/east,
 /area/almayer/hallways/upper/aft_hallway)
-"cxP" = (
+"cxS" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/almayer/command/cic)
-"cxQ" = (
+"cxT" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 1
 	},
@@ -56759,7 +56951,7 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/engineering/upper_engineering)
-"cxR" = (
+"cxU" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 1
 	},
@@ -56769,7 +56961,7 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/command/lifeboat)
-"cxS" = (
+"cxV" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -56779,13 +56971,13 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/command/cichallway)
-"cxT" = (
+"cxW" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/silvercorner/east,
 /area/almayer/shipboard/brig/cic_hallway)
-"cxU" = (
+"cxX" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -56795,14 +56987,14 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/medical/upper_medical)
-"cxV" = (
+"cxY" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/command/lifeboat)
-"cxW" = (
+"cxZ" = (
 /obj/structure/bed/chair{
 	dir = 4
 	},
@@ -56811,60 +57003,40 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/engineering/upper_engineering)
-"cxX" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer,
-/area/almayer/engineering/upper_engineering)
-"cxY" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/prison/kitchen,
-/area/almayer/engineering/upper_engineering)
-"cxZ" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer,
-/area/almayer/command/lifeboat)
 "cya" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer,
-/area/almayer/command/lifeboat)
+/area/almayer/engineering/upper_engineering)
 "cyb" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/prison/kitchen,
+/area/almayer/engineering/upper_engineering)
+"cyc" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer,
+/area/almayer/command/lifeboat)
+"cyd" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer,
+/area/almayer/command/lifeboat)
+"cye" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northwest,
 /area/almayer/command/lifeboat)
-"cyc" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/silver/west,
-/area/almayer/command/cic)
-"cyd" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/silver/north,
-/area/almayer/command/cichallway)
-"cye" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/medical/medical_science)
 "cyf" = (
 /obj/structure/platform/metal/almayer/north,
 /obj/item/tool/mop,
@@ -56872,10 +57044,11 @@
 /area/almayer/maint/hull/upper/u_a_p)
 "cyg" = (
 /obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
+	dir = 4;
+	pixel_x = -23
 	},
-/turf/open/floor/plating/plating_catwalk,
-/area/almayer/medical/medical_science)
+/turf/open/floor/almayer/silver/west,
+/area/almayer/command/cic)
 "cyh" = (
 /obj/structure/machinery/door/airlock/almayer/glass{
 	name = "\improper Passenger Cryogenics Bay"
@@ -56884,6 +57057,25 @@
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/maint/upper/u_m_p)
 "cyi" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/silver/north,
+/area/almayer/command/cichallway)
+"cyj" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/medical/medical_science)
+"cyk" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/medical/medical_science)
+"cyl" = (
 /obj/structure/pipes/standard/simple/hidden/supply,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -56891,7 +57083,7 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/command/lifeboat)
-"cyj" = (
+"cym" = (
 /obj/structure/flora/pottedplant{
 	icon_state = "pottedplant_22"
 	},
@@ -56900,7 +57092,7 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/command/lifeboat)
-"cyk" = (
+"cyn" = (
 /obj/structure/flora/bush/ausbushes/lavendergrass{
 	name = "fake lavendergrass";
 	desc = "Just like a real plant, but fake!"
@@ -56910,27 +57102,6 @@
 	},
 /turf/open/floor/grass,
 /area/almayer/medical/upper_medical)
-"cyl" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/red/west,
-/area/almayer/command/lifeboat)
-"cym" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/sterile_green_side/west,
-/area/almayer/medical/upper_medical)
-"cyn" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/orange/west,
-/area/almayer/engineering/upper_engineering)
 "cyo" = (
 /obj/structure/machinery/vending/cigarette/koorlander,
 /obj/structure/prop/holidays/string_lights{
@@ -56950,6 +57121,27 @@
 /turf/open/floor/almayer/plating_striped/east,
 /area/almayer/maint/hull/lower/l_a_p)
 "cyq" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/red/west,
+/area/almayer/command/lifeboat)
+"cyr" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/sterile_green_side/west,
+/area/almayer/medical/upper_medical)
+"cys" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/orange/west,
+/area/almayer/engineering/upper_engineering)
+"cyt" = (
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
 	},
@@ -56965,13 +57157,19 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/almayer/command/cichallway)
-"cyr" = (
+"cyu" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/blue/north,
 /area/almayer/hallways/upper/fore_hallway)
-"cys" = (
+"cyv" = (
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/maint/hull/upper/u_f_p)
+"cyw" = (
 /obj/structure/flora/bush/ausbushes/ausbush{
 	name = "fake ausbush";
 	desc = "Just like a real plant, but fake!"
@@ -56981,7 +57179,7 @@
 	},
 /turf/open/floor/grass,
 /area/almayer/medical/upper_medical)
-"cyt" = (
+"cyx" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -56989,19 +57187,13 @@
 	},
 /turf/open/floor/almayer/sterile_green_side/west,
 /area/almayer/medical/upper_medical)
-"cyu" = (
+"cyy" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/north,
 /area/almayer/command/lifeboat)
-"cyv" = (
-/obj/structure/pipes/standard/simple/hidden/supply{
-	dir = 4
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/maint/hull/upper/u_f_p)
-"cyw" = (
+"cyz" = (
 /obj/structure/closet/secure_closet/engineering_personal,
 /obj/item/clothing/suit/storage/hazardvest/blue,
 /obj/structure/prop/holidays/string_lights{
@@ -57010,48 +57202,21 @@
 	},
 /turf/open/floor/almayer/cargo/southwest,
 /area/almayer/engineering/upper_engineering)
-"cyx" = (
+"cyA" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/engineering/upper_engineering)
-"cyy" = (
+"cyB" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northeast,
 /area/almayer/command/lifeboat)
-"cyz" = (
-/obj/structure/closet/firecloset,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/command/lifeboat)
-"cyA" = (
-/obj/structure/closet/emcloset,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/command/lifeboat)
-"cyB" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/red/northwest,
-/area/almayer/command/lifeboat)
 "cyC" = (
 /obj/structure/closet/firecloset,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
@@ -57063,6 +57228,33 @@
 /area/almayer/command/lifeboat)
 "cyD" = (
 /obj/structure/closet/emcloset,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/command/lifeboat)
+"cyE" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/red/northwest,
+/area/almayer/command/lifeboat)
+"cyF" = (
+/obj/structure/closet/firecloset,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/cargo,
+/area/almayer/command/lifeboat)
+"cyG" = (
+/obj/structure/closet/emcloset,
 /obj/item/clothing/mask/gas,
 /obj/item/clothing/mask/gas,
 /obj/structure/prop/holidays/string_lights{
@@ -57070,7 +57262,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/command/lifeboat)
-"cyE" = (
+"cyH" = (
 /obj/structure/flora/pottedplant{
 	icon_state = "pottedplant_22";
 	pixel_y = 12
@@ -57081,7 +57273,7 @@
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/command/lifeboat)
-"cyF" = (
+"cyI" = (
 /obj/structure/bed/chair/comfy/charlie{
 	name = "comfy chair";
 	desc = "A simple chair permanently attached to the floor. Covered with a squeaky and way too hard faux-leather, unevenly painted in purple.";
@@ -57092,21 +57284,26 @@
 	},
 /turf/open/floor/wood/ship,
 /area/almayer/medical/medical_science)
-"cyG" = (
+"cyJ" = (
 /obj/structure/surface/rack,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/command/securestorage)
-"cyH" = (
+"cyK" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/orange/northwest,
 /area/almayer/engineering/upper_engineering)
-"cyI" = (
+"cyL" = (
+/obj/structure/surface/table/reinforced/almayer_B,
+/obj/item/trash/USCMtray,
+/turf/open/floor/almayer/bluefull,
+/area/almayer/living/captain_mess)
+"cyM" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -57115,44 +57312,20 @@
 	},
 /turf/open/floor/almayer/orange/north,
 /area/almayer/engineering/upper_engineering)
-"cyJ" = (
+"cyN" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/silverfull,
 /area/almayer/hallways/upper/midship_hallway)
-"cyK" = (
+"cyO" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/closed/wall/almayer/reinforced,
 /area/almayer/shipboard/brig)
-"cyL" = (
-/obj/structure/surface/table/reinforced/almayer_B,
-/obj/item/trash/USCMtray,
-/turf/open/floor/almayer/bluefull,
-/area/almayer/living/captain_mess)
-"cyM" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/silvercorner/east,
-/area/almayer/command/cic)
-"cyN" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/silvercorner/north,
-/area/almayer/command/cic)
-"cyO" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/blue/southwest,
-/area/almayer/hallways/upper/midship_hallway)
 "cyP" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 8
@@ -57160,6 +57333,32 @@
 /turf/open/floor/almayer/silver/west,
 /area/almayer/command/securestorage)
 "cyQ" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/silvercorner/east,
+/area/almayer/command/cic)
+"cyR" = (
+/obj/effect/decal/warning_stripes{
+	icon_state = "S";
+	layer = 3.3
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/maint/lower/constr)
+"cyS" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/silvercorner/north,
+/area/almayer/command/cic)
+"cyT" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/blue/southwest,
+/area/almayer/hallways/upper/midship_hallway)
+"cyU" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer{
 	dir = 2
 	},
@@ -57173,26 +57372,19 @@
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/medical/upper_medical)
-"cyR" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "S";
-	layer = 3.3
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/maint/lower/constr)
-"cyS" = (
+"cyV" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northwest,
 /area/almayer/hallways/upper/aft_hallway)
-"cyT" = (
+"cyW" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northeast,
 /area/almayer/hallways/upper/aft_hallway)
-"cyU" = (
+"cyX" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 1
@@ -57203,41 +57395,14 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/shipboard/brig/cic_hallway)
-"cyV" = (
+"cyY" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/test_floor4,
 /area/almayer/command/cichallway)
-"cyW" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/mono,
-/area/almayer/lifeboat_pumps/north2)
-"cyX" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/red/west,
-/area/almayer/hallways/upper/starboard)
-"cyY" = (
-/obj/structure/machinery/door/firedoor/border_only/almayer{
-	dir = 2
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/test_floor4,
-/area/almayer/lifeboat_pumps/north1)
 "cyZ" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
@@ -57249,9 +57414,36 @@
 	dir = 4;
 	pixel_x = -23
 	},
+/turf/open/floor/almayer/red/west,
+/area/almayer/hallways/upper/starboard)
+"czb" = (
+/obj/structure/machinery/door/firedoor/border_only/almayer{
+	dir = 2
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/almayer/lifeboat_pumps/north1)
+"czc" = (
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/mono,
+/area/almayer/lifeboat_pumps/north2)
+"czd" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/north1)
-"czb" = (
+"cze" = (
 /obj/structure/window/reinforced{
 	dir = 1;
 	layer = 3
@@ -57265,7 +57457,7 @@
 	},
 /turf/open/floor/almayer/blue/north,
 /area/almayer/living/basketball)
-"czc" = (
+"czf" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
@@ -57273,33 +57465,33 @@
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/north1)
-"czd" = (
+"czg" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/north2)
-"cze" = (
+"czh" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
 /turf/open/floor/plating/almayer/no_build,
 /area/almayer/hallways/upper/fore_hallway)
-"czf" = (
+"czi" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/north1)
-"czg" = (
+"czj" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/plating/almayer/no_build,
 /area/almayer/hallways/upper/fore_hallway)
-"czh" = (
+"czk" = (
 /obj/structure/bed/chair{
 	dir = 8
 	},
@@ -57312,51 +57504,51 @@
 	},
 /turf/open/floor/almayer/blue/west,
 /area/almayer/living/basketball)
-"czi" = (
+"czl" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northeast,
 /area/almayer/lifeboat_pumps/north2)
-"czj" = (
+"czm" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/north1)
-"czk" = (
+"czn" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 4;
 	pixel_x = -23
 	},
 /turf/open/floor/almayer/plate,
 /area/almayer/lifeboat_pumps/north1)
-"czl" = (
+"czo" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/north2)
-"czm" = (
+"czp" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer,
 /area/almayer/lifeboat_pumps/north1)
-"czn" = (
+"czq" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northwest,
 /area/almayer/lifeboat_pumps/north1)
-"czo" = (
+"czr" = (
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/red/northeast,
 /area/almayer/lifeboat_pumps/north1)
-"czp" = (
+"czs" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "N";
 	pixel_y = 1
@@ -57370,7 +57562,7 @@
 	},
 /turf/open/floor/almayer/red/northwest,
 /area/almayer/hallways/upper/starboard)
-"czq" = (
+"czt" = (
 /obj/structure/closet/emcloset,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
@@ -57381,7 +57573,7 @@
 	},
 /turf/open/floor/almayer/cargo,
 /area/almayer/lifeboat_pumps/north1)
-"czr" = (
+"czu" = (
 /obj/structure/reagent_dispensers/tank/water,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
@@ -57392,132 +57584,62 @@
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/north1)
-"czs" = (
+"czv" = (
 /obj/structure/reagent_dispensers/tank/fuel,
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/north1)
-"czt" = (
-/obj/structure/bed/chair,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/lifeboat_pumps/north1)
-"czu" = (
-/obj/structure/bed/chair,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/lifeboat_pumps/north1)
-"czv" = (
-/obj/structure/bed/chair,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/lifeboat_pumps/north1)
 "czw" = (
+/obj/structure/bed/chair,
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/lifeboat_pumps/north1)
+"czx" = (
+/obj/structure/bed/chair,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4;
+	pixel_x = -23
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/lifeboat_pumps/north1)
+"czy" = (
+/obj/structure/bed/chair,
+/obj/structure/prop/holidays/string_lights{
+	pixel_y = 13
+	},
+/turf/open/floor/almayer/plate,
+/area/almayer/lifeboat_pumps/north1)
+"czz" = (
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
 /turf/open/floor/almayer/mono,
 /area/almayer/lifeboat_pumps/north2)
-"czx" = (
-/obj/structure/stairs/multiz/down,
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/stair_clone/upper/starboard_aft)
-"czy" = (
-/obj/structure/stairs/multiz/down,
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/open/floor/almayer/no_build/plating,
-/area/almayer/stair_clone/upper/starboard_aft)
-"czz" = (
-/obj/structure/closet,
-/obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 1
-	},
-/turf/open/floor/almayer/plate,
-/area/almayer/living/port_emb)
 "czA" = (
-/obj/structure/machinery/cryopod/right,
+/obj/structure/stairs/multiz/down,
 /obj/structure/prop/holidays/string_lights{
-	dir = 8;
-	pixel_x = 24
+	dir = 4;
+	pixel_x = -23
 	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/charlie)
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/stair_clone/upper/starboard_aft)
 "czB" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/prison/kitchen,
-/area/almayer/living/grunt_rnr)
-"czC" = (
-/obj/structure/machinery/cm_vending/sorted/marine_food{
-	density = 0;
-	pixel_y = 16
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
+/obj/structure/stairs/multiz/down,
 /obj/structure/prop/holidays/string_lights{
 	dir = 8;
 	pixel_x = 24
 	},
-/turf/open/floor/almayer/plate,
-/area/almayer/squads/charlie)
-"czD" = (
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/closed/wall/almayer,
-/area/almayer/living/grunt_rnr)
-"czE" = (
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/open/floor/almayer/green/west,
-/area/almayer/living/grunt_rnr)
-"czF" = (
-/obj/structure/machinery/cryopod{
-	pixel_y = 6
-	},
-/obj/structure/prop/holidays/string_lights{
-	dir = 4;
-	pixel_x = -23
-	},
-/obj/structure/prop/holidays/string_lights{
-	pixel_y = 13
-	},
-/turf/open/floor/almayer/cargo,
-/area/almayer/squads/bravo)
+/turf/open/floor/almayer/no_build/plating,
+/area/almayer/stair_clone/upper/starboard_aft)
 "czN" = (
 /obj/item/device/radio/intercom{
 	freerange = 1;
@@ -58477,6 +58599,14 @@
 /obj/structure/pipes/standard/manifold/hidden/supply,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/pipes/standard/manifold/hidden/supply,
+/obj/structure/sign/safety/squad/engi{
+	squad_color = "#9c7825";
+	pixel_y = -23
 	},
 /turf/open/floor/almayer/orange,
 /area/almayer/squads/bravo)
@@ -62785,6 +62915,16 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
+	},
+/obj/structure/machinery/firealarm{
+	pixel_y = -28
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = -23;
+	squad_color = "#791e27"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/alpha)
@@ -67216,6 +67356,13 @@
 "gvu" = (
 /turf/open/floor/almayer/green/north,
 /area/almayer/hallways/upper/fore_hallway)
+"gvK" = (
+/obj/structure/machinery/light,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/almayer,
+/area/almayer/hallways/lower/port_midship_hallway)
 "gvU" = (
 /obj/structure/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -72730,6 +72877,16 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
+	},
+/obj/structure/machinery/alarm/almayer{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/engi{
+	pixel_y = 31;
+	squad_color = "#22478b"
 	},
 /turf/open/floor/almayer/bluecorner/east,
 /area/almayer/squads/delta)
@@ -79693,6 +79850,14 @@
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
+/obj/structure/machinery/camera/autoname/almayer{
+	dir = 1;
+	name = "ship-grade camera"
+	},
+/obj/structure/sign/safety/squad/spec{
+	squad_color = "#9c7825";
+	pixel_y = -23
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/bravo)
 "lmz" = (
@@ -81825,6 +81990,16 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
+	},
+/obj/structure/machinery/firealarm{
+	pixel_y = 28
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/sign/safety/squad/ftl{
+	pixel_y = 31;
+	squad_color = "#5a2d5a"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/charlie)
@@ -84965,6 +85140,14 @@
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
 	},
+/obj/structure/machinery/camera/autoname/almayer{
+	dir = 1;
+	name = "ship-grade camera"
+	},
+/obj/structure/sign/safety/squad/spec{
+	squad_color = "#791e27";
+	pixel_y = -23
+	},
 /turf/open/floor/almayer,
 /area/almayer/squads/alpha)
 "nuK" = (
@@ -86950,6 +87133,13 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
+	},
+/obj/structure/machinery/camera/autoname/almayer{
+	name = "ship-grade camera"
+	},
+/obj/structure/sign/safety/squad/spec/pyro{
+	pixel_y = 31;
+	squad_color = "#22478b"
 	},
 /turf/open/floor/almayer,
 /area/almayer/squads/delta)
@@ -94301,6 +94491,14 @@
 /obj/structure/pipes/standard/manifold/hidden/supply,
 /obj/structure/prop/holidays/string_lights{
 	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/pipes/standard/manifold/hidden/supply,
+/obj/structure/sign/safety/squad/engi{
+	squad_color = "#791e27";
+	pixel_y = -23
 	},
 /turf/open/floor/almayer/red,
 /area/almayer/squads/alpha)
@@ -108461,6 +108659,13 @@
 	},
 /obj/structure/prop/holidays/string_lights{
 	pixel_y = 13
+	},
+/obj/structure/sign/poster{
+	pixel_y = 32
+	},
+/obj/structure/sign/safety/squad/sl{
+	squad_color = "#5a2d5a";
+	pixel_y = 31
 	},
 /turf/open/floor/almayer/emerald/east,
 /area/almayer/squads/charlie)
@@ -150948,7 +151153,7 @@ aLA
 aLA
 blv
 xNM
-ctA
+ctH
 eLp
 dFM
 lEV
@@ -151344,7 +151549,7 @@ aqc
 bos
 bBD
 apn
-cuA
+cuI
 amh
 oQM
 aoD
@@ -152068,7 +152273,7 @@ aiX
 aph
 xNz
 utK
-cum
+cuv
 rKA
 fuz
 sDx
@@ -152175,7 +152380,7 @@ aiX
 aiX
 aiX
 sDx
-ctZ
+cuf
 dho
 jTH
 gPU
@@ -152262,7 +152467,7 @@ fwK
 elY
 uaG
 sbZ
-cvK
+cvP
 dPk
 nBV
 dyq
@@ -152270,11 +152475,11 @@ rVB
 uaG
 lYN
 byr
-cuG
+aXh
 bAQ
 xyw
 bDH
-ctB
+ctI
 bIo
 bKt
 bcm
@@ -152285,9 +152490,9 @@ bcm
 nkK
 bcm
 bcm
-ctF
+ctM
 bYq
-ctB
+ctI
 xyw
 xyw
 xyw
@@ -152370,7 +152575,7 @@ ePq
 fmZ
 cqd
 jhc
-cvk
+cvq
 btO
 aYt
 btO
@@ -152381,13 +152586,13 @@ btO
 bhT
 bKu
 bAS
-crU
+csg
 wJI
 bym
 bSY
 brW
 bve
-ctK
+ctS
 bVM
 aaH
 bAh
@@ -152777,13 +152982,13 @@ fwK
 jru
 uaG
 aEf
-cvL
+cvQ
 cif
 jaz
-cvy
+cvF
 lxd
 uaG
-cuK
+cuS
 bHB
 xyw
 xyw
@@ -152809,14 +153014,14 @@ xyw
 xyw
 xyw
 bHB
-csx
+csH
 rgt
 qTu
 wlD
 gTk
 qSI
-clm
-bWU
+crZ
+crV
 rgt
 oCa
 hAh
@@ -152899,7 +153104,7 @@ aYt
 aYt
 aYt
 puI
-crW
+csi
 aYt
 aYt
 aYt
@@ -153000,7 +153205,7 @@ btO
 btO
 btO
 btO
-csA
+csK
 bcm
 bcm
 btG
@@ -153015,7 +153220,7 @@ caN
 aYu
 bcb
 bHB
-csz
+csJ
 bcm
 sCW
 nvX
@@ -153105,7 +153310,7 @@ aYt
 aYt
 aYt
 anW
-crU
+csg
 aYt
 aYt
 aYt
@@ -153118,7 +153323,7 @@ wqh
 xyw
 bcc
 bHB
-csA
+csK
 bcm
 xsQ
 vQX
@@ -153221,7 +153426,7 @@ bdU
 baX
 fVz
 bHB
-csB
+csL
 bcm
 uPQ
 vQX
@@ -153298,7 +153503,7 @@ are
 phw
 xMG
 aqk
-cuL
+cuT
 bHB
 bVP
 baI
@@ -153324,7 +153529,7 @@ baI
 baI
 bag
 bHB
-csA
+csK
 bcm
 bSu
 bwl
@@ -153401,7 +153606,7 @@ bYW
 aqR
 wFN
 tGH
-cuL
+cuT
 bHB
 bVQ
 baI
@@ -153427,7 +153632,7 @@ baI
 baI
 baH
 bHB
-csz
+csJ
 bcm
 hOV
 hVO
@@ -153530,7 +153735,7 @@ baI
 baI
 baM
 bHB
-csz
+csJ
 bcm
 qhG
 krJ
@@ -153633,7 +153838,7 @@ baI
 baI
 baS
 bHB
-csC
+csM
 bcm
 gOk
 bCs
@@ -153813,7 +154018,7 @@ goY
 goY
 goY
 goY
-csM
+csU
 bHB
 bVQ
 baI
@@ -153826,7 +154031,7 @@ baI
 baI
 baI
 baI
-bFJ
+baI
 baI
 baI
 baI
@@ -154354,7 +154559,7 @@ baI
 baI
 baM
 bHB
-csz
+csJ
 bcm
 gBU
 vKI
@@ -154457,9 +154662,9 @@ xBr
 bdO
 bcb
 bHB
-csA
+csK
 bcm
-csc
+cso
 sHe
 iAe
 aZU
@@ -154538,9 +154743,9 @@ wqh
 bHB
 xyw
 puI
-crW
-crW
-crW
+csi
+csi
+csi
 puI
 aYt
 pcl
@@ -154560,7 +154765,7 @@ jAt
 xyw
 bcc
 bHB
-csC
+csM
 bcm
 grT
 bSs
@@ -154639,13 +154844,13 @@ wjL
 aqr
 wqh
 bHB
-csC
+csM
 eXq
 eXq
 eXq
 eXq
 eXq
-cuh
+cuo
 pcl
 bpj
 pcl
@@ -154740,7 +154945,7 @@ aro
 ara
 wer
 pKW
-cuM
+cuU
 hBF
 vpW
 eXq
@@ -154766,7 +154971,7 @@ aYt
 aYt
 jSo
 bHB
-csC
+csM
 bcm
 qKb
 bSt
@@ -154869,12 +155074,12 @@ gCw
 boV
 xyw
 bHB
-csA
+csK
 bcm
 jNG
 ryy
 tae
-crT
+csf
 bSC
 acm
 hOV
@@ -154956,7 +155161,7 @@ gEg
 dRD
 bdV
 bvf
-cua
+cug
 bcm
 bGu
 bvf
@@ -154972,7 +155177,7 @@ xyw
 xxI
 xyw
 bHB
-csz
+csJ
 bcm
 bcm
 bcm
@@ -155075,7 +155280,7 @@ wFz
 bAi
 xyw
 bnH
-csz
+csJ
 cdA
 lRX
 rux
@@ -155178,7 +155383,7 @@ aYt
 bFP
 xyw
 bHB
-csz
+csJ
 cdA
 myo
 dtH
@@ -155255,15 +155460,15 @@ aru
 arc
 aqE
 jHt
-cuO
+cuV
 bHB
-csC
+csM
 eXq
 eXq
 eXq
 eXq
 eXq
-cui
+cur
 pcl
 gHZ
 pcl
@@ -155362,9 +155567,9 @@ xjK
 bHB
 xyw
 anW
-crU
-crU
-crU
+csg
+csg
+csg
 anW
 aYt
 pcl
@@ -155384,7 +155589,7 @@ uLc
 xyw
 bGK
 bHB
-csz
+csJ
 cdA
 omP
 aYt
@@ -155487,7 +155692,7 @@ mMB
 baX
 bGL
 bHB
-csA
+csK
 cdA
 ivg
 llO
@@ -155564,7 +155769,7 @@ arw
 ard
 aqM
 aqt
-cuL
+cuT
 bHB
 bVP
 baI
@@ -155667,7 +155872,7 @@ xWp
 aAL
 aBt
 aqt
-aXh
+cuW
 bHB
 bVQ
 baI
@@ -155694,11 +155899,11 @@ baI
 baH
 bHB
 xAY
-cso
+csA
 wlK
 alM
-crU
-crU
+csg
+csg
 lrX
 bcm
 jGQ
@@ -155873,7 +156078,7 @@ ahV
 afF
 rYJ
 eXq
-cuQ
+cuX
 bHB
 bVT
 baI
@@ -155900,10 +156105,10 @@ baI
 baS
 bHB
 xAY
-csp
+csB
 xJR
 alN
-crW
+csi
 puI
 iWx
 bcm
@@ -156079,7 +156284,7 @@ ais
 afF
 aBw
 aqt
-cuL
+cuT
 bHB
 bVQ
 baI
@@ -156105,7 +156310,7 @@ baI
 baI
 baH
 bHB
-csz
+csJ
 cdA
 apE
 icp
@@ -156182,7 +156387,7 @@ xWp
 aAL
 aqO
 aqt
-cuL
+cuT
 bHB
 bVS
 baI
@@ -156208,7 +156413,7 @@ baI
 baI
 baM
 bHB
-csA
+csK
 cdA
 uiT
 aYt
@@ -156285,7 +156490,7 @@ arB
 aAK
 aBz
 aqt
-cuR
+aXj
 bHB
 bVT
 baI
@@ -156414,7 +156619,7 @@ baI
 baI
 bag
 bHB
-csz
+csJ
 cdA
 uiT
 aYt
@@ -156491,7 +156696,7 @@ dhU
 aFN
 jSc
 kcp
-cuR
+aXj
 bHB
 bVQ
 baI
@@ -156517,7 +156722,7 @@ baI
 baI
 baH
 bHB
-csz
+csJ
 cdA
 fpW
 llO
@@ -156594,7 +156799,7 @@ aCN
 aEu
 uyR
 wdz
-cuL
+cuT
 bHB
 bVS
 baI
@@ -156697,7 +156902,7 @@ clY
 lvA
 wpt
 wdz
-cuL
+cuT
 bHB
 aZL
 bdO
@@ -156827,7 +157032,7 @@ baN
 abp
 hBF
 xAY
-csq
+csC
 emC
 vFI
 xFt
@@ -157006,7 +157211,7 @@ kcp
 kcp
 kcp
 kcp
-cuS
+cuZ
 anH
 xyw
 aip
@@ -157111,7 +157316,7 @@ kcp
 kcp
 bGQ
 anH
-csC
+csM
 agF
 agF
 kPx
@@ -157119,7 +157324,7 @@ bgk
 biq
 dvg
 nvM
-cub
+cuh
 afY
 pjw
 rdS
@@ -157133,7 +157338,7 @@ acF
 bDv
 abA
 abA
-csM
+csU
 bHB
 qnd
 lFp
@@ -157212,7 +157417,7 @@ amI
 amb
 apo
 kcp
-cuT
+cva
 aaC
 bGq
 agF
@@ -157238,7 +157443,7 @@ pqi
 abA
 rHw
 wTg
-csx
+csH
 lFp
 ddw
 gHl
@@ -157428,7 +157633,7 @@ arX
 bej
 bzS
 nvM
-cuc
+cui
 tzP
 qjN
 ham
@@ -157531,10 +157736,10 @@ tzO
 ahm
 qpQ
 nvM
-cuc
+cui
 tzP
 ham
-ctR
+ctY
 ham
 tzP
 adJ
@@ -157560,7 +157765,7 @@ nmY
 bFI
 xHS
 tEd
-bic
+bWM
 nmY
 siT
 bUQ
@@ -157622,7 +157827,7 @@ kox
 kox
 wfE
 wFR
-cvm
+cvs
 aWw
 cJK
 oGL
@@ -157725,9 +157930,9 @@ rkz
 esM
 esM
 uUi
-cvm
+cvs
 aWw
-cuU
+cvc
 hKe
 wru
 bkA
@@ -157744,7 +157949,7 @@ bqL
 bqL
 aeg
 pjw
-ctG
+ctN
 omo
 gfW
 gfW
@@ -157828,7 +158033,7 @@ wFR
 wFR
 wFR
 soA
-cvm
+cvs
 wfE
 xos
 hKe
@@ -157869,7 +158074,7 @@ nmY
 azL
 kyh
 akT
-biO
+bWN
 nmY
 qpV
 hNh
@@ -157960,7 +158165,7 @@ bCd
 abm
 lLO
 knm
-csr
+csD
 ruL
 gsd
 bCS
@@ -158034,9 +158239,9 @@ iRy
 esM
 esM
 jpt
-cvm
+cvs
 aWw
-cuV
+cvd
 ckh
 uJM
 abC
@@ -158139,9 +158344,9 @@ nEF
 tXi
 pcE
 aWw
-cuV
+cvd
 hKe
-cuH
+cuO
 jpp
 ahZ
 acg
@@ -158163,7 +158368,7 @@ hDX
 acg
 abN
 jpp
-csN
+csV
 jZe
 knm
 hBW
@@ -158235,18 +158440,18 @@ wFR
 wFR
 aqn
 arT
-cvO
+cvS
 jfZ
 kqK
 ljf
 maL
 uKe
 aWw
-cuV
+cvd
 wKN
-cuH
+cuO
 jpp
-cuu
+cuD
 bXj
 ahw
 qPS
@@ -158264,9 +158469,9 @@ kan
 adh
 ahw
 bWZ
-ctg
+ctq
 jpp
-csN
+csV
 amn
 wwE
 tAb
@@ -158281,7 +158486,7 @@ nmY
 bFM
 apt
 dKK
-bic
+bWM
 nmY
 lQf
 tHk
@@ -158345,7 +158550,7 @@ wDr
 wDr
 wDr
 wDr
-cuW
+cve
 wKN
 aiA
 bCd
@@ -158371,7 +158576,7 @@ jqZ
 bCd
 abm
 jZe
-csD
+csN
 wDr
 wDr
 wDr
@@ -158551,13 +158756,13 @@ wDr
 wDr
 wDr
 wDr
-cuV
+cvd
 hKe
 bXl
 baZ
-cuv
+cuE
 bXa
-cun
+cuw
 kan
 agW
 sYh
@@ -158571,13 +158776,13 @@ rlZ
 dTZ
 quT
 kan
-ctr
+ctB
 bXa
 iLs
 baZ
 bWY
 jZe
-csE
+csO
 wDr
 wDr
 wDr
@@ -158654,7 +158859,7 @@ wDr
 wDr
 wDr
 wDr
-cuV
+cvd
 hKe
 aiC
 bst
@@ -158663,15 +158868,15 @@ ahx
 ahx
 bst
 bst
-cue
+cul
 psK
-ctY
+cue
 kan
 kan
 kan
 beW
 psK
-ctH
+ctO
 biA
 biA
 act
@@ -158680,7 +158885,7 @@ biA
 biA
 abt
 jZe
-csE
+csO
 wDr
 wDr
 wDr
@@ -158757,7 +158962,7 @@ wDr
 wDr
 wDr
 wDr
-cuV
+cvd
 hKe
 qqf
 aiu
@@ -158766,7 +158971,7 @@ oDJ
 vaQ
 iTt
 agX
-cuf
+cum
 rlZ
 agi
 afR
@@ -158783,7 +158988,7 @@ gjK
 abI
 tzw
 jZe
-csE
+csO
 wDr
 wDr
 wDr
@@ -158860,9 +159065,9 @@ uuR
 asM
 aed
 wDr
-cuV
+cvd
 hKe
-cuH
+cuO
 aiu
 buj
 dYU
@@ -158884,9 +159089,9 @@ wzZ
 tdI
 hMN
 abI
-csO
+csW
 jZe
-csE
+csO
 wDr
 gDk
 aqI
@@ -158965,7 +159170,7 @@ hwH
 wDr
 iGi
 pSF
-cuI
+cuQ
 aiu
 aif
 ahP
@@ -158987,7 +159192,7 @@ acR
 acw
 abP
 abI
-csP
+csX
 dxJ
 uYM
 wDr
@@ -159062,13 +159267,13 @@ wDr
 wDr
 wDr
 wDr
-cvC
+cvJ
 vQe
 srR
 wDr
-cuW
+cve
 hKe
-cuH
+cuO
 aiu
 vou
 bvz
@@ -159090,13 +159295,13 @@ bsQ
 bmj
 vbV
 abI
-csN
+csV
 jZe
-csD
+csN
 wDr
 oVk
 ydA
-crX
+csk
 wDr
 wDr
 wDr
@@ -159165,20 +159370,20 @@ wDr
 wDr
 wDr
 wDr
-cvC
+cvJ
 vQe
 cAa
 wDr
 aiI
 hKe
-cuH
+cuO
 aiu
 bcR
 bev
 bgA
 eas
 bTd
-cug
+cun
 rlZ
 aZK
 dTZ
@@ -159193,13 +159398,13 @@ bCl
 bsz
 caT
 abI
-csN
+csV
 jZe
 cbL
 wDr
 aVI
 ydA
-crX
+csk
 wDr
 wDr
 wDr
@@ -159268,13 +159473,13 @@ wDr
 wDr
 wDr
 wDr
-cvC
+cvJ
 vQe
-cvn
+cvt
 wDr
 cvg
 hKe
-cuH
+cuO
 xMs
 xMs
 bgz
@@ -159300,9 +159505,9 @@ abu
 jZe
 jxu
 wDr
-cse
+csp
 ydA
-crX
+csk
 wDr
 wDr
 wDr
@@ -159371,20 +159576,20 @@ wDr
 wDr
 wDr
 wDr
-cvC
+cvJ
 vQe
-cvn
+cvt
 wDr
-cuV
+cvd
 hKe
-cuH
+cuO
 aiv
 aii
 ahQ
 dBO
 waD
 bkE
-cug
+cun
 rlZ
 aZK
 dTZ
@@ -159399,13 +159604,13 @@ bCn
 acB
 abQ
 abJ
-csN
+csV
 jZe
-csD
+csN
 wDr
-cse
+csp
 ydA
-crX
+csk
 wDr
 wDr
 wDr
@@ -159476,7 +159681,7 @@ wDr
 wDr
 jXR
 sNO
-cvo
+cvu
 wDr
 kgt
 hKe
@@ -159506,7 +159711,7 @@ tzw
 jZe
 qPU
 wDr
-csf
+csq
 alg
 wrN
 wDr
@@ -159583,7 +159788,7 @@ xrC
 toQ
 exl
 qyX
-cuH
+cuO
 aiv
 aik
 ahT
@@ -159605,7 +159810,7 @@ acT
 acC
 abV
 abJ
-csN
+csV
 sAD
 cIO
 rEd
@@ -159686,7 +159891,7 @@ gtD
 aza
 qPk
 wKN
-cuH
+cuO
 aiv
 aYR
 ahU
@@ -159708,7 +159913,7 @@ acV
 xmT
 bzo
 abJ
-csN
+csV
 sPY
 knm
 qEM
@@ -159804,14 +160009,14 @@ afv
 aff
 aev
 rlZ
-ctI
+ctP
 bSU
 wxq
 ada
 wJb
 bPu
 abJ
-csN
+csV
 sPY
 knm
 qEM
@@ -159899,15 +160104,15 @@ dXr
 dXr
 xMs
 xMs
-cue
+cul
 psK
-ctY
+cue
 kan
 kan
 kan
 aew
 psK
-ctH
+ctO
 vMo
 vMo
 cLA
@@ -160102,7 +160307,7 @@ aiA
 aiy
 aSO
 rlZ
-ctt
+ctC
 bmk
 bgw
 rlZ
@@ -160116,13 +160321,13 @@ adT
 rlZ
 xsw
 bmk
-ctt
+ctC
 rlZ
 byd
 abM
 abm
 sPY
-csD
+csN
 lhB
 pOY
 bDs
@@ -160225,7 +160430,7 @@ kan
 kan
 aby
 sPY
-csD
+csN
 lhB
 xCb
 bDs
@@ -160328,14 +160533,14 @@ bye
 kan
 tzw
 sPY
-csD
+csN
 lhB
 aQW
 bDs
 bNw
 wIG
 wLK
-bWW
+crW
 bJt
 bJt
 bJt
@@ -160407,7 +160612,7 @@ gJP
 aQF
 uNf
 hKe
-cuH
+cuO
 kan
 aim
 ahX
@@ -160418,7 +160623,7 @@ bgP
 agC
 klH
 kan
-ctS
+ctZ
 tAU
 bSX
 qni
@@ -160429,9 +160634,9 @@ jZd
 acE
 abX
 kan
-csO
+csW
 sPY
-csD
+csN
 lhB
 pxD
 bDs
@@ -160443,7 +160648,7 @@ xjb
 fbo
 duo
 iIl
-czB
+bWR
 ujV
 bJt
 xbg
@@ -160508,9 +160713,9 @@ qZH
 bsN
 buB
 aWD
-cuV
+cvd
 hKe
-cuH
+cuO
 kan
 bXw
 eiw
@@ -160526,15 +160731,15 @@ dut
 aeD
 adW
 nrN
-ctC
+ctJ
 kan
 boh
 qDP
 wbP
 kan
-csN
+csV
 sPY
-csF
+csP
 bJt
 qom
 bDs
@@ -160611,9 +160816,9 @@ fHF
 bml
 buB
 aWD
-cuX
+cvf
 pSF
-cuI
+cuQ
 kan
 kan
 kan
@@ -160628,14 +160833,14 @@ afz
 dut
 dut
 adX
-ctJ
-ctD
+ctR
+ctK
 kan
 kan
 kan
 kan
 kan
-csP
+csX
 ltv
 kGw
 bJt
@@ -160714,20 +160919,20 @@ htL
 aUL
 buB
 aWD
-cuV
+cvd
 hKe
 qPk
-csX
+ctg
 iXU
 hDw
 kzb
 kan
-cuj
+cus
 kan
 kan
 wmQ
 kan
-ctU
+cua
 afh
 mwM
 kan
@@ -160737,16 +160942,16 @@ kan
 rIO
 vEH
 tQd
-csX
+ctg
 knm
 sPY
-csD
+csN
 yfS
 sEi
 dck
 quV
 doJ
-czE
+csb
 tOW
 lkd
 dYR
@@ -160843,7 +161048,7 @@ beH
 nyw
 knm
 sPY
-csF
+csP
 yfS
 hgL
 swt
@@ -160930,13 +161135,13 @@ emr
 uNB
 quq
 duv
-ctL
-ctL
-ctL
+ctU
+ctU
+ctU
 bCg
-ctL
-ctL
-ctL
+ctU
+ctU
+ctU
 fcf
 beH
 pmH
@@ -161026,11 +161231,11 @@ aWF
 apQ
 wKN
 qPk
-csY
+cti
 eGZ
 ieX
 pfM
-ctv
+ctE
 rEf
 rWT
 emr
@@ -161046,7 +161251,7 @@ wRT
 bhq
 dcd
 eTd
-csY
+cti
 knm
 rDO
 hqp
@@ -161058,7 +161263,7 @@ fLg
 tvM
 dfC
 cEi
-czD
+cqi
 oKb
 gSk
 bDs
@@ -161126,7 +161331,7 @@ tou
 tou
 buB
 aQF
-cuX
+cvf
 hMk
 mkw
 bdd
@@ -161152,7 +161357,7 @@ bdd
 bdd
 xwm
 ltv
-csG
+csQ
 yfS
 ape
 ven
@@ -161229,11 +161434,11 @@ dVO
 bsR
 aQr
 aQF
-cuW
+cve
 wKN
 apu
 tda
-cuw
+cuF
 dkq
 lRZ
 acc
@@ -161255,7 +161460,7 @@ bAJ
 huU
 amt
 sPY
-csD
+csN
 yfS
 ape
 ven
@@ -161338,19 +161543,19 @@ fzc
 bdg
 vyg
 bni
-cuo
+cux
 vuA
-ctM
+ctV
 nVi
-ctE
+ctL
 vuA
 tab
 udi
 wCs
 vuA
-ctM
+ctV
 nVi
-ctE
+ctL
 vuA
 cwX
 xbd
@@ -161538,7 +161743,7 @@ hCk
 deq
 nRN
 bwG
-cuZ
+cvh
 vxY
 wsS
 bdg
@@ -161546,23 +161751,23 @@ auj
 bbf
 ber
 vuA
-ctM
+ctV
 nVi
-ctE
+ctL
 vuA
 jkz
 ngI
 xGJ
 vuA
-ctM
+ctV
 nVi
-ctE
+ctL
 vuA
 bpv
 tMW
 bBY
 bCh
-csQ
+csY
 esd
 mPM
 yfS
@@ -161645,29 +161850,29 @@ ygp
 tdi
 apj
 tda
-ctu
-cto
-cti
+ctD
+ctz
+ctr
 acc
 ank
 beH
 anb
 acc
-ctu
+ctD
 wTm
-cti
+ctr
 acc
 ank
 beH
 anb
 acc
-ctu
-cto
-cti
+ctD
+ctz
+ctr
 tda
 amv
 ter
-csv
+csF
 bJt
 swE
 wpI
@@ -161770,7 +161975,7 @@ vuA
 bdd
 fvV
 ter
-csw
+gvK
 bdd
 bdd
 bdd
@@ -161847,33 +162052,33 @@ eYj
 aSp
 mho
 bdg
-cva
+cvi
 iLm
-cuB
+cuJ
 bdg
-cux
-ctq
-ctq
+cuG
+ctA
+ctA
 bCg
 beH
 fUA
 beH
 bCg
-ctq
+ctA
 beH
-ctq
+ctA
 bCg
 beH
 fUA
 beH
 bCg
-ctq
-ctq
-ctj
+ctA
+ctA
+ctt
 bdg
-csR
+cta
 xub
-csv
+csF
 bdg
 lCE
 oZD
@@ -161950,11 +162155,11 @@ tGG
 bpA
 mho
 bdg
-cva
+cvi
 naa
+cuJ
+bdg
 cuB
-bdg
-cut
 beH
 beH
 beH
@@ -161972,11 +162177,11 @@ beH
 beH
 beH
 beH
-ctk
+ctu
 bdg
-csR
+cta
 ter
-csv
+csF
 bdg
 lCE
 uek
@@ -162053,11 +162258,11 @@ tGG
 lJD
 mho
 bdg
-cva
+cvi
 naa
-cuB
+cuJ
 bdg
-cut
+cuB
 beH
 aLJ
 bmr
@@ -162075,11 +162280,11 @@ beH
 rJK
 gBo
 beH
-ctk
+ctu
 bdg
-csR
+cta
 ter
-csv
+csF
 bdg
 lCE
 fMe
@@ -162156,7 +162361,7 @@ lCr
 mpn
 pZR
 bdd
-cva
+cvi
 naa
 apj
 bCx
@@ -162182,7 +162387,7 @@ bqZ
 bCx
 amv
 ter
-csH
+csR
 bdd
 xXW
 lsn
@@ -162362,11 +162567,11 @@ bdd
 bdd
 bdd
 bdd
-cva
+cvi
 iLm
-cuB
+cuJ
 bdg
-cut
+cuB
 beH
 bgO
 boq
@@ -162384,11 +162589,11 @@ acS
 acS
 bgO
 beH
-ctk
+ctu
 bdg
-csR
+cta
 xub
-csJ
+csS
 bdd
 bdd
 bdd
@@ -162467,9 +162672,9 @@ vKe
 dYX
 apT
 xhW
-cuB
+cuJ
 bdg
-cut
+cuB
 beH
 bgO
 boq
@@ -162487,9 +162692,9 @@ acS
 acS
 bgO
 beH
-ctk
+ctu
 bdg
-csR
+cta
 iOo
 ami
 iUk
@@ -162568,11 +162773,11 @@ kUR
 hDV
 kiX
 bdd
-cvc
+cvj
 iLm
-cuB
+cuJ
 bdg
-cuz
+cuH
 bqZ
 bgO
 beH
@@ -162590,11 +162795,11 @@ beH
 beH
 bgO
 bqZ
-ctl
+ctv
 bdg
-csR
+cta
 xub
-csH
+csR
 bdd
 oNP
 tge
@@ -162671,7 +162876,7 @@ uMk
 rhy
 rec
 bdg
-cva
+cvi
 naa
 onn
 bdd
@@ -162697,7 +162902,7 @@ bdd
 bdd
 tmE
 ter
-csv
+csF
 bdg
 jLS
 xdP
@@ -162774,7 +162979,7 @@ uMk
 vbI
 rec
 bdg
-cvd
+cvk
 iEM
 atH
 ppV
@@ -162800,7 +163005,7 @@ bdd
 eoy
 brq
 jnc
-csu
+csG
 bdg
 jLS
 frb
@@ -162875,14 +163080,14 @@ nFA
 jkD
 xgN
 vgn
-cvp
+cvv
 bdg
-cva
+cvi
 naa
 fZE
-cuB
+cuJ
 bdg
-cut
+cuB
 qMR
 aom
 aom
@@ -162898,12 +163103,12 @@ dRT
 tXb
 tXb
 fOk
-ctk
+ctu
 bdg
-csR
+cta
 oSM
 ter
-csv
+csF
 bdg
 vLg
 loy
@@ -162924,7 +163129,7 @@ wLG
 tyb
 sZH
 aVQ
-czz
+bha
 nsY
 qZy
 jfS
@@ -162983,9 +163188,9 @@ bdd
 tvl
 naa
 meQ
+cuJ
+bdg
 cuB
-bdg
-cut
 beH
 aom
 aom
@@ -163001,12 +163206,12 @@ beH
 gAj
 gAj
 beH
-ctk
+ctu
 bdg
-csR
+cta
 awE
 ter
-csw
+gvK
 bdd
 bdd
 bdd
@@ -163068,7 +163273,7 @@ kUI
 bFB
 gaQ
 iPt
-cwh
+cwk
 hgs
 sCg
 osX
@@ -163082,35 +163287,35 @@ eUf
 rIP
 eUf
 jMm
-cvl
+cvr
 fZE
 naa
 meQ
+cuJ
+bdg
 cuB
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+cub
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+ctu
 bdg
-cut
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-ctV
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-ctk
-bdg
-csR
+cta
 awE
 ter
 oSM
-css
+csE
 aDA
 mdC
 acp
@@ -163124,7 +163329,7 @@ lyq
 gjg
 bom
 qWK
-bcd
+bFJ
 aZV
 cSP
 cSH
@@ -163189,27 +163394,27 @@ wxp
 tpR
 baW
 meQ
+cuJ
+bdg
 cuB
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+ctu
 bdg
-cut
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-ctk
-bdg
-csR
+cta
 awE
 jas
 jhA
@@ -163274,20 +163479,20 @@ xgk
 oUi
 yjM
 ygB
-cwi
+cwl
 nny
 dsY
 dsY
 mBa
 pYh
-cvq
+cvw
 wMl
 aAU
 dsY
 dsY
 rwj
 xZR
-cvq
+cvw
 fZE
 meQ
 iEM
@@ -163317,21 +163522,21 @@ awE
 jnc
 awE
 oSM
-bWN
+crR
 gOS
 gOS
 mqt
 mqt
 abb
 eLu
-bWN
+crR
 xpl
 jtZ
 mqt
 mqt
 vno
-bft
-aML
+bKI
+biO
 uuI
 ihI
 fnc
@@ -163395,9 +163600,9 @@ bXm
 meQ
 iEM
 meQ
-cuB
+cuJ
 bdg
-cut
+cuB
 udi
 ddk
 dEQ
@@ -163413,9 +163618,9 @@ wka
 tTp
 veu
 mDW
-ctk
+ctu
 bdg
-csR
+cta
 awE
 jnc
 awE
@@ -163480,7 +163685,7 @@ hiP
 fEF
 czN
 jeb
-cwj
+cwm
 aNx
 obE
 jhD
@@ -163491,16 +163696,16 @@ iXT
 xoe
 aIq
 rHf
-cvD
+cvK
 osc
 jeb
 bMf
 meQ
 iEM
 meQ
-cuB
+cuJ
 bdg
-cut
+cuB
 udi
 ddk
 hgg
@@ -163516,15 +163721,15 @@ duw
 uWc
 fIZ
 mDW
-ctk
+ctu
 bdg
-csR
+cta
 awE
 jnc
 awE
 eOx
 vra
-crY
+csl
 chf
 bMq
 tJz
@@ -163535,7 +163740,7 @@ huD
 bnX
 gll
 ptj
-bhG
+bVo
 ukV
 vra
 pHh
@@ -163583,7 +163788,7 @@ cVf
 fEF
 jTt
 jeb
-cwk
+cwn
 rth
 gAA
 gAA
@@ -163595,15 +163800,15 @@ hxe
 gAA
 gAA
 rth
-cvA
+cvG
 jeb
 rrU
 meQ
 iEM
 meQ
-cuB
+cuJ
 bdg
-cut
+cuB
 ngI
 bDP
 bDP
@@ -163619,15 +163824,15 @@ xAt
 xAt
 xAt
 nNH
-ctk
+ctu
 bdg
-csR
+cta
 awE
 jnc
 awE
 uNp
 vra
-crZ
+csm
 nyQ
 cgo
 cgo
@@ -163639,7 +163844,7 @@ wDJ
 cgo
 cgo
 nyQ
-bgG
+bLn
 vra
 opV
 ter
@@ -163704,27 +163909,27 @@ wEK
 meQ
 iEM
 meQ
+cuJ
+bdg
 cuB
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+beH
+ctu
 bdg
-cut
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-beH
-ctk
-bdg
-csR
+cta
 awE
 jnc
 awE
@@ -163827,11 +164032,11 @@ iLh
 grR
 cab
 bdd
-cta
+ctj
 awE
 jnc
 awE
-csv
+csF
 cgu
 ovr
 nyQ
@@ -164000,9 +164205,9 @@ rth
 rth
 rth
 beP
-cvX
+cwc
 tPI
-cvR
+cvV
 hxe
 rth
 rth
@@ -164044,9 +164249,9 @@ nyQ
 nyQ
 nyQ
 ivs
-bWO
+crS
 clr
-bVu
+cea
 wDJ
 nyQ
 nyQ
@@ -164096,7 +164301,7 @@ ycl
 bwG
 lFL
 sNL
-cwq
+cwt
 uUo
 dWA
 nFK
@@ -164112,7 +164317,7 @@ xWd
 rth
 suR
 fZy
-cva
+cvi
 meQ
 dAm
 fEF
@@ -164140,7 +164345,7 @@ vMA
 oYi
 sIR
 awE
-csv
+csF
 cgu
 nwD
 wXH
@@ -164219,24 +164424,24 @@ hjQ
 meQ
 fNd
 oUi
-cuB
+cuJ
 bdd
 bDU
-ctv
-ctv
-ctv
+ctE
+ctE
+ctE
 kFs
-ctv
+ctE
 bqZ
 bqZ
 kFs
 bqZ
 bqZ
-ctv
+ctE
 kFs
-ctv
-ctv
-ctv
+ctE
+ctE
+ctE
 cae
 bdd
 huP
@@ -164318,7 +164523,7 @@ moI
 rth
 nBa
 jeb
-cvd
+cvk
 atH
 dAm
 aCX
@@ -164346,7 +164551,7 @@ oCb
 wwv
 sIR
 brq
-csu
+csG
 vra
 bMu
 nyQ
@@ -164397,7 +164602,7 @@ wDr
 wDr
 wDr
 wDr
-cwv
+cwy
 lSJ
 oWE
 lSJ
@@ -164421,7 +164626,7 @@ qFG
 lyh
 bfC
 jeb
-cvc
+cvj
 meQ
 dAm
 fEF
@@ -164449,17 +164654,17 @@ oSM
 oYi
 sIR
 awE
-csv
+csF
 vra
 wTw
 bNE
 eAg
 akV
-bZa
+crX
 vqI
 vWB
 bSK
-bLF
+bWU
 buM
 bUi
 asX
@@ -164552,7 +164757,7 @@ oSM
 oYi
 sIR
 awE
-csw
+gvK
 aQL
 aQN
 wsR
@@ -164603,7 +164808,7 @@ wDr
 wDr
 wDr
 wDr
-cww
+cwz
 wNz
 wNz
 wNz
@@ -164728,7 +164933,7 @@ bUU
 soX
 cIr
 bTA
-cvB
+cvH
 bSJ
 npw
 vzi
@@ -164772,7 +164977,7 @@ dAX
 bOx
 chR
 bJD
-bha
+bLr
 bJC
 bJC
 ljv
@@ -164925,19 +165130,19 @@ aLT
 aFO
 jQL
 clo
-cwe
+bcd
 bdz
 bdr
 aFj
 clg
 ack
-cvM
+bbi
 azW
 hFK
 aUj
 bSJ
 bSJ
-cva
+cvi
 eFa
 fEF
 wMB
@@ -164963,19 +165168,19 @@ bdl
 oDU
 oYi
 mkx
-csv
+csF
 aQL
 aQL
 bjs
 blA
 bno
-cov
+aFH
 brn
 bpC
 clM
 cfo
 cgq
-bLn
+aFE
 chM
 cjd
 cjA
@@ -165040,7 +165245,7 @@ kLk
 aUZ
 buN
 bSJ
-cva
+cvi
 eFa
 fEF
 wMB
@@ -165048,15 +165253,15 @@ bdl
 bDX
 bCA
 bCA
-cuk
+cut
 rbY
-bEc
+cuj
 bKA
 bCA
 bQS
 bCA
 bKA
-ctN
+bEc
 tiE
 tjl
 rIH
@@ -165066,7 +165271,7 @@ bdl
 jDz
 oYi
 mkx
-csv
+csF
 aQL
 bMA
 bMx
@@ -165127,7 +165332,7 @@ wDr
 wDr
 aLT
 aLT
-cwn
+cwr
 aMC
 atN
 bco
@@ -165141,7 +165346,7 @@ bSJ
 aDd
 kLk
 aUZ
-cvr
+cvy
 bSJ
 dQV
 eFa
@@ -165169,9 +165374,9 @@ bdl
 wPi
 oYi
 mkx
-csw
+gvK
 aQL
-csg
+csr
 bMx
 blB
 kiU
@@ -165185,7 +165390,7 @@ bJC
 sUO
 mzg
 bVn
-aSa
+bjI
 bJC
 ljv
 wDr
@@ -165230,7 +165435,7 @@ tIF
 bCk
 jkN
 aLT
-cwn
+cwr
 aMC
 bdA
 aUY
@@ -165244,15 +165449,15 @@ bSJ
 aNQ
 bfD
 aUZ
-cvr
+cvy
 bSJ
-cva
+cvi
 eFa
 fEF
-cuD
+cuK
 bdl
 bDZ
-cur
+cuz
 bri
 bLX
 bdl
@@ -165262,7 +165467,7 @@ bmD
 bNP
 bmD
 bNP
-ctO
+ctW
 mYv
 doP
 jac
@@ -165272,9 +165477,9 @@ bdl
 tkg
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 aRU
 dAb
@@ -165288,7 +165493,7 @@ bJC
 dTd
 bQA
 bVn
-aSa
+bjI
 bJC
 ljv
 dnZ
@@ -165333,7 +165538,7 @@ kjY
 bCk
 heO
 aLT
-cwn
+cwr
 aMC
 atN
 fmB
@@ -165344,15 +165549,15 @@ pXx
 clg
 kWT
 bSJ
-cvF
+cvM
 brr
 aUZ
-cvr
+cvy
 bSJ
-cva
+cvi
 eFa
 fEF
-cuD
+cuK
 bdl
 lOr
 lOr
@@ -165375,9 +165580,9 @@ bdl
 fJt
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 blB
 vJV
@@ -165388,10 +165593,10 @@ hQW
 cfo
 ckX
 bJC
-bjI
+bWO
 cjf
 bVn
-aSa
+bjI
 bJC
 ljv
 eaz
@@ -165436,7 +165641,7 @@ jEM
 jEM
 bCk
 aLT
-cwn
+cwr
 aMC
 atN
 brv
@@ -165450,12 +165655,12 @@ clE
 cIr
 brr
 aUZ
-cvr
+cvy
 bSJ
-cvd
+cvk
 dAm
 aCX
-cuE
+cuL
 mCo
 iwZ
 jFy
@@ -165475,12 +165680,12 @@ eHa
 cmo
 xAB
 mCo
-ctb
+ctk
 wwv
 sIR
-csu
+csG
 aQL
-csg
+csr
 bMx
 blB
 bnt
@@ -165494,7 +165699,7 @@ chk
 chR
 cjf
 bVn
-aSa
+bjI
 bJC
 ljv
 ljv
@@ -165539,10 +165744,10 @@ hYf
 jEM
 ikT
 aLT
-cwn
+cwr
 aMC
 atN
-lNw
+bgG
 aLT
 aPj
 bdr
@@ -165550,10 +165755,10 @@ aBR
 clg
 kWT
 bSJ
-cvG
+aSa
 brr
 aUZ
-cvr
+cvy
 bSJ
 jpW
 eFa
@@ -165583,10 +165788,10 @@ dOG
 gKw
 tgz
 aQL
-csg
+csr
 bMx
 blB
-bnu
+aML
 aQL
 aRt
 bpC
@@ -165594,10 +165799,10 @@ xYJ
 cfo
 ckX
 bJC
-bBU
+aFb
 cjf
 bVn
-aSa
+bjI
 bJC
 bXh
 lYg
@@ -165642,7 +165847,7 @@ jEM
 jEM
 ikT
 aLT
-cwn
+cwr
 aMC
 atN
 oEf
@@ -165656,12 +165861,12 @@ bSJ
 aNQ
 brr
 aUZ
-cvr
+cvy
 bSJ
-cva
+cvi
 eFa
 fEF
-cuD
+cuK
 mCo
 bEh
 bNQ
@@ -165681,12 +165886,12 @@ bKA
 cXR
 cal
 mCo
-ctc
+ctl
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 blB
 nCp
@@ -165700,7 +165905,7 @@ bJC
 dTd
 cjf
 bVn
-aSa
+bjI
 bJC
 tgm
 xhO
@@ -165745,7 +165950,7 @@ emA
 iTq
 snN
 aLT
-cwn
+cwr
 aMC
 atN
 oQs
@@ -165759,9 +165964,9 @@ bSJ
 ndg
 brr
 aUZ
-cvr
+cvy
 bSJ
-cva
+cvi
 eFa
 fEF
 bNr
@@ -165787,9 +165992,9 @@ bdl
 sXC
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 blB
 jrI
@@ -165803,7 +166008,7 @@ bJC
 eUh
 cjf
 bVn
-aSa
+bjI
 bJC
 cZp
 xhO
@@ -165848,7 +166053,7 @@ emA
 ikT
 jEM
 aLT
-cwn
+cwr
 aMC
 atN
 kiH
@@ -165862,12 +166067,12 @@ bSJ
 pUf
 brr
 aUZ
-cvr
+cvy
 bSJ
-cva
+cvi
 eFa
 fEF
-cuD
+cuK
 bdl
 brp
 bZr
@@ -165884,15 +166089,15 @@ bxg
 bZr
 bNQ
 bNQ
-cty
+ctF
 bGz
 egD
 oQn
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 blB
 pKE
@@ -165906,7 +166111,7 @@ bJC
 chP
 cjf
 bVn
-aSa
+bjI
 bJC
 tgm
 xhO
@@ -165951,7 +166156,7 @@ emA
 qGC
 jEM
 aLT
-cwn
+cwr
 aMC
 atN
 lNw
@@ -165962,15 +166167,15 @@ moM
 clg
 clZ
 bSJ
-cvF
+cvM
 brr
 aUZ
-cvr
+cvy
 bSJ
 bMf
 eFa
 fEF
-cuD
+cuK
 bdl
 bEl
 wup
@@ -165993,9 +166198,9 @@ lde
 oSM
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 blB
 bnu
@@ -166006,10 +166211,10 @@ alZ
 cfo
 cdX
 bJC
-bjI
+bWO
 cjf
 bVn
-aSa
+bjI
 bJC
 xMm
 pFr
@@ -166054,7 +166259,7 @@ emA
 ikT
 jEM
 aLT
-cwn
+cwr
 aMC
 atN
 brv
@@ -166068,12 +166273,12 @@ clF
 cIr
 brr
 aUZ
-cvr
+cvy
 bSJ
-cve
+cvl
 dAm
 aCX
-cuE
+cuL
 bdl
 buz
 bZr
@@ -166090,15 +166295,15 @@ bxg
 bZr
 ibc
 uly
-ctz
+ctG
 vbR
 eGq
 uuI
 wwv
 sIR
-csu
+csG
 aQL
-csg
+csr
 bMx
 blB
 bnt
@@ -166112,7 +166317,7 @@ chl
 chR
 cjf
 bVn
-aSa
+bjI
 bJC
 qKK
 gEh
@@ -166157,7 +166362,7 @@ emA
 jEM
 ikT
 aLT
-cwn
+cwr
 aMC
 rHC
 qYp
@@ -166171,9 +166376,9 @@ bSJ
 iHl
 brr
 aUZ
-cvr
+cvy
 bSJ
-cva
+cvi
 eFa
 fEF
 hvz
@@ -166199,9 +166404,9 @@ uys
 bfd
 oYi
 mkx
-csv
+csF
 aQL
-csg
+csr
 bMx
 aRX
 cSQ
@@ -166215,7 +166420,7 @@ bJC
 chV
 cjf
 bVn
-aSa
+bjI
 bJC
 hTU
 lNk
@@ -166260,7 +166465,7 @@ emA
 rIV
 dYc
 aLT
-cwn
+cwr
 aMC
 atN
 aqF
@@ -166274,9 +166479,9 @@ bSJ
 wUj
 bTC
 aUZ
-cvr
+cvy
 bSJ
-cvf
+cvm
 qRd
 gtH
 edn
@@ -166299,12 +166504,12 @@ dyx
 eYr
 bUo
 uys
-ctd
+ctm
 rsL
 jts
 kKB
 aQL
-csg
+csr
 bMx
 blB
 sNb
@@ -166318,7 +166523,7 @@ bJC
 afZ
 rvT
 bVn
-aSa
+bjI
 bJC
 xsv
 gEh
@@ -166363,33 +166568,33 @@ emA
 jEM
 kDd
 aLT
-cwn
+cwr
 aMC
 atN
 bpL
-cwf
+cwi
 aLT
 aQT
 aEJ
 aTv
 bSJ
-cvN
+cvR
 mdB
 brr
 aUZ
-cvr
+cvy
 bSJ
-cvh
+cvn
 tcS
 mww
 sZe
 bdl
 bEp
-cus
+cuA
 wlh
 cvb
 bmC
-cud
+cuk
 lDL
 nwG
 lMw
@@ -166405,23 +166610,23 @@ uys
 wKm
 ekM
 aVM
-csK
+csT
 aQL
-csg
+csr
 bMx
 blB
 uvu
-cqi
+csc
 aQL
 mWQ
 pcf
 seg
 bJC
-bLr
+bWS
 chQ
 cjf
 bVn
-aSa
+bjI
 bJC
 cZp
 gEh
@@ -166466,7 +166671,7 @@ emA
 jEM
 ikT
 aLT
-cwn
+cwr
 aMC
 atN
 brv
@@ -166480,7 +166685,7 @@ bTA
 cIr
 brr
 aUZ
-cvr
+cvy
 bSJ
 qfI
 dpA
@@ -166505,12 +166710,12 @@ uys
 uys
 uys
 uys
-csU
+ctd
 bFX
 hza
 bSG
 aQL
-csg
+csr
 bMx
 blB
 bnt
@@ -166524,7 +166729,7 @@ bJD
 chR
 cjf
 bVn
-aSa
+bjI
 bJC
 ien
 dFL
@@ -166569,7 +166774,7 @@ emA
 sEg
 ikT
 aLT
-cwn
+cwr
 aMC
 atN
 brv
@@ -166583,7 +166788,7 @@ oiQ
 cIr
 brr
 aUZ
-cvr
+cvy
 bSJ
 oxe
 tcS
@@ -166611,9 +166816,9 @@ bdl
 eTx
 ekM
 aVM
-csK
+csT
 aQL
-csg
+csr
 bMx
 blB
 bnt
@@ -166627,7 +166832,7 @@ cdf
 chR
 cjf
 bVn
-aSa
+bjI
 bJC
 cZp
 xhO
@@ -166672,7 +166877,7 @@ emA
 jEM
 ikT
 aLT
-cwn
+cwr
 aMC
 atN
 brv
@@ -166686,9 +166891,9 @@ bTA
 cIr
 brr
 aUZ
-cvr
+cvy
 bSJ
-cvh
+cvn
 tcS
 mww
 sZe
@@ -166711,12 +166916,12 @@ fYZ
 vYC
 noj
 hpS
-cte
+ctn
 ekM
 aVM
-csK
+csT
 aQL
-csg
+csr
 bMx
 blB
 bnt
@@ -166730,7 +166935,7 @@ bJD
 chR
 cjf
 bVn
-aSa
+bjI
 bJC
 vUJ
 hCq
@@ -166775,11 +166980,11 @@ emA
 ikT
 jEM
 aLT
+cws
 cwp
-cwl
-cwg
+cwj
 bry
-bfu
+bft
 aLT
 jVr
 bTa
@@ -166789,9 +166994,9 @@ chL
 scN
 brr
 bsW
-cvs
+cvA
 bSJ
-cvh
+cvn
 noI
 dJG
 sZe
@@ -166814,16 +167019,16 @@ scH
 nzO
 kxL
 hpS
-cte
+ctn
 nzt
 jhs
-csK
+csT
 aQL
-csh
-csb
+css
+csn
 qer
 kvg
-crR
+aGf
 aQL
 lok
 huw
@@ -166833,7 +167038,7 @@ wqc
 bPZ
 aDN
 clN
-bbi
+bBU
 bJC
 xsv
 gEh
@@ -166894,7 +167099,7 @@ jbk
 bSJ
 bSJ
 bSJ
-cvh
+cvn
 ubQ
 fpM
 bEk
@@ -166920,7 +167125,7 @@ bdl
 cBC
 feo
 vuV
-csK
+csT
 aQL
 aQL
 aQL
@@ -166997,7 +167202,7 @@ hMX
 uqA
 bES
 iJS
-cvh
+cvn
 ubQ
 uPX
 rHr
@@ -167023,7 +167228,7 @@ bdl
 jLg
 uEO
 vuV
-csK
+csT
 kcl
 mvl
 bMC
@@ -167037,8 +167242,8 @@ wos
 rQA
 hjs
 aEh
-bhk
-bhk
+bLF
+bLF
 vPK
 bJC
 cZp
@@ -167090,7 +167295,7 @@ gWE
 udG
 aPl
 dRv
-cvY
+cwd
 mJj
 ljs
 hsW
@@ -167098,9 +167303,9 @@ mFO
 bJE
 urN
 hSV
-cvt
+cvB
 iJS
-cvh
+cvn
 ubQ
 slo
 bdl
@@ -167126,7 +167331,7 @@ bdl
 bdl
 udf
 iyC
-csK
+csT
 kcl
 ixW
 tPD
@@ -167193,7 +167398,7 @@ duV
 eUA
 aMz
 rGj
-cwa
+cwe
 mJj
 nCf
 mUP
@@ -167201,9 +167406,9 @@ bMy
 bJH
 eof
 aEB
-cvu
+cvC
 iJS
-cvh
+cvn
 sUk
 kwi
 lZM
@@ -167229,7 +167434,7 @@ xss
 lZM
 kYl
 amp
-csK
+csT
 kcl
 buO
 rrq
@@ -167295,10 +167500,10 @@ mhI
 bjA
 xSW
 aMz
-cwb
+cwf
 aLT
 aLT
-cvE
+cvL
 bOG
 brH
 chp
@@ -167306,7 +167511,7 @@ jRH
 nks
 bSJ
 bSJ
-cvi
+cvo
 bww
 tHF
 cvx
@@ -167409,9 +167614,9 @@ brA
 tFP
 lQz
 bSJ
-cvj
+cvp
 qIf
-cuJ
+cuR
 bbs
 bCM
 aoV
@@ -167433,9 +167638,9 @@ amL
 gsm
 amD
 bbs
-csS
+ctb
 vuV
-csK
+csT
 aQL
 jht
 blB
@@ -167492,7 +167697,7 @@ emA
 jEM
 jEM
 aLT
-cwr
+cwv
 nuN
 rfa
 ipM
@@ -167504,7 +167709,7 @@ tig
 rGj
 aPi
 aLT
-cvS
+cvW
 gip
 uTv
 bKC
@@ -167512,9 +167717,9 @@ cll
 jdm
 iaq
 bSJ
-cvh
+cvn
 qIf
-cuJ
+cuR
 bbr
 rbF
 rbF
@@ -167536,9 +167741,9 @@ rbF
 rbF
 rbF
 bbr
-csT
+ctc
 vuV
-csK
+csT
 aQL
 clk
 blB
@@ -167558,7 +167763,7 @@ pWb
 pWb
 rYp
 bKM
-aFb
+bhk
 bJC
 xhO
 lMO
@@ -167595,7 +167800,7 @@ emA
 oPF
 jEM
 aLT
-cws
+cww
 iSZ
 muy
 vug
@@ -167604,7 +167809,7 @@ tVq
 dgE
 lJO
 uRo
-cwc
+cwg
 aLT
 aLT
 hAZ
@@ -167617,7 +167822,7 @@ bSJ
 bSJ
 ylN
 qIf
-cuJ
+cuR
 bbr
 ydM
 ccQ
@@ -167639,9 +167844,9 @@ amN
 ccQ
 cdn
 bbr
-csT
+ctc
 vuV
-csK
+csT
 aQL
 aQL
 kGF
@@ -167661,7 +167866,7 @@ wWX
 wWX
 yle
 rNd
-aFE
+bhz
 bJC
 xhO
 xHa
@@ -167718,9 +167923,9 @@ jOi
 aVf
 bES
 iJS
-cvh
+cvn
 qIf
-cuJ
+cuR
 bbs
 rbF
 rbF
@@ -167742,11 +167947,11 @@ amO
 amG
 rbF
 bbs
-csT
+ctc
 vuV
-csK
+csT
 kcl
-csi
+cst
 lef
 xRj
 wJD
@@ -167754,7 +167959,7 @@ cjE
 ozT
 pDB
 kcl
-bWM
+clm
 jZv
 qgN
 bTN
@@ -167811,17 +168016,17 @@ nTl
 bwf
 vZt
 bEG
-cvY
+cwd
 mJj
-cvT
+cvX
 wgk
 dGr
 dGr
 vfx
 aVf
-cvt
+cvB
 iJS
-cvi
+cvo
 uvh
 lhs
 bbs
@@ -167855,7 +168060,7 @@ vfa
 sXw
 sXw
 fIM
-bWR
+crT
 kcl
 oMr
 uMS
@@ -167914,17 +168119,17 @@ aNc
 bwf
 iIO
 cqz
-cvY
+cwd
 mJj
-cvU
+cvY
 scy
 gEo
 scy
 bRV
 bSe
-cvu
+cvC
 iJS
-cvh
+cvn
 qIf
 apv
 bBd
@@ -167950,17 +168155,17 @@ bFp
 bBd
 amB
 vuV
-csK
+csT
 kcl
 buO
 lwJ
 cgA
 iMr
-bWS
+crU
 iMr
 wDK
 kcl
-czC
+cov
 koI
 bUr
 pQN
@@ -168007,7 +168212,7 @@ emA
 efP
 ikT
 aLT
-cwt
+cwx
 iDf
 vUb
 nuN
@@ -168027,7 +168232,7 @@ csZ
 pmq
 bSJ
 bSJ
-cvj
+cvp
 sUk
 kwi
 bBe
@@ -168053,7 +168258,7 @@ bEb
 bBe
 kYl
 amq
-csK
+csT
 aQL
 aQL
 rbH
@@ -168073,7 +168278,7 @@ uYH
 oEo
 yfm
 vio
-aFH
+bhG
 bJC
 gEh
 xhO
@@ -168110,7 +168315,7 @@ emA
 uzv
 ikT
 aLT
-cwm
+cwq
 iDf
 bUp
 cjc
@@ -168121,11 +168326,11 @@ bwg
 bCP
 jKK
 aLT
-cvV
+cwa
 hzu
 mAV
 isa
-cvH
+cvN
 vil
 clg
 hcI
@@ -168158,7 +168363,7 @@ wMI
 vuV
 oHt
 aQL
-czF
+csu
 cft
 rQV
 pqK
@@ -168176,7 +168381,7 @@ vio
 fXN
 yfm
 fXN
-aGf
+bic
 bJC
 xhO
 dFL
@@ -168235,7 +168440,7 @@ mVA
 kbc
 apV
 ubQ
-cuJ
+cuR
 bbs
 bdw
 bfo
@@ -168257,7 +168462,7 @@ lJu
 bEd
 bFs
 bbs
-csS
+ctb
 vuV
 pOW
 fzq
@@ -168338,7 +168543,7 @@ koC
 xGE
 jno
 fqw
-cuJ
+cuR
 lgy
 ccb
 xYP
@@ -168360,7 +168565,7 @@ rXk
 xYP
 jew
 laU
-csT
+ctc
 dEL
 rzy
 uCM
@@ -168424,11 +168629,11 @@ jEM
 hyb
 wVt
 aLT
-cwm
+cwq
 cjc
 uJU
 iDf
-cwd
+cwh
 aLT
 lDV
 qYQ
@@ -168437,7 +168642,7 @@ dlu
 mVA
 jOx
 clg
-cvv
+cvD
 bSJ
 nYR
 bww
@@ -168463,11 +168668,11 @@ lJu
 xYP
 hLI
 laU
-csU
+ctd
 uNQ
 gyw
 aQL
-csk
+csv
 bpC
 lkM
 qDq
@@ -168476,9 +168681,9 @@ oka
 fZZ
 tEO
 bJC
-bVg
+bWW
 fXN
-bKI
+bWP
 fXN
 mvy
 bJC
@@ -168533,16 +168738,16 @@ meY
 qHe
 dKX
 aLT
-cvW
+cwb
 scy
 vSW
 wuq
-cvJ
+cvO
 jOx
 clg
 kPJ
 bSJ
-cvh
+cvn
 wqO
 wxD
 cau
@@ -168568,22 +168773,22 @@ yht
 blq
 ddL
 eZR
-csK
+csT
 aQL
 qwL
 vqY
 lkM
 iMr
-bWS
+crU
 iMr
-bWS
+crU
 ksp
 bJC
-bVo
-bhz
+bZa
+bVg
 oer
-czA
-bhz
+bVu
+bVg
 bJC
 mCE
 gjv
@@ -168645,9 +168850,9 @@ pyl
 pDt
 bSJ
 bSJ
-cvh
+cvn
 ubQ
-cuJ
+cuR
 lgy
 ccN
 xYP
@@ -168669,9 +168874,9 @@ lJu
 xYP
 wbV
 laU
-csT
+ctc
 vuV
-csK
+csT
 aQL
 aQL
 vLA
@@ -168741,16 +168946,16 @@ jEM
 ikT
 jEM
 bSJ
-cvP
+cvT
 nhx
-cvH
+cvN
 aSE
 clg
 hcI
 bSJ
-cvj
+cvp
 ubQ
-cuJ
+cuR
 lgy
 ccb
 xYP
@@ -168772,15 +168977,15 @@ rXk
 xYP
 jew
 laU
-csT
+ctc
 vuV
-csK
+csT
 aQL
-csl
+csw
 bpC
 wuU
-crS
-crS
+cse
+cse
 qZX
 aQL
 gEh
@@ -168844,16 +169049,16 @@ jEM
 jEM
 jEM
 bSJ
-cvQ
+cvU
 dlu
 mVA
 aSE
 bUN
-cvv
+cvD
 abS
-cvh
+cvn
 ubQ
-cuJ
+cuR
 bbs
 ccd
 ccN
@@ -168875,16 +169080,16 @@ lJu
 huK
 jeQ
 bbs
-csT
+ctc
 vuV
-csK
+csT
 bTb
-csm
+csx
 bpC
 wuU
 gkd
 qDq
-cea
+crY
 aQL
 gEh
 xhO
@@ -168947,14 +169152,14 @@ emA
 ikT
 jEM
 bSJ
-cvQ
+cvU
 mVA
 mVA
 osA
 bcH
 cHl
 abS
-cvi
+cvo
 bww
 lhs
 bbs
@@ -168978,7 +169183,7 @@ fJO
 fJO
 fJO
 bbs
-csV
+cte
 uNQ
 gyw
 bTb
@@ -168987,7 +169192,7 @@ ejo
 niY
 qDq
 qDq
-cea
+crY
 aQL
 xhO
 gEh
@@ -169050,45 +169255,45 @@ emA
 qGC
 hyb
 bSJ
-cvE
-cvJ
+cvL
+cvO
 iff
 mVA
 dlu
-cvw
+cvE
 abS
-cvh
+cvn
 ubQ
 bqc
 tGS
-ctW
-ctW
-ctW
-ctW
-ctW
-ctW
-ctW
-ctW
-ctW
+cuc
+cuc
+cuc
+cuc
+cuc
+cuc
+cuc
+cuc
+cuc
 bTc
-ctm
-ctm
-ctm
-ctm
-ctm
-ctm
-ctm
-ctm
-ctm
+cty
+cty
+cty
+cty
+cty
+cty
+cty
+cty
+cty
 bSM
 uPE
 vuV
-csK
+csT
 bTb
-csk
+csv
 qDq
 qDq
-crV
+csh
 rou
 ksp
 aQL
@@ -169156,11 +169361,11 @@ bSJ
 bSJ
 bSJ
 bSJ
-cvE
+cvL
 iff
 kPJ
 bSJ
-cvh
+cvn
 qas
 qUO
 bTh
@@ -169188,7 +169393,7 @@ wzJ
 nmH
 xui
 aQL
-csn
+csz
 rou
 ksp
 aQL
@@ -169265,29 +169470,29 @@ oBr
 oBr
 ovQ
 apF
-ctX
-cuF
+cud
+cuM
 bqc
 nci
 mww
 nci
 nci
 bqc
-ctX
-ctX
-ctX
+cud
+cud
+cud
 rVC
-ctP
-ctP
-ctP
+ctX
+ctX
+ctX
 uPE
 cJs
 cJs
 vuV
 cJs
 uPE
+cto
 ctf
-csW
 amr
 pqw
 aQL
@@ -169374,7 +169579,7 @@ jxX
 knl
 pum
 jAj
-cul
+cuu
 kKY
 oJk
 lNR
@@ -189377,7 +189582,7 @@ baB
 aOv
 baB
 aOg
-cwG
+cwJ
 ets
 ets
 nnD
@@ -189480,7 +189685,7 @@ baB
 aRH
 baB
 aOg
-cwH
+cwK
 aZN
 aZN
 kPZ
@@ -192039,11 +192244,11 @@ bXJ
 cbj
 aTt
 bXJ
-cwK
-cwJ
+cwN
+cwM
 bZP
 bXJ
-cwI
+cwL
 bYO
 bXJ
 bXJ
@@ -193275,7 +193480,7 @@ wTM
 cbt
 bhK
 caP
-cwL
+cwO
 bgx
 caa
 bZI
@@ -195295,9 +195500,9 @@ bGh
 bGh
 wDr
 oOw
-cwV
-cwT
-cwQ
+cwZ
+cwW
+cwU
 aKt
 aKr
 aKr
@@ -195375,7 +195580,7 @@ alW
 alW
 alW
 ajU
-cwB
+cwE
 aIR
 aGz
 jsa
@@ -195500,10 +195705,10 @@ bzb
 bGh
 bGh
 wDr
-cwW
+cxa
 jcu
 gAl
-cwR
+cwV
 aKr
 aKr
 aKr
@@ -195581,10 +195786,10 @@ alW
 alW
 alW
 alW
-cwC
+cwF
 rUi
 aGz
-cwx
+cwA
 wDr
 bTp
 bTp
@@ -195605,7 +195810,7 @@ bGh
 wDr
 bAG
 aeL
-cwU
+cwY
 wDr
 wDr
 wDr
@@ -195685,7 +195890,7 @@ wDr
 wDr
 wDr
 wDr
-cwz
+cwC
 kEA
 aHm
 wDr
@@ -195706,15 +195911,15 @@ bzb
 bGh
 bGh
 wDr
-cwW
+cxa
 bAF
 gAl
-cwO
-cwO
-cwO
-cwO
-cwO
-cwM
+cwR
+cwR
+cwR
+cwR
+cwR
+cwP
 wDr
 wDr
 bGh
@@ -195782,15 +195987,15 @@ aXO
 aXu
 wDr
 aQJ
-cwF
-cwD
-cwD
-cwD
-cwD
-cwD
+cwI
+cwG
+cwG
+cwG
+cwG
+cwG
 rUi
 atG
-cwx
+cwA
 wDr
 bTp
 bTp
@@ -195912,15 +196117,15 @@ bzb
 bGh
 bGh
 wDr
-cwY
+cxb
 bAF
 bAE
-cwP
+cwT
 aKx
-cwP
-cwP
+cwT
+cwT
 aKx
-cwN
+cwQ
 wDr
 wDr
 bGh
@@ -195989,14 +196194,14 @@ aXu
 wDr
 aQJ
 arj
-cwE
-cwE
-cwE
+cwH
+cwH
+cwH
 anj
-cwE
-cwA
+cwH
+cwD
 atG
-cwy
+cwB
 wDr
 bTp
 bTp
@@ -213457,7 +213662,7 @@ cQv
 oWK
 jwr
 cpI
-cyK
+cyO
 tHr
 mqg
 udR
@@ -213779,7 +213984,7 @@ aAs
 rMj
 aAs
 aAs
-cxT
+cxW
 mPj
 omy
 sCQ
@@ -214690,7 +214895,7 @@ rbp
 cri
 euL
 aFK
-cyU
+cyX
 qRj
 xuZ
 jnD
@@ -214711,7 +214916,7 @@ vGA
 uwN
 pYX
 xuZ
-cxD
+cxH
 hXm
 fZq
 iFA
@@ -215102,7 +215307,7 @@ crC
 iPq
 pcc
 xoB
-cyV
+cyY
 fEk
 wVW
 wiN
@@ -215308,7 +215513,7 @@ kcH
 kcH
 kcH
 kcH
-cyd
+cyi
 sxW
 wVW
 aVG
@@ -215419,13 +215624,13 @@ qEk
 hNM
 wVW
 cdV
-cyc
+cyg
 bzR
 qjw
 oUG
 alX
 bzR
-cyc
+cyg
 awX
 wVW
 aEY
@@ -215720,7 +215925,7 @@ esn
 wvU
 aMx
 kcH
-cyd
+cyi
 aov
 wVW
 isn
@@ -215738,7 +215943,7 @@ cgr
 kaI
 wVW
 osz
-cxP
+cxS
 unT
 wVW
 aKn
@@ -216032,7 +216237,7 @@ ufL
 aFk
 bLv
 wVW
-cyM
+cyQ
 alX
 vxX
 azO
@@ -216441,10 +216646,10 @@ mXj
 ulo
 kJW
 agj
-cyd
+cyi
 aov
 msj
-cyN
+cyS
 teY
 eVj
 iur
@@ -216544,7 +216749,7 @@ mXj
 mXj
 mXj
 agj
-cyd
+cyi
 bLv
 wVW
 bLt
@@ -216647,7 +216852,7 @@ szf
 faE
 mXj
 agj
-cyd
+cyi
 sxW
 wVW
 aKF
@@ -216750,7 +216955,7 @@ ako
 tYM
 gLN
 agj
-cyd
+cyi
 sxW
 wVW
 cdU
@@ -216853,7 +217058,7 @@ fOv
 agc
 agc
 agj
-cyd
+cyi
 sxW
 wVW
 wVW
@@ -217162,7 +217367,7 @@ tan
 kDK
 iEz
 agj
-cyd
+cyi
 sxW
 wVW
 hmC
@@ -217265,7 +217470,7 @@ hvH
 hmV
 mXj
 agj
-cyd
+cyi
 cln
 wVW
 dlv
@@ -217279,7 +217484,7 @@ aOL
 alX
 inQ
 aCW
-cyd
+cyi
 cgv
 wVW
 sFx
@@ -217368,7 +217573,7 @@ agj
 agj
 agj
 agj
-cyV
+cyY
 fEk
 wVW
 wVW
@@ -217389,7 +217594,7 @@ wVW
 wVW
 wVW
 wVW
-cxE
+cxI
 awH
 mKq
 mKq
@@ -217464,9 +217669,9 @@ iPq
 gpY
 uBi
 meu
-czc
-cza
-cza
+czf
+czd
+czd
 xZJ
 iVE
 vTu
@@ -217476,7 +217681,7 @@ pLW
 aBW
 qOC
 eco
-cxS
+cxV
 vdL
 bLg
 aKz
@@ -217485,10 +217690,10 @@ sIQ
 xQa
 bZJ
 aCc
-cyd
+cyi
 tvw
 gio
-cxS
+cxV
 aoQ
 aMB
 bWI
@@ -217498,11 +217703,11 @@ cZb
 cfp
 iVE
 pbV
-cxl
-cxl
-cxl
+cxo
+cxo
+cxo
 oaK
-cxs
+cxv
 imt
 hrI
 tVx
@@ -217765,8 +217970,8 @@ adq
 aeW
 ajD
 anM
-czc
-czj
+czf
+czm
 aSA
 awW
 abB
@@ -217817,7 +218022,7 @@ baw
 pIV
 mor
 iKK
-cxl
+cxo
 mAp
 mAp
 lVl
@@ -217893,7 +218098,7 @@ awz
 awz
 qfh
 awz
-cyq
+cyt
 jnX
 rdz
 awF
@@ -218130,7 +218335,7 @@ cts
 aZz
 kyX
 baw
-cxe
+cxh
 trb
 aaY
 aaa
@@ -218482,7 +218687,7 @@ aaa
 aaa
 aaY
 abw
-czq
+czt
 avd
 acW
 awW
@@ -218625,7 +218830,7 @@ fGa
 azT
 aRC
 aUw
-cxG
+cxJ
 ayC
 aET
 axi
@@ -218820,7 +219025,7 @@ aEk
 aKG
 coQ
 cAR
-cyr
+cyu
 aCE
 aCs
 aCe
@@ -218894,7 +219099,7 @@ aaa
 aaa
 aaY
 abw
-czr
+czu
 awW
 ajT
 aoC
@@ -218923,7 +219128,7 @@ qNd
 bFF
 dcR
 cAR
-cyr
+cyu
 oIp
 ayg
 fyT
@@ -218954,7 +219159,7 @@ aJU
 baw
 sgU
 baw
-cxf
+cxi
 trb
 aaY
 aaa
@@ -218997,7 +219202,7 @@ aaa
 aaa
 aaY
 abw
-czs
+czv
 awW
 ajV
 ajf
@@ -219026,7 +219231,7 @@ cpl
 coX
 bAM
 cAR
-cyr
+cyu
 oIp
 qUK
 aET
@@ -219129,7 +219334,7 @@ aEl
 mBe
 atT
 cAR
-cyr
+cyu
 oIp
 mYA
 aET
@@ -219232,7 +219437,7 @@ aEn
 asf
 aDG
 cAR
-cyr
+cyu
 lSN
 qUK
 aET
@@ -219307,7 +219512,7 @@ aaf
 aaf
 abs
 adq
-czm
+czp
 awW
 awW
 oGC
@@ -219419,13 +219624,13 @@ gLl
 gLl
 gLl
 gLl
-czf
+czi
 awW
 acW
 awW
 awW
 aSJ
-cyY
+czb
 cjV
 geu
 geu
@@ -219434,26 +219639,26 @@ cdd
 geu
 aEE
 oyB
-cxo
-cxo
+cxr
+cxr
 udv
-cxo
+cxr
 iKy
 gji
 iKy
-cxo
+cxr
 udv
-cxo
-cxo
-cxo
-cxo
-cxo
-cxo
+cxr
+cxr
+cxr
+cxr
+cxr
+cxr
 cdd
 oyB
 iKy
 ccS
-cxw
+cxz
 aXe
 fGg
 baw
@@ -219466,7 +219671,7 @@ vIo
 vIo
 vIo
 vIo
-cxh
+cxl
 yhI
 tTu
 btV
@@ -219513,7 +219718,7 @@ mis
 mis
 mjs
 qqn
-czn
+czq
 akc
 apg
 gLl
@@ -219616,7 +219821,7 @@ mis
 mis
 mis
 qqn
-czm
+czp
 akt
 awW
 gLl
@@ -219625,7 +219830,7 @@ mis
 mis
 mis
 gLl
-czf
+czi
 sHp
 oGC
 cka
@@ -219672,7 +219877,7 @@ ojX
 ojX
 ojX
 vIo
-cxi
+cxm
 sMM
 baw
 btV
@@ -219735,7 +219940,7 @@ gLl
 gLl
 gLl
 gLl
-cxz
+cxD
 nbH
 nyK
 rnN
@@ -219758,7 +219963,7 @@ ceo
 ajl
 cdG
 ajl
-cxH
+cxK
 aWM
 ayJ
 tJm
@@ -219925,7 +220130,7 @@ mis
 mis
 mis
 qqn
-czn
+czq
 akc
 apg
 gLl
@@ -219965,7 +220170,7 @@ cdW
 coa
 cdq
 gWG
-cxz
+cxD
 ayH
 tJm
 lST
@@ -220028,7 +220233,7 @@ qqn
 qqn
 qqn
 qqn
-czm
+czp
 akt
 qWI
 gLl
@@ -220131,7 +220336,7 @@ aag
 aag
 abs
 adq
-czm
+czp
 akt
 awW
 gLl
@@ -220187,7 +220392,7 @@ bMZ
 pep
 qTA
 vIo
-cxi
+cxm
 sMM
 baw
 pgD
@@ -220250,7 +220455,7 @@ qnA
 qnA
 qnA
 bmZ
-cxz
+cxD
 nbH
 aiK
 wAE
@@ -220337,7 +220542,7 @@ aag
 aag
 abs
 adq
-czn
+czq
 akc
 apg
 gLl
@@ -220353,7 +220558,7 @@ qnA
 qnA
 qnA
 bmZ
-cxz
+cxD
 nbH
 cjP
 dfa
@@ -220393,7 +220598,7 @@ pep
 wrI
 vIo
 vIo
-cxj
+cxn
 csI
 goL
 pgD
@@ -220439,11 +220644,11 @@ aag
 aag
 aag
 abw
-czt
+czw
 awW
 akt
 awW
-czk
+czn
 dwu
 utp
 qxS
@@ -220468,7 +220673,7 @@ wUd
 ajy
 chu
 aoe
-cys
+cyw
 cfC
 yjb
 cfS
@@ -220480,7 +220685,7 @@ fOL
 aRS
 cdu
 gWG
-cxz
+cxD
 ayH
 tJm
 bmT
@@ -220583,7 +220788,7 @@ tEi
 vtx
 vIf
 ajl
-cxz
+cxD
 ayH
 kaj
 bmT
@@ -220646,7 +220851,7 @@ aag
 aag
 abs
 adq
-czo
+czr
 aka
 aoI
 gLl
@@ -220662,7 +220867,7 @@ qnA
 qnA
 qnA
 bmZ
-cxz
+cxD
 nbH
 tJm
 aoe
@@ -220686,7 +220891,7 @@ ceb
 txW
 cdv
 gWG
-cxz
+cxD
 ayJ
 tJm
 bmT
@@ -220702,7 +220907,7 @@ vIo
 vIo
 vIo
 vIo
-cxh
+cxl
 yhI
 tTu
 pgD
@@ -220749,7 +220954,7 @@ aag
 aag
 abs
 adq
-czn
+czq
 akc
 apg
 gLl
@@ -220789,7 +220994,7 @@ cec
 alD
 cdw
 gWG
-cxz
+cxD
 ayJ
 bRQ
 bmT
@@ -220805,7 +221010,7 @@ vIo
 vIo
 vIo
 vIo
-cxj
+cxn
 csI
 goL
 pgD
@@ -220851,7 +221056,7 @@ aag
 aag
 aag
 abw
-czt
+czw
 awW
 akt
 awW
@@ -220868,7 +221073,7 @@ qnA
 qnA
 qnA
 bmZ
-cxz
+cxD
 oIp
 tJm
 aoe
@@ -220882,7 +221087,7 @@ isN
 isN
 aoe
 aoe
-cyk
+cyn
 uol
 anp
 ajl
@@ -220892,7 +221097,7 @@ rrD
 vQN
 cdx
 ajl
-cxz
+cxD
 ayJ
 tJm
 bmT
@@ -220907,7 +221112,7 @@ bmT
 vIo
 vIo
 vIo
-cxm
+cxp
 atX
 sMM
 baw
@@ -220971,7 +221176,7 @@ qnA
 qnA
 qnA
 bmZ
-cxz
+cxD
 xCB
 kaj
 aoe
@@ -220995,7 +221200,7 @@ uRt
 vQN
 cdy
 gWG
-cxz
+cxD
 ayH
 tJm
 bmT
@@ -221011,7 +221216,7 @@ vIo
 vIo
 vIo
 vIo
-cxi
+cxm
 sMM
 baw
 oby
@@ -221058,7 +221263,7 @@ aag
 aag
 abs
 adq
-czo
+czr
 aka
 aoI
 gLl
@@ -221114,7 +221319,7 @@ vIo
 vIo
 vIo
 vIo
-cxh
+cxl
 yhI
 tTu
 pgD
@@ -221263,7 +221468,7 @@ aag
 aag
 aag
 abw
-czu
+czx
 awW
 awW
 awW
@@ -221272,9 +221477,9 @@ gLl
 gLl
 gLl
 bmZ
-czg
+czj
 ajS
-cze
+czh
 bmZ
 bmZ
 bmZ
@@ -221312,9 +221517,9 @@ bmT
 bmT
 bmT
 bmT
-cxt
+cxw
 bFF
-cxq
+cxt
 bmT
 vIo
 vIo
@@ -221323,7 +221528,7 @@ vIo
 mGM
 baw
 qYC
-cxg
+cxj
 trb
 aag
 aag
@@ -221366,42 +221571,42 @@ aag
 aag
 aag
 abw
-czv
+czy
 awW
 aTm
 awW
-cxn
-cxo
-cxo
-cxo
-cxo
+cxq
+cxr
+cxr
+cxr
+cxr
 geu
 geu
 geu
-cxo
-cxo
-cxo
-cxo
-cxo
+cxr
+cxr
+cxr
+cxr
+cxr
 gre
 oIp
 qQu
 aiK
-cyQ
-cym
+cyU
+cyr
 kln
 asw
 aos
 jOG
 chy
-cyt
+cyx
 cgQ
-cym
+cyr
 cgj
 aos
 cep
 cfu
-cxU
+cxX
 fFO
 oap
 aSb
@@ -221410,19 +221615,19 @@ ccZ
 qQu
 ayJ
 kPa
-cxo
-cxo
-cxo
-cxo
-cxo
+cxr
+cxr
+cxr
+cxr
+cxr
 geu
 geu
 geu
-cxo
-cxo
-cxo
-cxo
-cxn
+cxr
+cxr
+cxr
+cxr
+cxq
 ley
 vbB
 ley
@@ -221470,7 +221675,7 @@ aag
 aag
 abs
 abs
-czm
+czp
 awW
 awW
 wAE
@@ -221573,7 +221778,7 @@ aag
 aag
 aag
 abs
-czm
+czp
 vGQ
 ajE
 wAE
@@ -221693,7 +221898,7 @@ abE
 abE
 abE
 abE
-cxI
+cxL
 dNv
 rSW
 ajl
@@ -221715,7 +221920,7 @@ niL
 cee
 cdL
 ajl
-cxI
+cxL
 dYl
 rSW
 pBG
@@ -221792,7 +221997,7 @@ imS
 ezq
 aqQ
 aeT
-czb
+cze
 gbX
 pgM
 agA
@@ -223126,7 +223331,7 @@ bLO
 bLO
 aiH
 qga
-czh
+czk
 eAU
 eAU
 eAU
@@ -223459,7 +223664,7 @@ dNq
 vVs
 nDo
 nDo
-cye
+cyj
 aiV
 cdD
 vOy
@@ -223551,7 +223756,7 @@ lXl
 lGh
 dSI
 iLL
-cyO
+cyT
 vOy
 cdD
 anw
@@ -223567,7 +223772,7 @@ wLy
 eiE
 vOy
 vOy
-cxJ
+cxM
 iLL
 lRh
 lGh
@@ -224068,7 +224273,7 @@ pLE
 lGh
 bBH
 vOy
-cyF
+cyI
 ajB
 ajB
 apR
@@ -224489,7 +224694,7 @@ jVt
 uyH
 vHO
 cdD
-cyg
+cyk
 uXj
 rdt
 ceG
@@ -224663,7 +224868,7 @@ aag
 aag
 aag
 vHn
-czp
+czs
 elv
 uKd
 njn
@@ -224884,10 +225089,10 @@ cQW
 lQa
 sPb
 gtg
-cyX
-cyX
+cza
+cza
 aFS
-cxA
+cxE
 hOn
 sYU
 xCs
@@ -224906,10 +225111,10 @@ ajd
 cfg
 ceJ
 vOy
-cxK
+cxN
 sYU
 xCs
-cxA
+cxE
 kin
 axr
 ccR
@@ -225097,7 +225302,7 @@ wNC
 sfz
 yiu
 iCg
-cyJ
+cyN
 vOy
 vOy
 vOy
@@ -225506,7 +225711,7 @@ aGB
 aGi
 aiq
 xfm
-cxL
+cxO
 lGh
 xLw
 mOi
@@ -225524,7 +225729,7 @@ aAx
 aAx
 aHq
 aHq
-cxL
+cxO
 lGh
 nZK
 nIN
@@ -225609,7 +225814,7 @@ afJ
 aGl
 aFT
 xfm
-cxL
+cxO
 lGh
 xLw
 mOi
@@ -225815,7 +226020,7 @@ afL
 ahe
 afI
 ael
-cxL
+cxO
 poD
 xLw
 mOi
@@ -225918,7 +226123,7 @@ njn
 njn
 njn
 njn
-cxL
+cxO
 yiu
 aNE
 mOi
@@ -226021,7 +226226,7 @@ ahf
 fpR
 ahf
 njn
-cxL
+cxO
 yiu
 xLw
 mOi
@@ -226039,7 +226244,7 @@ rsO
 aAD
 rbB
 aHq
-cxL
+cxO
 lGh
 xLw
 auo
@@ -226124,7 +226329,7 @@ cGR
 jsA
 cGR
 njn
-cxL
+cxO
 qdJ
 xLw
 mOi
@@ -226142,7 +226347,7 @@ liJ
 kXu
 cnq
 aHq
-cxL
+cxO
 poD
 xLw
 auo
@@ -226227,7 +226432,7 @@ afO
 cGR
 jsA
 njn
-cxL
+cxO
 qdJ
 xLw
 mOi
@@ -226245,7 +226450,7 @@ cnH
 kzk
 cnR
 aHq
-cxL
+cxO
 qdJ
 xLw
 auo
@@ -226451,7 +226656,7 @@ aBj
 qmP
 uoH
 aHq
-cxL
+cxO
 lGh
 aNE
 auo
@@ -226536,7 +226741,7 @@ cGR
 jsA
 aFU
 njn
-cxL
+cxO
 poD
 xLw
 ioU
@@ -226616,17 +226821,17 @@ aXZ
 aXZ
 aXZ
 aXZ
-czx
+czA
 rBx
 mph
 aeA
-cyW
-czd
-czd
+cyZ
+czg
+czg
 axw
 bVC
 cGd
-czi
+czl
 fjo
 opu
 njn
@@ -226639,7 +226844,7 @@ cGR
 jsA
 aFV
 njn
-cxL
+cxO
 poD
 xLw
 ioU
@@ -226670,19 +226875,19 @@ nIN
 nIN
 nIN
 nIN
-cxr
+cxu
 ner
 qYd
 mRU
 lJY
 lMY
-cxd
+cxg
 qvI
-cxd
+cxg
 lJY
-cxd
+cxg
 bUX
-cwZ
+cxd
 ukC
 ukC
 ukC
@@ -226733,8 +226938,8 @@ aeA
 aeC
 aeA
 bbe
-czd
-czd
+czg
+czg
 njn
 aGM
 njn
@@ -226742,7 +226947,7 @@ afQ
 cGR
 aFW
 njn
-cxL
+cxO
 yiu
 xLw
 ioU
@@ -226770,8 +226975,8 @@ hcf
 nIN
 nhN
 nIN
-cxu
-cxd
+cxx
+cxg
 lFK
 lJY
 vcE
@@ -226822,8 +227027,8 @@ aXZ
 aXZ
 aXZ
 aXZ
-czy
-czw
+czB
+czz
 aeA
 aeA
 aje
@@ -226845,7 +227050,7 @@ njn
 njn
 njn
 njn
-cxL
+cxO
 yiu
 xLw
 ioU
@@ -226863,7 +227068,7 @@ aRi
 aAI
 aAk
 aHq
-cxL
+cxO
 lGh
 xLw
 auo
@@ -226873,7 +227078,7 @@ auo
 nIN
 lZJ
 nIN
-cxv
+cxy
 qbx
 dcp
 yeH
@@ -226887,8 +227092,8 @@ dcp
 nja
 lJY
 lJY
-cxb
-cxa
+cxf
+cxe
 ukC
 ukC
 ukC
@@ -226944,15 +227149,15 @@ ily
 njn
 eDe
 njn
+czc
 cyZ
-cyW
-cyW
+cyZ
 mdm
 wlr
 xyp
 mnf
 ioU
-cyG
+cyJ
 fXx
 aDT
 fXx
@@ -226970,9 +227175,9 @@ ogT
 azE
 bVk
 mdm
-cxy
-cxx
-cxx
+cxC
+cxA
+cxA
 nIN
 rBD
 nIN
@@ -227050,7 +227255,7 @@ oZI
 fjo
 fjo
 opu
-cxC
+cxG
 iso
 ceV
 nsH
@@ -227069,10 +227274,10 @@ jvY
 jvY
 jvY
 jvY
-cxM
+cxP
 ceV
 nsH
-cxC
+cxG
 nvz
 ner
 ner
@@ -227491,7 +227696,7 @@ aME
 aep
 dcX
 yat
-cxp
+cxs
 kUV
 vcE
 kpo
@@ -227594,7 +227799,7 @@ sHo
 aep
 cnm
 yat
-cxp
+cxs
 kUV
 vcE
 vcE
@@ -227697,7 +227902,7 @@ afk
 aep
 rZZ
 yat
-cxv
+cxy
 itR
 kKR
 vcE
@@ -227772,7 +227977,7 @@ aep
 aep
 aep
 aep
-cxN
+cxQ
 ddO
 umI
 alL
@@ -227790,7 +227995,7 @@ aOs
 aAy
 aAo
 jvY
-cxN
+cxQ
 juj
 umI
 aep
@@ -227800,7 +228005,7 @@ aep
 aep
 lla
 yat
-cxv
+cxy
 ucw
 dcp
 yeH
@@ -227875,7 +228080,7 @@ aFX
 aGt
 aFX
 adO
-cxO
+cxR
 jao
 qhT
 alL
@@ -227893,7 +228098,7 @@ aBB
 aMo
 thv
 jvY
-cxO
+cxR
 lOn
 wCe
 oIB
@@ -227903,7 +228108,7 @@ rtc
 oIB
 cnm
 yat
-cxv
+cxy
 uxC
 lJY
 auh
@@ -227960,7 +228165,7 @@ abh
 abh
 acx
 acx
-czl
+czo
 atr
 aeC
 atr
@@ -227978,7 +228183,7 @@ aGC
 aGu
 aFY
 aFJ
-cxO
+cxR
 aFd
 pKH
 alL
@@ -228012,7 +228217,7 @@ kNq
 qDB
 kNq
 kNq
-cxp
+cxs
 bXe
 vcE
 bXe
@@ -228063,7 +228268,7 @@ aad
 fTl
 taw
 acx
-czl
+czo
 atr
 aeC
 atr
@@ -228081,7 +228286,7 @@ aGD
 aGw
 aFZ
 adO
-cxO
+cxR
 qsG
 wCe
 alL
@@ -228115,7 +228320,7 @@ wDq
 aPO
 sNP
 kNq
-cxp
+cxs
 bXe
 vcE
 bXe
@@ -228166,7 +228371,7 @@ aad
 fTl
 taw
 acx
-czl
+czo
 atu
 azU
 aeC
@@ -228202,7 +228407,7 @@ jvY
 wjv
 fDG
 jvY
-cxO
+cxR
 azF
 qhT
 oIB
@@ -228218,7 +228423,7 @@ jei
 aPO
 hIX
 kNq
-cxp
+cxs
 pxJ
 swM
 vcE
@@ -228290,21 +228495,21 @@ adO
 nWf
 lOn
 acQ
-cxQ
-cyH
-cyn
+cxT
+cyK
+cys
 arq
 aBU
 arq
-cyn
-cyn
+cys
+cys
 arq
 arq
 aBU
 aBF
 aAS
 qaV
-cxQ
+cxT
 acQ
 lOn
 qhT
@@ -228390,7 +228595,7 @@ aGF
 aGx
 rYU
 aFJ
-cxO
+cxR
 qMI
 rUN
 aqg
@@ -228596,7 +228801,7 @@ adO
 adO
 adO
 adO
-cxO
+cxR
 jao
 qhT
 alO
@@ -228614,7 +228819,7 @@ mpZ
 amx
 aOC
 alO
-cxO
+cxR
 tof
 qhT
 loP
@@ -228703,7 +228908,7 @@ kYb
 jao
 qhT
 inw
-cyI
+cyM
 amx
 amx
 amx
@@ -228717,7 +228922,7 @@ aBo
 amx
 aoT
 inw
-cxO
+cxR
 tof
 nii
 loP
@@ -228802,11 +229007,11 @@ rAS
 oVo
 qbw
 cMx
-cxO
+cxR
 jao
 qhT
 inw
-cyI
+cyM
 amx
 auB
 aqh
@@ -228820,7 +229025,7 @@ aBo
 amx
 wwJ
 inw
-cxO
+cxR
 cNC
 qhT
 loP
@@ -228923,7 +229128,7 @@ aBo
 amx
 aBs
 inw
-cxO
+cxR
 cNC
 qhT
 loP
@@ -229008,7 +229213,7 @@ oVo
 qbw
 oVo
 cMx
-cxO
+cxR
 lOn
 wCe
 alO
@@ -229026,7 +229231,7 @@ mpZ
 amx
 aBs
 alO
-cxO
+cxR
 tof
 kGS
 fTF
@@ -229111,7 +229316,7 @@ qbw
 oVo
 qbw
 cMx
-cxO
+cxR
 lOn
 qhT
 alO
@@ -229214,7 +229419,7 @@ oVo
 pVh
 mSl
 cMx
-cxO
+cxR
 jao
 qhT
 alO
@@ -229232,7 +229437,7 @@ iav
 atc
 aOF
 alO
-cxO
+cxR
 cNC
 qhT
 gdS
@@ -229317,7 +229522,7 @@ cMx
 cMx
 cMx
 cMx
-cxO
+cxR
 jao
 qhT
 alO
@@ -229335,7 +229540,7 @@ aIU
 aMq
 aOG
 alO
-cxO
+cxR
 tof
 qhT
 loP
@@ -229420,7 +229625,7 @@ qbU
 yfn
 nkc
 cMx
-cxO
+cxR
 jao
 qhT
 alO
@@ -229438,7 +229643,7 @@ xBe
 xBe
 xBe
 xBe
-cxO
+cxR
 tof
 qhT
 jWh
@@ -229541,7 +229746,7 @@ aIV
 qqr
 arH
 xBe
-cxO
+cxR
 tof
 qhT
 vXd
@@ -229644,7 +229849,7 @@ azo
 aJg
 abR
 xBe
-cxO
+cxR
 tof
 wCe
 jWh
@@ -229747,7 +229952,7 @@ atv
 auV
 amE
 xBe
-cxO
+cxR
 tof
 qhT
 jWh
@@ -229832,7 +230037,7 @@ tfb
 tfb
 tfb
 ptK
-cxO
+cxR
 cNC
 qhT
 wDM
@@ -229850,7 +230055,7 @@ aBJ
 auV
 amE
 xBe
-cxO
+cxR
 cNC
 qhT
 jWh
@@ -230038,7 +230243,7 @@ nwU
 owg
 owg
 ptK
-cxO
+cxR
 tof
 qhT
 wDM
@@ -230056,7 +230261,7 @@ azp
 qJf
 anV
 xBe
-cxO
+cxR
 cNC
 qhT
 jWh
@@ -230159,7 +230364,7 @@ xBe
 xBe
 xBe
 xBe
-cxO
+cxR
 cNC
 xmP
 jWh
@@ -230244,7 +230449,7 @@ olO
 wiG
 nWN
 eNi
-cxO
+cxR
 tof
 qhT
 wDM
@@ -230258,7 +230463,7 @@ amx
 aDr
 aFw
 inw
-cxW
+cxZ
 aAV
 aoT
 alR
@@ -230347,13 +230552,13 @@ ueG
 rPt
 jyE
 eNi
-cxO
+cxR
 cNC
 qhT
 hwC
 rcS
-cyx
-cyw
+cyA
+cyz
 alO
 axL
 amA
@@ -230450,7 +230655,7 @@ iKD
 rPt
 rPt
 eNi
-cxO
+cxR
 cNC
 qhT
 alR
@@ -230553,7 +230758,7 @@ eNi
 eNi
 gIh
 eNi
-cxO
+cxR
 tof
 qhT
 alR
@@ -230567,7 +230772,7 @@ atq
 aDr
 aFz
 inw
-cxX
+cya
 ayl
 aoT
 alR
@@ -230656,7 +230861,7 @@ aWb
 dyK
 vzK
 wYY
-cxO
+cxR
 tof
 qhT
 alR
@@ -230759,7 +230964,7 @@ tii
 eJX
 sAC
 wYY
-cxO
+cxR
 tof
 qhT
 alR
@@ -230862,7 +231067,7 @@ sjj
 fzP
 sAC
 wYY
-cxO
+cxR
 cNC
 qhT
 alR
@@ -230876,7 +231081,7 @@ uxO
 aLc
 aFD
 inw
-cxY
+cyb
 xEO
 lnP
 alR
@@ -231082,7 +231287,7 @@ atc
 atc
 atc
 inw
-cxY
+cyb
 xEO
 aOV
 alR
@@ -231171,7 +231376,7 @@ oNb
 iFC
 qAA
 eNi
-cxO
+cxR
 tof
 qhT
 alR
@@ -231274,7 +231479,7 @@ eNi
 eNi
 eNi
 eNi
-cxO
+cxR
 tof
 qhT
 alO
@@ -231292,7 +231497,7 @@ alO
 alO
 alO
 alO
-cxO
+cxR
 cNC
 qhT
 jWh
@@ -231377,13 +231582,13 @@ dWX
 owg
 owg
 ptK
-cyS
+cyV
 oOZ
 hdP
-cxR
+cxU
 aPa
-cxV
-cxV
+cxY
+cxY
 alO
 aqY
 aqY
@@ -231391,10 +231596,10 @@ alO
 aqY
 aqY
 alO
-cxZ
-cxV
+cyc
+cxY
 aPa
-cxR
+cxU
 knU
 oOZ
 doX
@@ -231487,13 +231692,13 @@ hal
 uYg
 nau
 uYg
-cyi
+cyl
 bXf
-cyl
+cyq
 bVm
-cyl
+cyq
 gQO
-cyi
+cyl
 uYg
 nau
 uYg
@@ -231583,7 +231788,7 @@ kPG
 kPG
 cVw
 ptK
-cyT
+cyW
 bkb
 pvi
 aqq
@@ -231792,7 +231997,7 @@ ptK
 fLl
 fLl
 fLl
-cxZ
+cyc
 eky
 aal
 eky
@@ -231802,7 +232007,7 @@ aDQ
 aDQ
 aDQ
 aHe
-cyj
+cym
 eky
 aal
 eky
@@ -232009,7 +232214,7 @@ aBx
 eky
 jlX
 aDQ
-cya
+cyd
 wZX
 arV
 vUh
@@ -232112,7 +232317,7 @@ eky
 eky
 dLc
 aDQ
-cya
+cyd
 wZX
 arV
 wkA
@@ -232203,7 +232408,7 @@ tot
 haO
 qqS
 fLl
-cyC
+cyF
 vVu
 arV
 wZX
@@ -232215,7 +232420,7 @@ eky
 eky
 dEn
 aHe
-cya
+cyd
 wZX
 arV
 oIt
@@ -232306,7 +232511,7 @@ pbo
 haO
 xLn
 fLl
-cyD
+cyG
 mKy
 aMT
 svl
@@ -232524,7 +232729,7 @@ aHe
 aHe
 aHe
 aHe
-cyb
+cye
 bGc
 atK
 qYG
@@ -232617,7 +232822,7 @@ gJF
 gJF
 gJF
 aPw
-cyu
+cyy
 mhG
 cFn
 cYu
@@ -232720,7 +232925,7 @@ aag
 aag
 aag
 aPw
-cyy
+cyB
 aBu
 odu
 aMT
@@ -232824,7 +233029,7 @@ aKK
 aKX
 aPw
 aPw
-cyb
+cye
 bGc
 atK
 avu
@@ -233030,7 +233235,7 @@ aKK
 aKK
 aag
 aPw
-cyy
+cyB
 aBu
 aqp
 avu
@@ -233239,7 +233444,7 @@ aPw
 aHe
 aHe
 aHe
-cyu
+cyy
 eky
 wZX
 eky
@@ -233339,9 +233544,9 @@ aKK
 aKK
 aag
 jbq
-cyz
+cyC
 uRs
-cyl
+cyq
 qqu
 eky
 aal
@@ -233442,7 +233647,7 @@ aKK
 aKK
 aag
 jbq
-cyA
+cyD
 dID
 eky
 eky
@@ -233648,7 +233853,7 @@ aKK
 aKK
 etf
 ohH
-cyB
+cyE
 aDO
 atK
 eky
@@ -234067,7 +234272,7 @@ eky
 aHe
 aHe
 aHe
-cya
+cyd
 aMT
 aMT
 oOO
@@ -234575,7 +234780,7 @@ aKK
 aKK
 aag
 jbq
-cyC
+cyF
 dID
 eky
 eky
@@ -234678,7 +234883,7 @@ aKY
 aKK
 aag
 jbq
-cyD
+cyG
 dID
 eky
 eky
@@ -234781,7 +234986,7 @@ aKY
 aKK
 aag
 aPw
-cyE
+cyH
 xnz
 dqj
 eky
