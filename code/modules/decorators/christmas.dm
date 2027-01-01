@@ -5,7 +5,12 @@
 
 // define when you wanna decorate
 /datum/decorator/christmas/is_active_decor()
+	/* RUCM CHANGE
 	return is_month(12) && (is_day(24) || is_day(25))
+	*/
+	//RUCM START
+	return (is_month(DECEMBER) && (is_day(24) || is_day(25))) || (is_month(JANUARY) && (is_day(1) || is_day(2) || is_day(3)))
+	//RUCM END
 
 // define who is being decorated
 /datum/decorator/christmas/queen/get_decor_types()
