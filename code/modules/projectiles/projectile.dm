@@ -1000,24 +1000,26 @@
 
 
 /obj/projectile/proc/play_hit_effect(mob/hit_mob)
+/* RUCM CHANGE
 	if(ammo.sound_hit)
 		playsound(hit_mob, ammo.sound_hit, 50, 1)
-	//RUCM START
-	if(isxeno(hit_mob) && CONFIG_GET(flag/xeno_disable_color_flash))
-		return
-	//RUCM END
 	if(hit_mob.stat != DEAD && !isnull(hit_effect_color))
 		animation_flash_color(hit_mob, hit_effect_color)
+*/
+//RUCM START
+	play_impact_effects(hit_mob, ammo.sound_hit, FALSE)
+//RUCM END
 
 /obj/projectile/proc/play_shielded_hit_effect(mob/hit_mob)
+/* RUCM CHANGE
 	if(ammo.sound_shield_hit)
 		playsound(hit_mob, ammo.sound_shield_hit, 50, 1)
-	//RUCM START
-	if(isxeno(hit_mob) && CONFIG_GET(flag/xeno_disable_color_flash))
-		return
-	//RUCM END
 	if(hit_mob.stat != DEAD && !isnull(hit_effect_color))
 		animation_flash_color(hit_mob, hit_effect_color)
+*/
+//RUCM START
+	play_impact_effects(hit_mob, ammo.sound_shield_hit, TRUE)
+//RUCM END
 
 //----------------------------------------------------------
 				// \\
@@ -1072,7 +1074,12 @@
 	if(SEND_SIGNAL(src, COMSIG_HUMAN_PRE_BULLET_ACT, bullet) & COMPONENT_CANCEL_BULLET_ACT)
 		return
 
+/* RUCM CHANGE
 	flash_weak_pain()
+*/
+//RUCM START
+	projectile_pain_flash()
+//RUCM END
 	if(bullet.ammo.stamina_damage)
 		apply_stamina_damage(bullet.ammo.stamina_damage, bullet.def_zone, ARMOR_ENERGY) // Stamina damage is energy
 
@@ -1136,7 +1143,12 @@
 	if(damage || (ammo_flags & AMMO_SPECIAL_EMBED))
 
 		var/splatter_dir = get_dir(bullet.starting, loc)
+/* RUCM CHANGE
 		handle_blood_splatter(splatter_dir)
+*/
+//RUCM START
+		projectile_splatter(splatter_dir)
+//RUCM END
 
 		. = TRUE
 		apply_damage(damage_result, bullet.ammo.damage_type, bullet.def_zone, firer=bullet.firer, enviro=bullet.ammo.damage_enviro)
@@ -1205,7 +1217,12 @@
 		if(istype(mob))
 			mob.track_shot_hit(bullet.weapon_cause_data.cause_name, src)
 
+/* RUCM CHANGE
 	flash_weak_pain()
+*/
+//RUCM START
+	projectile_pain_flash()
+//RUCM END
 
 	if(damage > 0 && !(ammo_flags & AMMO_IGNORE_ARMOR))
 		var/armor = armor_deflection + armor_deflection_buff - armor_deflection_debuff
@@ -1245,7 +1262,12 @@
 
 	if(damage)
 		//only apply the blood splatter if we do damage
+/* RUCM CHANGE
 		handle_blood_splatter(get_dir(bullet.starting, loc))
+*/
+//RUCM START
+		projectile_splatter(get_dir(bullet.starting, loc))
+//RUCM END
 
 		apply_damage(damage_result,bullet.ammo.damage_type, bullet.def_zone, enviro=bullet.ammo.damage_enviro) //Deal the damage.
 		if(length(xeno_shields))
