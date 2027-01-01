@@ -29,7 +29,18 @@
 	var/obj/item/hardpoint/HP = tgui_input_list(usr, "Select a hardpoint.", "Switch Hardpoint", usable_hps)
 	if(!HP)
 		return
+// RUCM START
+	// A choice can return after the gunner has left or a hardpoint has been removed.
+	if(QDELETED(V) || QDELETED(M))
+		return
+	if(V.has_apc_gunner() && (M.interactee != V || V.seats[seat] != M || !(HP in V.get_activatable_hardpoints(seat))))
+		return
+// RUCM END
 
+// RUCM START
+	if(seat == VEHICLE_GUNNER && V.has_apc_gunner())
+		V.stop_apc_trigger(V.active_hp[seat])
+// RUCM END
 	var/obj/item/hardpoint/old_HP = V.active_hp[seat]
 	if(old_HP)
 		SEND_SIGNAL(old_HP, COMSIG_GUN_INTERRUPT_FIRE) //stop fire when switching away from HP
@@ -70,6 +81,10 @@
 	if(!HP)
 		return
 
+// RUCM START
+	if(seat == VEHICLE_GUNNER && V.has_apc_gunner())
+		V.stop_apc_trigger(V.active_hp[seat])
+// RUCM END
 	var/obj/item/hardpoint/old_HP = V.active_hp[seat]
 	if(old_HP)
 		SEND_SIGNAL(old_HP, COMSIG_GUN_INTERRUPT_FIRE) //stop fire when switching away from HP
@@ -204,6 +219,12 @@
 	if(!seat)
 		return
 
+// RUCM START
+	if(V.has_apc_gunner())
+		V.show_apc_controls(user, seat)
+		return
+// RUCM END
+
 	var/dat = "<b><i>Common verbs:</i></b><br>1. <b>\"A: Change Active Hardpoint\"</b> - brings up a list of all not destroyed activatable hardpoints you have access to and allows you to switch your current active hardpoint to one from the list. To activate currently selected hardpoint, click on your target. <font color='#cd6500'><b>MAKE SURE NOT TO HIT MARINES.</b></font><br>\
 	2. <b>\"G: Name Vehicle\"</b> - used to add a custom name to the vehicle. Single use. 26 characters maximum.<br> \
 	3. <b>\"I: Get Status Info\"</b> - brings up \"Vehicle Status Info\" window with all available information about your vehicle.<br> \
@@ -316,6 +337,11 @@
 	if(!seat)
 		return
 
+// RUCM START
+	// Keybindings can invoke the horn even without the driver's Vehicle verb.
+	if(V.has_apc_gunner() && V.seats[VEHICLE_DRIVER] != user)
+		return
+// RUCM END
 	if(world.time < V.next_honk)
 		to_chat(user, SPAN_WARNING("You need to wait [(V.next_honk - world.time) / 10] seconds."))
 		return

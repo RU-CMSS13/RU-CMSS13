@@ -57,6 +57,7 @@
 	)
 
 	vehicle_flags = VEHICLE_CLASS_LIGHT
+	minimap_icon_state = "apc"
 
 	mob_size_required_to_hit = MOB_SIZE_XENO
 
