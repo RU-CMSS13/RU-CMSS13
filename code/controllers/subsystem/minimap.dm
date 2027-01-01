@@ -1054,9 +1054,34 @@ SUBSYSTEM_DEF(minimaps)
 	locator_override = null
 	QDEL_NULL(locator)
 	QDEL_NULL_LIST(tool_references)
+// RUCM START
+
+/// Match the reservation itself. Different vehicle interiors may share X/Y on different Z levels.
+/datum/action/minimap/proc/find_minimap_vehicle()
+	var/turf/position = get_turf(owner)
+	if(!position)
+		return null
+	var/datum/turf_reservation/interior/cabin = SSmapping.used_turfs[position]
+	if(!istype(cabin))
+		return null
+	for(var/datum/interior/room in SSinterior.interiors)
+		if(room.reservation != cabin || !room.ready)
+			continue
+		var/obj/vehicle/multitile/carrier = room.exterior
+		if(istype(carrier) && !QDELETED(carrier) && carrier.interior == room && get_turf(carrier))
+			return carrier
+	return null
+// RUCM END
 
 /datum/action/minimap/action_activate()
 	. = ..()
+// RUCM START
+	// Resolve the actual cabin on demand, including headsets equipped after boarding.
+	if(!minimap_displayed && !locator_override && !default_overwatch_level && ishuman(owner))
+		var/obj/vehicle/multitile/carrier = find_minimap_vehicle()
+		if(carrier)
+			override_locator(carrier)
+// RUCM END
 	// Try to initialize map if it doesn't exist
 	if(!map)
 		try_initialize_map()
@@ -1104,9 +1129,15 @@ SUBSYSTEM_DEF(minimaps)
 			if(tool_references)
 				owner.client.remove_from_screen(tool_references)
 				QDEL_NULL_LIST(tool_references)
+/* RUCM CHANGE
 			var/turf/owner_turf = get_turf(owner)
 			for(var/path in tool_paths)
 				LAZYADD(tool_references, new path(null, owner_turf.z, minimap_flags, map, null))
+*/
+//RUCM START
+			for(var/path in tool_paths)
+				LAZYADD(tool_references, new path(null, map.target, minimap_flags, map, null))
+//RUCM END
 			owner.client.add_to_screen(tool_references)
 			map.show_to(owner.client)
 			owner.client.add_to_screen(locator)
@@ -1193,6 +1224,15 @@ SUBSYSTEM_DEF(minimaps)
 	var/atom/movable/new_track = to_track || owner_eye
 	if(tracking == new_track)
 		return // No work to do
+// RUCM START
+	// enter() asks before capacity and entrance checks. Do not follow a vehicle
+	// until the player is actually inside its reserved map block.
+	if(istype(to_track, /obj/vehicle/multitile) && ishuman(owner))
+		var/obj/vehicle/multitile/carrier = to_track
+		var/turf/position = get_turf(owner)
+		if(!position || !carrier.interior?.reservation || SSmapping.used_turfs[position] != carrier.interior.reservation)
+			return
+// RUCM END
 
 	if(locator_override)
 		clear_locator_override(reset_to_owner=FALSE)
@@ -1221,6 +1261,15 @@ SUBSYSTEM_DEF(minimaps)
 /// SIGNAL_HANDLER for the owner triggering COMSIG_MOVABLE_MOVED to clear the locator override
 /datum/action/minimap/proc/on_exit_check(atom/movable/source, oldloc, direction, Forced)
 	SIGNAL_HANDLER
+// RUCM START
+	if(istype(locator_override, /obj/vehicle/multitile) && ishuman(source))
+		var/obj/vehicle/multitile/carrier = locator_override
+		var/turf/position = get_turf(source)
+		if(position && carrier.interior?.reservation && SSmapping.used_turfs[position] == carrier.interior.reservation)
+			return
+	else if(istype(locator_override, /obj/vehicle/walker) && source.loc == locator_override)
+		return
+// RUCM END
 	clear_locator_override()
 
 /// SIGNAL_HANDLER for COMSIG_PARENT_QDELETING on the locator_override to clear the locator override
@@ -1296,8 +1345,17 @@ SUBSYSTEM_DEF(minimaps)
 
 	// Try to trigger z-level loading if it doesn't exist
 	var/turf/tracking_turf = get_turf(tracking)
+//RUCM START
+	if(!tracking_turf)
+		return FALSE
+//RUCM END
 	if(!SSminimaps.minimaps_by_z["[tracking_turf.z]"])
+/* RUCM CHANGE
 		if(!tracking_turf || !SSmapping.z_list || tracking_turf.z > length(SSmapping.z_list))
+*/
+//RUCM START
+		if(!SSmapping.z_list || tracking_turf.z > length(SSmapping.z_list))
+//RUCM END
 			return FALSE
 		var/datum/space_level/z_level = SSmapping.z_list[tracking_turf.z]
 		if(z_level)
@@ -1314,12 +1372,22 @@ SUBSYSTEM_DEF(minimaps)
 
 /datum/action/minimap/remove_from(mob/mob)
 	toggle_minimap(FALSE)
+// RUCM START
+	if(istype(locator_override, /obj/vehicle/multitile))
+		clear_locator_override()
+// RUCM END
 	UnregisterSignal(locator_override || mob, COMSIG_MOVABLE_Z_CHANGED)
 	return ..()
 
 /// SIGNAL_HANDLER for COMSIG_MOVABLE_Z_CHANGED when the tracked atom changes zlevel to update the viewed map
 /datum/action/minimap/proc/on_z_change(atom/movable/source, oldz, newz)
 	SIGNAL_HANDLER
+// RUCM START
+	// A map already open during boarding must not reopen on the cabin Z.
+	if(minimap_displayed && source == owner && !locator_override && ishuman(owner) && find_minimap_vehicle())
+		toggle_minimap(FALSE)
+		return
+// RUCM END
 
 	if(minimap_displayed)
 		toggle_minimap(force_state=FALSE)
@@ -1333,10 +1401,18 @@ SUBSYSTEM_DEF(minimaps)
 			return null
 		new_map = SSminimaps.fetch_minimap_object(default_overwatch_level, minimap_flags, live, FALSE, drawing, ceiling)
 	else
+/* RUCM CHANGE
 		var/turf/owner_turf = get_turf(owner)
 		if(!owner_turf || !SSminimaps.minimaps_by_z["[owner_turf.z]"]?.hud_image)
 			return null
 		new_map = SSminimaps.fetch_minimap_object(owner_turf.z, minimap_flags, live, FALSE, drawing, ceiling)
+*/
+//RUCM START
+		var/turf/tracked_turf = get_turf(locator_override ? locator_override : owner)
+		if(!tracked_turf || !SSminimaps.minimaps_by_z["[tracked_turf.z]"]?.hud_image)
+			return null
+		new_map = SSminimaps.fetch_minimap_object(tracked_turf.z, minimap_flags, live, FALSE, drawing, ceiling)
+//RUCM END
 	change_map(new_map)
 	return map
 
@@ -2262,7 +2338,18 @@ SUBSYSTEM_DEF(minimaps)
 	var/ship_zs = SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
 	var/ceiling = user.client.prefs?.show_minimap_ceiling_protection
 	var/turf/user_turf = get_turf(user)
+//RUCM START
+	if(!user_turf)
+		return
+//RUCM END
 
+// RUCM START
+	var/datum/action/minimap/active_map = locate() in user.actions
+	if(istype(active_map?.locator_override, /obj/vehicle/multitile))
+		user_turf = get_turf(active_map.locator_override)
+		if(!user_turf)
+			return
+// RUCM END
 	var/atom/movable/screen/minimap/new_linked_map
 	if(SSmapping.level_has_any_trait(linked_map.target, list(ZTRAIT_GROUND)))
 		if(SSmapping.level_has_any_trait(user_turf?.z, list(ZTRAIT_MARINE_MAIN_SHIP)))

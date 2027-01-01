@@ -319,6 +319,10 @@
 	if(ismob(A))
 		mob = A
 		for(var/datum/action/minimap/user_map in mob.actions)
+//RUCM START
+			if(istype(user_map.locator_override, /obj/vehicle/multitile))
+				user_map.toggle_minimap(FALSE)
+//RUCM END
 			user_map.clear_locator_override()
 	A.forceMove(get_turf(exit_turf))
 	update_passenger_count()
