@@ -717,8 +717,9 @@
 		if(flags_atom & NO_ZFALL)
 			cached_move_delay /= 2
 		move_delay += cached_move_delay
-		if(active_walking_legs == 1)
+		if(active_walking_legs)
 			move_delay *= 0.9
+		if(active_walking_legs == 1)
 			// The vehicle multiplies signed momentum by this factor on turns.
 			move_turn_momentum_loss_factor = 0.75
 		next_move = world.time + move_delay

@@ -291,7 +291,6 @@
 	SPAN_NOTICE("You remove [mounted_gun] from [src]."))
 
 	remove_gun(user)
-	name = initial(name)
 	owner.update_icon()
 
 
@@ -302,7 +301,7 @@
 	mounted_gun = target
 	target.gun_holder = src
 	target.forceMove(src)
-	name = "[name] with [target]"
+	name = "[initial(name)] with [target]"
 	target.flags_mounted_gun_features |= GUN_MOUNTED
 	target.callback_can_fire = CALLBACK(src, PROC_REF(can_fire))
 	target.callback_can_stop_fire = CALLBACK(src, PROC_REF(can_stop_fire))
@@ -321,6 +320,7 @@
 /obj/item/hardpoint/walker/proc/remove_gun(mob/user, delete = FALSE)
 	var/obj/item/weapon/gun/target = mounted_gun
 	mounted_gun = null
+	name = initial(name)
 	QDEL_NULL(target.callback_can_fire)
 	QDEL_NULL(target.callback_can_stop_fire)
 	QDEL_NULL(target.callback_fire_stat)
