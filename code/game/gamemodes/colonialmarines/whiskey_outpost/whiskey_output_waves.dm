@@ -1,4 +1,6 @@
+/* RUCM CHANGE
 #define WO_SPAWN_MULTIPLIER 0.9
+*/
 #define WO_SCALED_WAVE 1
 #define WO_STATIC_WAVE 2
 
@@ -10,11 +12,20 @@
 	var/datum/hive_status/hive = GLOB.hive_datum[XENO_HIVE_NORMAL]
 	hive.hive_flags |= XENO_SLASH_ALLOW_ALL //Allows harm intent for aliens
 	var/xenos_to_spawn
+/* RUCM CHANGE
 	if(wave_data.wave_type == WO_SCALED_WAVE)
 		xenos_to_spawn = max(count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)),5) * wave_data.scaling_factor * WO_SPAWN_MULTIPLIER
 	else
 		xenos_to_spawn = wave_data.number_of_xenos * WO_SPAWN_MULTIPLIER
-
+*/
+//RUCM START
+	xenos_to_spawn = wo_wave_size(xeno_wave, count_marines(SSmapping.levels_by_trait(ZTRAIT_GROUND)))
+	wo_next_wave = world.time + wo_wave_interval(xeno_wave)
+	wo_wave_members.Cut()
+	wo_main_lane = pick(2, 3)
+	wo_wave_total = xenos_to_spawn
+//RUCM END
+/* RUCM CHANGE
 	spawn_next_wave = wave_data.wave_delay
 
 	if(wave_data.wave_number == 1)
@@ -22,9 +33,83 @@
 
 	while(xenos_to_spawn-- > 0)
 		xeno_pool += pick(wave_data.wave_castes) // Adds the wave's xenos to the current pool
+*/
+//RUCM START
+	if(!length(xeno_spawns) || !length(wave_data.wave_castes))
+		message_admins("Whiskey Outpost wave [xeno_wave] has no spawn points or castes.")
+		return
+	if(xenos_to_spawn <= 0)
+		return
+	hive.hive_flags |= XENO_CONSTRUCTION_QUEEN
+	hive.hive_flags &= ~(XENO_CONSTRUCTION_NORMAL|XENO_CONSTRUCTION_LEADERS)
+	wo_ai_groups += list(list(xeno_wave, wave_data.wave_castes, xenos_to_spawn, FALSE))
+	if(!wo_ai_running)
+		wo_ai_running = TRUE
+		deploy_wo_bots()
+//RUCM END
 
+//RUCM START
+/datum/game_mode/whiskey_outpost/proc/deploy_wo_bots()
+	if(SSticker.mode != src || finished || round_finished || !SSticker.IsRoundInProgress())
+		wo_ai_groups.Cut()
+		wo_ai_running = FALSE
+		return
 
+	// Occupied tiles and a full AI registry do not consume spawns.
+	var/list/points = xeno_spawns.Copy()
+	var/budget = WO_AI_BATCH_SIZE
+	while(length(wo_ai_groups) && length(points) && budget > 0 && length(SSxeno_ai.ai_mobs) < SSxeno_ai.max_active_bots)
+		var/turf/spot = pick_n_take(points)
+		if(!spot || is_blocked_turf(spot) || istype(spot, /turf/open/space))
+			continue
+		var/list/group = wo_ai_groups[1]
+		var/wave_id = group[WO_AI_GROUP_WAVE]
+		var/caste_name = pick(group[WO_AI_GROUP_CASTES])
+		budget--
+		var/mob/living/carbon/xenomorph/alien = spawn_ai_xeno(spot, caste_name)
+		if(!alien)
+			continue
+		// Keep hardcore death rules and late-wave bonuses without cutting early caste HP.
+		var/base_health = alien.maxHealth
+		alien.nocrit(wave_id)
+		if(alien.maxHealth < base_health)
+			alien.maxHealth = base_health
+			alien.health = base_health
+		// The tail identifies the newest group even when wave 15 repeats.
+		if(length(wo_ai_groups) == 1)
+			wo_wave_members += alien
+		var/datum/xeno_ai_brain/xeno/brain = alien.server_xeno_ai
+		// Only wave bots seek distant defenders from the southern edge of the map.
+		brain.ai_range = max(world.maxx, world.maxy)
+		brain.path_budget = WO_AI_PATH_LIMIT
+		brain.wave_mode = src
+		brain.wave_role = wo_role(alien)
+		if(!group[WO_AI_GROUP_ANNOUNCED])
+			group[WO_AI_GROUP_ANNOUNCED] = TRUE
+			announce_dchat("Whiskey Outpost wave [wave_id] has arrived. Use Join as Xeno to take control of a living AI xenomorph.")
+		group[WO_AI_GROUP_LEFT]--
+		if(group[WO_AI_GROUP_LEFT] <= 0)
+			wo_ai_groups.Cut(1, 2)
 
+	wo_ai_running = length(wo_ai_groups) > 0
+	if(wo_ai_running)
+		addtimer(CALLBACK(src, PROC_REF(deploy_wo_bots)), 0.5 SECONDS)
+
+/datum/game_mode/whiskey_outpost/proc/wo_available_xeno(mob/living/carbon/xenomorph/alien)
+	if(QDELETED(alien) || isfacehugger(alien) || islesserdrone(alien) || alien.client || alien.stat == DEAD || alien.aghosted || (alien in wo_transfers))
+		return FALSE
+	if(!(alien in GLOB.living_xeno_list) || finished || SSticker.mode != src || !SSticker.IsRoundInProgress())
+		return FALSE
+	var/area/location_area = get_area(alien)
+	if(should_block_game_interaction(alien) && (!location_area || !(location_area.flags_area & AREA_ALLOW_XENO_JOIN)))
+		return FALSE
+	if(alien.server_xeno_ai)
+		return alien.server_xeno_ai.can_control()
+	// Disconnected players retain the original grace period.
+	return alien.away_timer >= (islarva(alien) ? XENO_LEAVE_TIMER_LARVA : XENO_LEAVE_TIMER)
+//RUCM END
+
+/* RUCM CHANGE
 /datum/game_mode/whiskey_outpost/attempt_to_join_as_xeno(mob/xeno_candidate, instant_join = 0)
 	var/list/available_xenos = list()
 	var/list/unique_xenos = list()
@@ -105,9 +190,44 @@
 			if(transfer_xeno(xeno_candidate, new_xeno))
 				return TRUE
 	to_chat(xeno_candidate, "JAS01: Something went wrong, tell a coder.")
+*/
+//RUCM START
+/datum/game_mode/whiskey_outpost/attempt_to_join_as_xeno(mob/xeno_candidate, instant_join = 0)
+	if(!xeno_candidate?.client || !check_xeno_late_join(xeno_candidate))
+		return FALSE
+	var/client/requester = xeno_candidate.client
+	var/list/available_xenos = list()
+	for(var/mob/living/carbon/xenomorph/alien as anything in GLOB.living_xeno_list)
+		if(wo_available_xeno(alien))
+			available_xenos += alien
+	if(!length(available_xenos))
+		to_chat(xeno_candidate, SPAN_WARNING("There aren't any available xenomorphs."))
+		return FALSE
 
+	var/mob/living/carbon/xenomorph/chosen = tgui_input_list(xeno_candidate, "Choose a living xenomorph to control", "Join as Xeno", available_xenos, theme = "hive_status")
+	if(!chosen || !(chosen in available_xenos) || !requester || requester.mob != xeno_candidate)
+		return FALSE
+	if(!wo_available_xeno(chosen))
+		to_chat(xeno_candidate, SPAN_WARNING("That xenomorph is no longer available."))
+		return FALSE
+	if(tgui_alert(xeno_candidate, "Take control of [chosen] at its current location?", "Join as Xeno", list("Yes", "No")) != "Yes")
+		return FALSE
+	if(!requester || !xeno_candidate || requester.mob != xeno_candidate || !check_xeno_late_join(xeno_candidate))
+		return FALSE
+	if(!wo_available_xeno(chosen))
+		to_chat(xeno_candidate, SPAN_WARNING("That xenomorph is no longer available."))
+		return FALSE
 
-
+	// Reserve only after confirmation. COMSIG_MOB_LOGIN releases the AI on successful entry.
+	wo_transfers |= chosen
+	if(isnewplayer(xeno_candidate))
+		var/mob/new_player/lobby_player = xeno_candidate
+		lobby_player.close_spawn_windows()
+		lobby_player.spawning = TRUE
+	var/transferred = transfer_xeno(xeno_candidate, chosen)
+	wo_transfers -= chosen
+	return transferred
+//RUCM END
 
 /datum/whiskey_outpost_wave
 	var/wave_number = 1
@@ -205,7 +325,12 @@
 	wave_number = 7
 	wave_castes = list(XENO_CASTE_BURROWER)
 	wave_type = WO_STATIC_WAVE
+/* RUCM CHANGE
 	number_of_xenos = 4
+*/
+//RUCM START
+	number_of_xenos = 5
+//RUCM END
 	command_announcement = list(
 		"This is First Lieutenant Ike Saker, Executive Officer of Captain Naiche. The Captain is still trying to get off world contact. An engineer platoon managed to destroy the main entrance into this valley; this should give you a short break while the aliens find another way in. We are receiving reports of seismic waves occurring nearby, there might be creatures burrowing underground. Keep an eye on your defenses. I have also received word that marines evacuating from an overrun outpost are coming to reinforce you. I used to be stationed with them, those troops are top notch.",
 		"First Lieutenant Ike Saker, 3rd Battalion Command, LV-624 Garrison",
@@ -473,3 +598,4 @@
 		XENO_CASTE_BURROWER,
 	)
 	number_of_xenos = 20
+

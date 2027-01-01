@@ -69,6 +69,10 @@ GLOBAL_LIST_EMPTY(admin_ranks) //list of all ranks with associated rights
 				rights |= R_NOLOCK
 			if("spawn","create")
 				rights |= R_SPAWN
+//RUCM START
+			if("gamemaster")
+				rights |= R_GAMEMASTER
+//RUCM END
 			if("mod")
 				rights |= R_MOD
 			if("mentor")

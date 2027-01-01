@@ -206,6 +206,10 @@
 		. += "[separator]+SOUND"
 	if(rights & R_SPAWN)
 		. += "[separator]+SPAWN"
+//RUCM START
+	if(rights & R_GAMEMASTER)
+		. += "[separator]+GAMEMASTER"
+//RUCM END
 	if(rights & R_MOD)
 		. += "[separator]+MODERATOR"
 	if(rights & R_MENTOR)
