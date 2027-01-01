@@ -139,6 +139,10 @@
 	slowdata["movement_slowdown"] *= 0
 
 /mob/living/carbon/xenomorph/hellhound/handle_blood_splatter(splatter_dir)
+	//RUCM START
+	if(CONFIG_GET(flag/xeno_disable_blood_splatter))
+		return
+	//RUCM END
 	new /obj/effect/bloodsplatter/hellhound(loc, splatter_dir)
 
 /datum/behavior_delegate/hellhound_base

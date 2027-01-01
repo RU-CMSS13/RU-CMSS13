@@ -377,6 +377,10 @@
 			new_icon_state = "[damage_state_prefix]_walk_[health_threshold]"
 		else
 			new_icon_state = handle_special_wound_states(health_threshold)
+	//RUCM START
+	if(health_threshold <= 3 && CONFIG_GET(flag/xeno_disable_wound_overlay))
+		new_icon_state = "none"
+	//RUCM END
 	if(isnull(organ) && !isnull(caste.organ_type))
 		new_icon_state = "[damage_state_prefix]_dissection"
 

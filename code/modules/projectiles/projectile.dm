@@ -1002,12 +1002,20 @@
 /obj/projectile/proc/play_hit_effect(mob/hit_mob)
 	if(ammo.sound_hit)
 		playsound(hit_mob, ammo.sound_hit, 50, 1)
+	//RUCM START
+	if(isxeno(hit_mob) && CONFIG_GET(flag/xeno_disable_color_flash))
+		return
+	//RUCM END
 	if(hit_mob.stat != DEAD && !isnull(hit_effect_color))
 		animation_flash_color(hit_mob, hit_effect_color)
 
 /obj/projectile/proc/play_shielded_hit_effect(mob/hit_mob)
 	if(ammo.sound_shield_hit)
 		playsound(hit_mob, ammo.sound_shield_hit, 50, 1)
+	//RUCM START
+	if(isxeno(hit_mob) && CONFIG_GET(flag/xeno_disable_color_flash))
+		return
+	//RUCM END
 	if(hit_mob.stat != DEAD && !isnull(hit_effect_color))
 		animation_flash_color(hit_mob, hit_effect_color)
 
