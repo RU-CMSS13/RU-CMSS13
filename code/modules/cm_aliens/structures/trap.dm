@@ -90,6 +90,10 @@
 	. = ..()
 
 /obj/effect/alien/resin/trap/HasProximity(atom/movable/victim)
+//RUCM START
+	if(victim?.is_on_tank_hull())
+		return
+//RUCM END
 	if(HAS_TRAIT(victim, TRAIT_XENO_RECOGNIZED))
 		return
 

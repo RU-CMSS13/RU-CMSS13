@@ -2147,6 +2147,11 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 //RUCM END
 		gun_accuracy_mult = accuracy_mult
 		gun_scatter = scatter
+//RUCM START
+		if(user?.is_on_tank_hull() && world.time < user.tank_on_top_of.hull_motion_until)
+			gun_accuracy_mult = max(0.1, gun_accuracy_mult * 0.4)
+			gun_scatter += SCATTER_AMOUNT_TIER_4
+//RUCM END
 	else if(user && world.time - user.l_move_time < 5) //moved during the last half second
 		//accuracy and scatter penalty if the user fires unwielded right after moving
 		gun_accuracy_mult = max(0.1, gun_accuracy_mult - max(0,movement_onehanded_acc_penalty_mult * HIT_ACCURACY_MULT_TIER_3))

@@ -122,6 +122,11 @@
 
 
 /obj/item/stack/folding_barricade/attack_self(mob/user)
+//RUCM START
+	if(user?.is_on_tank_hull())
+		to_chat(user, SPAN_WARNING("You cannot deploy [src] on the hull."))
+		return
+//RUCM END
 	. = ..()
 
 	if(usr.action_busy)

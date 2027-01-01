@@ -97,6 +97,11 @@
 		. += SPAN_NOTICE("It has [rounds] round\s out of 125 rounds.")
 
 /obj/item/device/m2c_gun/proc/check_can_setup(mob/user, turf/rotate_check, turf/open/OT, list/ACR)
+//RUCM START
+	if(user?.is_on_tank_hull())
+		to_chat(user, SPAN_WARNING("You cannot deploy [src] on the hull."))
+		return FALSE
+//RUCM END
 	if(!ishuman(user) && !HAS_TRAIT(user, TRAIT_OPPOSABLE_THUMBS))
 		return FALSE
 	if(broken_gun)
