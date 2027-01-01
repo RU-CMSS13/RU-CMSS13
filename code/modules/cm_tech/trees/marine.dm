@@ -42,7 +42,10 @@ GLOBAL_LIST_EMPTY(marine_officers)
 			if(M.faction == faction)
 				return TRUE
 		if(TREE_ACCESS_MODIFY)
-			if(skillcheck(M, SKILL_INTEL, SKILL_INTEL_TRAINED))
+			//RUCM START
+			// if(skillcheck(M, SKILL_INTEL, SKILL_INTEL_TRAINED))
+			if(ishuman(M) && M.faction == faction && skillcheck(M, SKILL_INTEL, SKILL_INTEL_TRAINED))
+			//RUCM END
 				return TRUE
 
 	return FALSE
@@ -145,8 +148,11 @@ GLOBAL_LIST_EMPTY(tech_controls_marine)
 	if(!attached_tree)
 		return
 
-	var/datum/techtree/tree = GET_TREE(TREE_MARINE)
-	tree.enter_mob(usr, FALSE)
+	//RUCM START
+	// var/datum/techtree/tree = GET_TREE(TREE_MARINE)
+	// tree.enter_mob(usr, FALSE)
+	attached_tree.enter_mob(M, FALSE)
+	//RUCM END
 
 /datum/techtree/marine/on_tier_change(datum/tier/oldtier)
 	if(tier.tier < 2)

@@ -440,6 +440,12 @@ SUBSYSTEM_DEF(radio)
 			target_zs += SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
 			target_zs += SSmapping.levels_by_trait(ZTRAIT_RESERVED)
 			break
+	//RUCM START
+	var/datum/techtree/xeno_tree = GET_TREE(TREE_XENO)
+	var/datum/tech/xeno/powerup/disruption/disruption = xeno_tree?.get_node(/datum/tech/xeno/powerup/disruption)
+	if(disruption?.active && disruption.hive?.living_xeno_queen)
+		target_zs -= disruption.hive.living_xeno_queen.z
+	//RUCM END
 	if(frequency == COMM_FREQ)
 		last_command_zs = target_zs
 	return target_zs

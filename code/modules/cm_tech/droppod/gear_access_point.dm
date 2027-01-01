@@ -24,23 +24,33 @@
 		to_chat(user, SPAN_WARNING("Access denied."))
 		return
 
+	//RUCM START
+	// var/list/list_of_techs = list()
+	// /*
+	// for(var/i in GLOB.unlocked_droppod_techs)
+	// var/datum/tech/droppod/droppod_tech = i
+	// if(!droppod_tech.can_access(user))
+	// continue
+	// list_of_techs[droppod_tech.name] = droppod_tech
+	// */
+	// if(!length(list_of_techs))
+	// to_chat(user, SPAN_WARNING("No tech gear is available at the moment!"))
+	// return
+	// var/user_input = tgui_input_list(user, "Choose a tech to retrieve an item from.", name, list_of_techs)
+	// if(!user_input)
+	// return
 	var/list/list_of_techs = list()
-
-	/*
-	for(var/i in GLOB.unlocked_droppod_techs)
-		var/datum/tech/droppod/droppod_tech = i
-		if(!droppod_tech.can_access(user))
-			continue
-		list_of_techs[droppod_tech.name] = droppod_tech
-	*/
-
+	for(var/datum/tech/droppod/tech as anything in GLOB.unlocked_droppod_techs)
+		if(tech.can_access(user, src))
+			list_of_techs[tech.name] = tech
 	if(!length(list_of_techs))
-		to_chat(user, SPAN_WARNING("No tech gear is available at the moment!"))
+		to_chat(user, SPAN_WARNING("No tech gear is available to you."))
 		return
-
-	var/user_input = tgui_input_list(user, "Choose a tech to retrieve an item from.", name, list_of_techs)
-	if(!user_input)
-		return
+	var/selection = tgui_input_list(user, "Choose a tech to retrieve an item from.", name, list_of_techs)
+	var/datum/tech/droppod/selected_tech = list_of_techs[selection]
+	if(selected_tech && selected_tech.can_access(user, src))
+		selected_tech.on_pod_access(user, src)
+	//RUCM END
 
 /obj/structure/techpod_vendor/proc/get_access_permission(mob/living/carbon/human/user)
 	if(SSticker.mode == GAMEMODE_WHISKEY_OUTPOST || GLOB.master_mode == GAMEMODE_WHISKEY_OUTPOST) //all WO has lifted access restrictions

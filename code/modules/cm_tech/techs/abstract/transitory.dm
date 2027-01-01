@@ -11,14 +11,20 @@
 
 /datum/tech/transitory/check_tier_level(mob/M)
 	if(before && before != holder.tier.type)
-		to_chat(M, SPAN_WARNING("You can't unlock this node!"))
+		//RUCM START
+		if(M)
+			to_chat(M, SPAN_WARNING("You can't unlock this node!"))
+		//RUCM END
 		return
 
 	if(techs_to_unlock > 0)
 		var/amount_of_unlocked_techs = LAZYLEN(holder.unlocked_techs[before])
 
 		if(amount_of_unlocked_techs < techs_to_unlock)
-			to_chat(M, SPAN_WARNING("You must unlock [techs_to_unlock] techs from [initial(before.name)] before you can unlock this tech!"))
+			//RUCM START
+			if(M)
+				to_chat(M, SPAN_WARNING("You must unlock [techs_to_unlock] techs from [initial(before.name)] before you can unlock this tech!"))
+			//RUCM END
 			return FALSE
 
 	return TRUE
@@ -32,7 +38,10 @@
 	if(next_tier)
 		holder.tier = next_tier
 		holder.on_tier_change(previous_tier)
-		if(flags & TREE_FLAG_MARINE)
+		//RUCM START
+		// if(flags & TREE_FLAG_MARINE)
+		if(holder.flags & TREE_FLAG_MARINE)
+		//RUCM END
 			/// Due to calling parent, points will have already been spent by now.
 			var/current_points = holder.points + required_points
 			log_ares_tech(user.real_name, is_tier_changer, "ALMAYER DEFCON LEVEL INCREASED", "THREAT ASSESSMENT LEVEL INCREASED TO LEVEL [next_tier.tier].\n\nLEVEL [next_tier.tier] assets have been authorised to handle the situation.", required_points, current_points)

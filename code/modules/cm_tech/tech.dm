@@ -29,6 +29,10 @@
 /datum/tech/proc/can_unlock(mob/M)
 	SHOULD_CALL_PARENT(TRUE)
 
+	//RUCM START
+	if(!SSticker.IsRoundInProgress())
+		return FALSE
+	//RUCM END
 	if(!holder.has_access(M, TREE_ACCESS_MODIFY))
 		to_chat(M, SPAN_WARNING("You lack the necessary permission required to use this tree."))
 		return
@@ -72,16 +76,29 @@
 	unlocked = TRUE
 	to_chat(user, SPAN_HELPFUL("You have purchased the '[name]' tech node."))
 	log_admin("[key_name_admin(user)] has bought '[name]' via tech points.")
+	//RUCM START
+	/* RUCM CHANGE
 	if(!is_tier_changer)
 		var/log_details = announce_message
 		if(!log_details)
 			log_details = name
 		var/current_points = holder.points
 		log_ares_tech(user.real_name, is_tier_changer, announce_name, log_details, required_points, current_points)
+	*/
+	if((flags & TREE_FLAG_MARINE) && (holder.flags & TREE_FLAG_MARINE) && !is_tier_changer)
+		var/log_details = announce_message ? announce_message : name
+		log_ares_tech(user?.real_name, is_tier_changer, announce_name, log_details, required_points, holder.points)
+	//RUCM END
 	holder.spend_points(required_points)
-	update_icon(node)
+	//RUCM START
+	if(node)
+		update_icon(node)
+	//RUCM END
 
-	if(!(tech_flags & TECH_FLAG_NO_ANNOUNCE) && announce_message && announce_name)
+	//RUCM START
+	// if(!(tech_flags & TECH_FLAG_NO_ANNOUNCE) && announce_message && announce_name)
+	if((holder.flags & TREE_FLAG_MARINE) && !(tech_flags & TECH_FLAG_NO_ANNOUNCE) && announce_message && announce_name)
+	//RUCM END
 		marine_announcement(announce_message, announce_name, 'sound/misc/notice2.ogg', logging = ARES_LOG_NONE)
 
 	return TRUE

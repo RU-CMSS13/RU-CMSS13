@@ -40,6 +40,8 @@
 
 #define TIER_FLAG_TRANSITORY (1<<0)
 
+//RUCM START
+/* RUCM CHANGE
 #define TECH_TIER_GAMEPLAY list(\
 	/datum/tier/free,\
 	/datum/tier/one,\
@@ -50,6 +52,21 @@
 	/datum/tier/three_transition_four,\
 	/datum/tier/four\
 )
+*/
+#define TECH_TIER_GAMEPLAY list(\
+	/datum/tier/free,\
+	/datum/tier/one,\
+	/datum/tier/one/additional,\
+	/datum/tier/one_transition_two,\
+	/datum/tier/two,\
+	/datum/tier/two/additional,\
+	/datum/tier/two_transition_three,\
+	/datum/tier/three,\
+	/datum/tier/three/additional,\
+	/datum/tier/three_transition_four,\
+	/datum/tier/four\
+)
+//RUCM END
 
 // Droppods
 #define DROPPOD_DROPPED (1<<0)

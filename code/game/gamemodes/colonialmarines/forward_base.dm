@@ -70,7 +70,10 @@
 	if(arc_tech)
 		arc_tech.supply_pack_type = /datum/supply_packs/arc_components
 		arc_tech.name = "ARC Components"
-		arc_tech.node.name = arc_tech.name
+		//RUCM START
+		if(arc_tech.node)
+			arc_tech.node.name = arc_tech.name
+		//RUCM END
 		arc_tech.desc = "Purchases the components needed for the broken ARC in the base garage. Components are delivered through ASRS."
 		arc_tech.announce_name = "ARC COMPONENTS AUTHORIZED"
 		arc_tech.announce_message = "Replacement components for the base's ARC have been authorized and will be delivered through ASRS."

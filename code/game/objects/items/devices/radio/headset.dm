@@ -474,13 +474,21 @@
 	minimap_type = /datum/action/minimap/marine
 
 /obj/item/device/radio/headset/almayer/verb/enter_tree()
-	set name = "Enter Techtree"
-	set desc = "Enter the Marine techtree."
+	//RUCM START
+	set name = "Open Techweb"
+	set desc = "Open the Marine technology menu."
+	//RUCM END
 	set category = "Object.Techtree"
 	set src in usr
 
 	var/datum/techtree/T = GET_TREE(TREE_MARINE)
-	T.enter_mob(usr)
+	//RUCM START
+	// T.enter_mob(usr)
+	if(!T)
+		to_chat(usr, SPAN_WARNING("The technology tree is unavailable."))
+		return
+	T.enter_mob(usr, FALSE)
+	//RUCM END
 
 /obj/item/device/radio/headset/almayer/verb/give_medal_recommendation()
 	set name = "Give Medal Recommendation"

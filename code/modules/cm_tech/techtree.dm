@@ -97,16 +97,14 @@
 	entrance = locate(ceil((longest_tier*2 + 1)*0.5), 2, zlevel.z_value)
 
 /datum/techtree/ui_status(mob/user, datum/ui_state/state)
-	. = ..()
-
-	if(user.stat == DEAD)
-		return UI_UPDATE
-
-	if(has_access(user, TREE_ACCESS_MODIFY))
+	//RUCM START
+	if(!can_view_techweb(user))
+		return UI_CLOSE
+	// View-only users can browse tiers locally; all server actions check purchase access.
+	if(isobserver(user))
 		return UI_INTERACTIVE
-
-	if(has_access(user, TREE_ACCESS_VIEW))
-		. = max(., UI_UPDATE)
+	return user.shared_ui_interaction(src)
+	//RUCM END
 
 /datum/techtree/proc/set_points(number)
 	points = max(number, 0)
@@ -156,24 +154,14 @@
 	cached_unlocked_techs[T.type] = T
 
 /datum/techtree/proc/enter_mob(mob/M, force)
-	if(!M.mind || M.stat == DEAD)
+	//RUCM START
+	if(ui_status(M, null) < UI_UPDATE)
 		return FALSE
-
-	if(!has_access(M, TREE_ACCESS_VIEW) && !force)
-		to_chat(M, SPAN_WARNING("You do not have access to this tech tree."))
-		return FALSE
-
 	if(SEND_SIGNAL(M, COMSIG_MOB_ENTER_TREE, src, force) & COMPONENT_CANCEL_TREE_ENTRY)
-		return
-
-	var/tech_hologram = new/mob/hologram/techtree(entrance, M)
-
-	M.lighting_alpha = LIGHTING_PLANE_ALPHA_INVISIBLE
-	M.sync_lighting_plane_alpha()
-
-	M.RegisterSignal(tech_hologram, COMSIG_PARENT_QDELETING, TYPE_PROC_REF(/mob, reset_lighting_alpha))
-
+		return FALSE
+	tgui_interact(M)
 	return TRUE
+	//RUCM END
 
 /// `tech`: a typepath to a tech
 /datum/techtree/proc/get_unlocked_node(tech)
