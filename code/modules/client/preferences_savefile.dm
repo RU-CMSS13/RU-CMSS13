@@ -360,6 +360,10 @@
 	chat_display_preferences = savefile.tree["chat_display_preferences"]
 	toggles_ghost = savefile.tree["toggles_ghost"]
 	toggles_langchat = savefile.tree["toggles_langchat"]
+//RUCM START
+	tts_mode = savefile.tree["tts_mode"]
+	load_tts_volumes()
+//RUCM END
 	toggles_sound = savefile.tree["toggles_sound"]
 	volume_preferences = savefile.tree["volume_preferences"]
 	toggle_prefs = savefile.tree["toggle_prefs"]
@@ -393,6 +397,10 @@
 
 	xeno_prefix = savefile.tree["xeno_prefix"]
 	xeno_postfix = savefile.tree["xeno_postfix"]
+//RUCM START
+	xeno_voice = savefile.tree["xeno_voice"]
+	xeno_pitch = savefile.tree["xeno_pitch"]
+//RUCM END
 	xeno_name_ban = savefile.tree["xeno_name_ban"]
 	playtime_perks = savefile.tree["playtime_perks"]
 	skip_playtime_ranks = savefile.tree["skip_playtime_ranks"]
@@ -406,6 +414,10 @@
 	pref_job_slots = savefile.tree["pref_job_slots"]
 
 	synthetic_name = savefile.tree["synth_name"]
+//RUCM START
+	synth_voice = savefile.tree["synth_voice"]
+	synth_pitch = savefile.tree["synth_pitch"]
+//RUCM END
 	synthetic_type = savefile.tree["synth_type"]
 	synth_specialisation = savefile.tree["synth_specialisation"]
 	predator_name = savefile.tree["pred_name"]
@@ -641,14 +653,14 @@
 	pref_job_slots = sanitize_islist(pref_job_slots, list())
 
 //RUCM START
-	if(SStts.tts_enabled)
-		synth_voice = sanitize_inlist(synth_voice, GLOB.tts_voices_synth, SAFEPICK(GLOB.tts_voices_synth))
-		xeno_voice = sanitize_inlist(xeno_voice, GLOB.tts_voices_xeno, SAFEPICK(GLOB.tts_voices_xeno))
+	// Keep the saved choice even when the TTS server is still starting.
+	if(!istext(synth_voice) || !length(synth_voice))
+		synth_voice = initial(synth_voice)
+	if(!istext(xeno_voice) || !length(xeno_voice))
+		xeno_voice = initial(xeno_voice)
 	synth_pitch = sanitize_integer(synth_pitch, -12, 12, 0)
 	xeno_pitch = sanitize_integer(xeno_pitch, -12, 12, 0)
-	tts_mode = sanitize_inlist(tts_mode, list(TTS_SOUND_ENABLED, TTS_SOUND_BLIPS, TTS_SOUND_OFF), TTS_SOUND_ENABLED)
-	tts_radio_mode = sanitize_integer(tts_radio_mode, TTS_RADIO_OFF, TTS_RADIO_ALL, TTS_RADIO_BIG_VOICE_ONLY)
-	tts_hivemind_mode = sanitize_integer(tts_hivemind_mode, TTS_HIVEMIND_OFF, TTS_HIVEMIND_ALL, TTS_HIVEMIND_LEADERS)
+	tts_mode = sanitize_inlist(tts_mode, list(TTS_SOUND_ENABLED, TTS_SOUND_OFF), TTS_SOUND_ENABLED)
 //RUCM END
 
 	loadout = sanitize_loadout(loadout, owner)
@@ -702,9 +714,7 @@
 	savefile.tree["toggles_ghost"] = toggles_ghost
 	savefile.tree["toggles_langchat"] = toggles_langchat
 //RUCM START
-	savefile.tree["tts_mode"] = tts_mode
-	savefile.tree["tts_radio_mode"] = tts_radio_mode
-	savefile.tree["tts_hivemind_mode"] = tts_hivemind_mode
+	save_tts_audio(write = FALSE)
 //RUCM END
 	savefile.tree["toggles_sound"] = toggles_sound
 	savefile.tree["volume_preferences"] = volume_preferences
@@ -970,8 +980,8 @@
 	preferred_armor = sanitize_inlist(preferred_armor, GLOB.armor_style_list, "Random")
 
 //RUCM START
-	if(SStts.tts_enabled)
-		human_voice = sanitize_inlist(human_voice, gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman, "Random")
+	if(!istext(human_voice) || !length(human_voice))
+		human_voice = initial(human_voice)
 	human_voice_pitch = sanitize_integer(human_voice_pitch, -12, 12, 0)
 //RUCM END
 

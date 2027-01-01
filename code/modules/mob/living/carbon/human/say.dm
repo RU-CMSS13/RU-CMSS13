@@ -151,9 +151,6 @@
 			message += "."
 
 	for(var/message_mode in parsed["modes"])
-//RUCM START
-		var/radio_volume = 0
-//RUCM END
 		var/list/obj/item/used_radios = list()
 		switch(message_mode)
 			if(RADIO_MODE_WHISPER)
@@ -163,9 +160,6 @@
 				message_mode = null
 				FOR_DVIEW(var/obj/item/device/radio/intercom/I, 1, src, HIDE_INVISIBLE_OBSERVER)
 					used_radios += I
-//RUCM START
-					radio_volume = I.volume
-//RUCM END
 					break // remove this if we EVER have two different intercomms with DIFFERENT frequencies IN ONE ROOM
 				FOR_DVIEW_END
 			else
@@ -178,9 +172,6 @@
 //RUCM END
 					if(earpiece)
 						used_radios += earpiece
-//RUCM START
-						radio_volume = earpiece.volume
-//RUCM END
 				else
 					var/obj/item/device/megaphone/megaphone = get_active_hand()
 					if(istype(megaphone) && megaphone.amplifying) //istype necessary here
@@ -247,9 +238,6 @@
 */
 //RUCM START
 		tts_heard_list = list(list(), list(), list())
-		if(SStts.tts_enabled)
-			INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise, FALSE, radio_volume)
-
 		..(message, speaking, verb, alt_name, italics, message_range, speech_sound, sound_vol, 0, message_mode, langchat_override = langchat_override, tts_heard_list = tts_heard_list) //ohgod we should really be passing a datum here.
 
 		INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/carbon/human, say_to_radios), used_radios, message, message_mode, verb, speaking, tts_heard_list)

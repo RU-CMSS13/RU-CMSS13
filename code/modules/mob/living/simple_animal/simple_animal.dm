@@ -442,7 +442,12 @@
 			return (0)
 	return (1)
 
+/* RUCM CHANGE
 /mob/living/simple_animal/say(message)
+*/
+//RUCM START
+/mob/living/simple_animal/say(message, list/tts_heard_list)
+//RUCM END
 	if(stat)
 		return
 
@@ -460,7 +465,12 @@
 
 	message = capitalize(trim_left(message))
 
+/* RUCM CHANGE
 	..(message, null, verb, nolog = !ckey) //if the animal has a ckey then it will log the message
+*/
+//RUCM START
+	..(message, null, verb, nolog = !ckey, tts_heard_list = tts_heard_list)
+//RUCM END
 
 /mob/living/simple_animal/on_immobilized_trait_gain(datum/source)
 	. = ..()

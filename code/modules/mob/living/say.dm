@@ -143,7 +143,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(!tts_heard_list)
 		tts_heard_list = list(list(), list(), list())
 	if(SStts.tts_enabled)
-		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise)
+		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, tts_voice, tts_heard_list, 0, tts_voice_pitch, "", speaking_noise, FALSE, message_range)
 //RUCM END
 
 	for(var/dst=0; dst<=1; dst++) //Will run twice if src has a clone

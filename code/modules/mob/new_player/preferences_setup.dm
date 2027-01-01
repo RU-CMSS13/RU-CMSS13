@@ -12,8 +12,7 @@
 				gender = pick(MALE, FEMALE)
 
 //RUCM START
-	if(SStts.tts_enabled && H.has_tts_voice)
-		human_voice = SAFEPICK(gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman)
+	// Randomizing appearance must not replace the character's saved TTS voice.
 //RUCM END
 
 	skin_color = random_skin_color()

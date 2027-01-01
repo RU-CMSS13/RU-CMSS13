@@ -5,7 +5,11 @@
 	protection = CONFIG_ENTRY_LOCKED|CONFIG_ENTRY_HIDDEN
 
 /datum/config_entry/number/tts_max_concurrent_requests
-	default = 4
+	config_entry_value = 4
+	min_val = 1
+
+/datum/config_entry/number/tts_max_rps
+	config_entry_value = 8
 	min_val = 1
 
 /datum/config_entry/str_list/tts_voice_men_whitelist
@@ -13,6 +17,7 @@ GLOBAL_LIST_EMPTY(tts_voices_men)
 
 /datum/config_entry/str_list/tts_voice_woman_whitelist
 GLOBAL_LIST_EMPTY(tts_voices_woman)
+GLOBAL_LIST_EMPTY(tts_voices_human)
 
 /datum/config_entry/str_list/tts_voice_synth_whitelist
 GLOBAL_LIST_EMPTY(tts_voices_synth)
@@ -30,23 +35,23 @@ SUBSYSTEM_DEF(tts)
 	priority = 153
 	runlevels = RUNLEVEL_LOBBY | RUNLEVEL_SETUP | RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 
-	/// Queued HTTP requests that have yet to be sent. TTS requests are handled as lists rather than datums.
-	var/datum/heap/queued_http_messages
+	/// Synthesis is shared, but delivery and timing are per utterance.
+	var/datum/tts_queue/synthesis
 
-	/// An associative list of mobs mapped to a list of their own /datum/tts_request_target
+	/// Speakers mapped to their ordered lists of /datum/tts_request.
 	var/list/queued_tts_messages = list()
 
 	/// TTS audio files that are being processed on when to be played.
 	var/list/current_processing_tts_messages = list()
-
-	/// HTTP requests currently in progress but not being processed yet
-	var/list/in_process_http_messages = list()
 
 	/// HTTP requests that are being processed to see if they've been finished
 	var/list/current_processing_http_messages = list()
 
 	/// A list of available speakers, which are string identifiers of the TTS voices that can be used to generate TTS messages.
 	var/list/available_speakers = list()
+	/// Public catalog fields for the voice picker, indexed by speaker ID.
+	var/list/voice_metadata = list()
+	var/list/pronunciations = list()
 
 	/// Whether TTS is enabled or not
 	var/tts_enabled = FALSE
@@ -56,12 +61,7 @@ SUBSYSTEM_DEF(tts)
 	/// TTS messages won't play if requests took longer than this duration of time.
 	var/message_timeout = 7 SECONDS
 
-	/// The max concurrent http requests that can be made at one time. Used to prevent 1 server from overloading the tts server
-	var/max_concurrent_requests = 4
-
-	/// Used to calculate the average time it takes for a tts message to be received from the http server
-	/// For tts messages which time out, it won't keep tracking the tts message and will just assume that the message took
-	/// 7 seconds (or whatever the value of message_timeout is) to receive back a response.
+	/// Average time from enqueue to HTTP completion, in deciseconds.
 	var/average_tts_messages_time = 0
 
 /datum/controller/subsystem/tts/vv_edit_var(var_name, var_value)
@@ -71,19 +71,16 @@ SUBSYSTEM_DEF(tts)
 	return ..()
 
 /datum/controller/subsystem/tts/stat_entry(msg)
-	msg = "Active:[length(in_process_http_messages)]|Standby:[length(queued_http_messages?.L)]|Avg:[average_tts_messages_time]"
+	if(synthesis)
+		msg = "Active:[length(synthesis.active)]|Standby:[length(synthesis.waiting.L)]|Avg:[average_tts_messages_time]|Hits:[synthesis.cache_hits]|Joined:[synthesis.joined]|429:[synthesis.rate_limited]"
 	return ..()
-
-/proc/cmp_word_length_asc(datum/tts_request/a, datum/tts_request/b)
-	return length(b.message) - length(a.message)
 
 /datum/controller/subsystem/tts/Shutdown()
 	tts_enabled = FALSE
-	if (fexists("tmp/tts/"))
+	for(var/datum/tts_audio/audio in synthesis?.active)
+		UNTIL(audio.request.is_complete())
+	if(fexists("tmp/tts/"))
 		fdel("tmp/tts/")
-	for(var/datum/tts_request/data in in_process_http_messages)
-		var/datum/http_request/request = data.request
-		UNTIL(request.is_complete())
 
 /// Establishes (or re-establishes) a connection to the TTS server and updates the list of available speakers.
 /// This is blocking, so be careful when calling.
@@ -97,18 +94,34 @@ SUBSYSTEM_DEF(tts)
 		stack_trace(response.error)
 		return FALSE
 	var/list/temp_speakers = json_decode(response.body)?["voices"]
-	for(var/speaker in temp_speakers)
-		available_speakers.Add(speaker["speakers"][1])
+	available_speakers = list()
+	voice_metadata = list()
+	for(var/list/speaker as anything in temp_speakers)
+		var/list/ids = speaker["speakers"]
+		if(!islist(ids) || !length(ids))
+			continue
+		var/id = ids[1]
+		if(!istext(id) || !length(id) || voice_metadata[id])
+			continue
+		available_speakers += id
+		voice_metadata[id] = list(
+			"id" = id,
+			"category" = speaker["source"] || "Other",
+			"gender" = speaker["gender"] || "unknown",
+		)
 
 	tts_enabled = TRUE
-	if(length(CONFIG_GET(str_list/tts_voice_men_whitelist)))
-		GLOB.tts_voices_men = available_speakers & CONFIG_GET(str_list/tts_voice_men_whitelist)
+	var/list/men = CONFIG_GET(str_list/tts_voice_men_whitelist)
+	var/list/women = CONFIG_GET(str_list/tts_voice_woman_whitelist)
+	// A missing second whitelist must not unlock the entire catalog.
+	if(length(men) || length(women))
+		GLOB.tts_voices_men = available_speakers & (men || list())
+		GLOB.tts_voices_woman = available_speakers & (women || list())
+		GLOB.tts_voices_human = GLOB.tts_voices_men | GLOB.tts_voices_woman
 	else
 		GLOB.tts_voices_men = available_speakers
-	if(length(CONFIG_GET(str_list/tts_voice_woman_whitelist)))
-		GLOB.tts_voices_woman = available_speakers & CONFIG_GET(str_list/tts_voice_woman_whitelist)
-	else
 		GLOB.tts_voices_woman = available_speakers
+		GLOB.tts_voices_human = available_speakers
 	if(length(CONFIG_GET(str_list/tts_voice_synth_whitelist)))
 		GLOB.tts_voices_synth = available_speakers & CONFIG_GET(str_list/tts_voice_synth_whitelist)
 	else
@@ -137,56 +150,95 @@ SUBSYSTEM_DEF(tts)
 	if(!CONFIG_GET(string/tts_http_url))
 		return SS_INIT_NO_NEED
 
-	queued_http_messages = new /datum/heap(GLOBAL_PROC_REF(cmp_word_length_asc))
-	max_concurrent_requests = CONFIG_GET(number/tts_max_concurrent_requests)
+	synthesis = new(CONFIG_GET(number/tts_max_concurrent_requests), CONFIG_GET(number/tts_max_rps))
+	load_pronunciations()
 	if(!establish_connection_to_tts())
 		return SS_INIT_FAILURE
 	return SS_INIT_SUCCESS
 
-/datum/controller/subsystem/tts/proc/should_skip_radio_tts(client/listener, target, radio_volume)
-	var/radio_preference = listener?.prefs.tts_radio_mode
-	if(radio_preference == TTS_RADIO_ALL)
-		return FALSE
-	else if(radio_preference == TTS_RADIO_BIG_VOICE_ONLY && radio_volume >= RADIO_VOLUME_IMPORTANT)
-		return FALSE
-	return TRUE
+/datum/controller/subsystem/tts/proc/load_pronunciations()
+	var/path = "[global.config.directory]/tts_replacements.json"
+	if(!fexists(path))
+		path = "config/example/tts_replacements.json"
+	if(!fexists(path))
+		return
+	var/list/groups
+	try
+		groups = json_decode(file2text(path))
+	catch(var/exception/error)
+		log_config("Could not read TTS dictionary [path]: [error]")
+		return
+	if(!islist(groups))
+		return
+	for(var/group in groups)
+		if(!istext(group) || !islist(groups[group]))
+			continue
+		var/list/entries = groups[group]
+		for(var/word in entries)
+			if(istext(word) && istext(entries[word]) && length(entries[word]))
+				pronunciations[lowertext(word)] = entries[word]
 
-/datum/controller/subsystem/tts/proc/should_skip_hivemind_tts(client/listener, target)
-	var/hivemind_preference = listener?.prefs.tts_hivemind_mode
-	if(hivemind_preference == TTS_HIVEMIND_ALL)
-		return FALSE
-	else if(hivemind_preference == TTS_HIVEMIND_LEADERS)
-		var/mob/living/carbon/xenomorph/xeno = target
-		if(!istype(xeno))
-			return TRUE
-		if(isqueen(xeno) || IS_XENO_LEADER(xeno))
-			return FALSE
-	else if(hivemind_preference == TTS_HIVEMIND_QUEEN)
-		if(isqueen(target))
-			return FALSE
-	return TRUE
+/proc/tts_pronounce_word(word)
+	var/key = lowertext(word)
+	// These abbreviations also occur as common Russian words.
+	if((key == "об" || key == "со" || key == "ко" || key == "хо") && word != uppertext(word))
+		return word
+	return SStts.pronunciations[key] || word
 
-/datum/controller/subsystem/tts/proc/play_tts(target, list/listeners, sound/audio, volume_offset = 0, flags, radio_volume)
+/// Only random assignment depends on the character's gender.
+/datum/controller/subsystem/tts/proc/resolve_human_voice(preferred, character_gender)
+	if(preferred in GLOB.tts_voices_human)
+		return preferred
+	var/list/random_pool = character_gender == MALE ? GLOB.tts_voices_men : GLOB.tts_voices_woman
+	return resolve_voice(null, length(random_pool) ? random_pool : GLOB.tts_voices_human)
+
+/// Resolve the voice on the mob. Never write a temporary fallback into preferences.
+/datum/controller/subsystem/tts/proc/resolve_voice(preferred, list/voices, current_voice = null)
+	if(!length(voices))
+		return null
+	if(preferred in voices)
+		return preferred
+	// Updating a xeno designation should not reroll its fallback voice.
+	if(current_voice in voices)
+		return current_voice
+	return pick(voices)
+
+/datum/controller/subsystem/tts/proc/play_tts(target, list/listeners, sound/audio, volume, channel, datum/tts_request/speech)
+	if(!length(listeners))
+		return
 	for(var/mob/receiver in listeners)
-		if(!receiver.client?.prefs)
+		var/datum/preferences/prefs = receiver.client?.prefs
+		if(!prefs || prefs.tts_mode != TTS_SOUND_ENABLED || !prefs.volume_preferences[VOLUME_TTS])
 			continue
-		if(receiver.client.prefs.tts_mode == TTS_SOUND_OFF)
+		var/gain = prefs.tts_volumes[channel]
+		if(!gain)
 			continue
-		if(flags & TTS_FLAG_RADIO)
-			if(should_skip_radio_tts(receiver.client, target))
+		if(channel == TTS_RADIO)
+			if(prefs.tts_radio_mode == TTS_RADIO_OFF)
 				continue
-		else if(flags & TTS_FLAG_HIVEMIND)
-			if(should_skip_hivemind_tts(receiver.client, target, radio_volume))
+			if(prefs.tts_radio_mode == TTS_RADIO_COMMAND && listeners[receiver] < RADIO_VOLUME_IMPORTANT)
 				continue
-		playsound_client(receiver.client, audio, flags ? null : target, volume_offset, vol_cat = VOLUME_TTS)
+		if(channel == TTS_HIVEMIND && !(prefs.tts_hive_roles & speech.hive_role))
+			continue
+		// Global ghost chat is not permission to hear remote speech.
+		if(isobserver(receiver) || receiver.stat == DEAD)
+			if(channel == TTS_HIVEMIND)
+				if(!(prefs.toggles_chat & CHAT_GHOSTHIVEMIND))
+					continue
+			else if(channel == TTS_ANNOUNCEMENTS)
+				if(!(prefs.toggles_sound & SOUND_OBSERVER_ANNOUNCEMENTS))
+					continue
+			else if(!speech || !speech.can_ghost_hear(receiver, get_turf(target), channel == TTS_RADIO))
+				continue
+		// soundOutput applies the master TTS volume once.
+		playsound_client(receiver.client, audio, channel == TTS_LOCAL ? target : null, volume * gain, vol_cat = VOLUME_TTS)
 
-#define SHIFT_DATA_ARRAY(tts_message_queue, target, data) \
-	popleft(##data); \
-	if(length(##data) == 0) { \
-		##tts_message_queue -= ##target; \
-	};
-
-#define TTS_ARBRITRARY_DELAY "arbritrary delay"
+/datum/controller/subsystem/tts/proc/dequeue_speech(datum/target, list/messages)
+	var/datum/tts_request/speech = popleft(messages)
+	if(speech.audio)
+		speech.audio.pending_playbacks--
+	if(!length(messages))
+		queued_tts_messages -= target
 
 /datum/controller/subsystem/tts/fire(resumed)
 	if(!tts_enabled)
@@ -194,38 +246,30 @@ SUBSYSTEM_DEF(tts)
 		return
 
 	if(!resumed)
-		while(length(in_process_http_messages) < max_concurrent_requests && length(queued_http_messages.L) > 0)
-			var/datum/tts_request/entry = queued_http_messages.pop()
-			var/timeout = entry.start_time + message_timeout
-			if(timeout < world.time)
-				entry.timed_out = TRUE
-				continue
-			entry.start_requests()
-			in_process_http_messages += entry
-		current_processing_http_messages = in_process_http_messages.Copy()
+		if(length(synthesis.cleaned_text) && world.time >= synthesis.clear_text_at)
+			synthesis.cleaned_text.Cut()
+		if(!length(synthesis.active) && !length(synthesis.waiting.L) && !length(queued_tts_messages))
+			return
+		current_processing_http_messages = synthesis.active.Copy()
 		current_processing_tts_messages = queued_tts_messages.Copy()
 
-	// For speed
 	var/list/processing_messages = current_processing_http_messages
 	while(processing_messages.len)
-		var/datum/tts_request/current_request = processing_messages[processing_messages.len]
+		var/datum/tts_audio/audio = processing_messages[processing_messages.len]
 		processing_messages.len--
-		if(!current_request.requests_completed())
+		if(!audio.request.is_complete())
 			continue
 
-		var/datum/http_response/response = current_request.get_primary_response()
-		in_process_http_messages -= current_request
-		average_tts_messages_time = MC_AVERAGE(average_tts_messages_time, world.time - current_request.start_time)
-		var/identifier = current_request.identifier
-		if(current_request.requests_errored())
-			current_request.timed_out = TRUE
-			continue
-		current_request.audio_length = text2num(response.headers["audio-length"]) * 10
-		if(!current_request.audio_length)
-			current_request.audio_length = 0
-		current_request.audio_file = "tmp/tts/[identifier].ogg"
-		// Don't need the request anymore so we can deallocate it
-		current_request.request = null
+		average_tts_messages_time = MC_AVERAGE(average_tts_messages_time, world.time - audio.start_time)
+		synthesis.finish(audio, audio.request.into_response())
+		if(MC_TICK_CHECK)
+			return
+
+	while(length(synthesis.waiting.L))
+		var/datum/tts_audio/next_audio = synthesis.take_next(REALTIMEOFDAY, message_timeout)
+		if(!next_audio)
+			break
+		next_audio.start()
 		if(MC_TICK_CHECK)
 			return
 
@@ -238,170 +282,274 @@ SUBSYSTEM_DEF(tts)
 		var/list/data = processing_tts_messages[tts_target]
 		processing_tts_messages.len--
 		if(QDELETED(tts_target))
+			for(var/datum/tts_request/speech as anything in data)
+				if(speech.audio)
+					speech.audio.pending_playbacks--
 			queued_tts_messages -= tts_target
 			continue
 
 		var/datum/tts_request/current_target = data[1]
-		// This determines when we start the timer to time out.
-		// This is so that the TTS message doesn't get timed out if it's waiting
-		// on another TTS message to finish playing their audio.
-
-		// For example, if a TTS message plays for more than 7 seconds, which is our current timeout limit,
-		// then the next TTS message would be unable to play.
-		var/timeout_start = current_target.when_to_play
-		if(!timeout_start)
-			// In the normal case, we just set timeout to start_time as it means we aren't waiting on
-			// a TTS message to finish playing
-			timeout_start = current_target.start_time
-
-		var/timeout = timeout_start + message_timeout
-		// Here, we check if the request has timed out or not.
-		// If current_target.timed_out is set to TRUE, it means the request failed in some way
-		// and there is no TTS audio file to play.
-		if(timeout < world.time || current_target.timed_out)
-			SHIFT_DATA_ARRAY(queued_tts_messages, tts_target, data)
+		var/datum/tts_audio/clip = current_target.audio
+		// An empty entry reserves the speaker until the previous line finishes.
+		if(current_target.when_to_play > world.time)
+			continue
+		if(!clip)
+			dequeue_speech(tts_target, data)
 			continue
 
-		if(current_target.audio_file)
-			if(current_target.audio_file == TTS_ARBRITRARY_DELAY)
-				if(current_target.when_to_play < world.time)
-					SHIFT_DATA_ARRAY(queued_tts_messages, tts_target, data)
-				continue
-			var/sound/audio_file
-			if(current_target.local)
-				audio_file = new(current_target.audio_file)
-				SEND_SOUND(current_target.target, audio_file)
-				SHIFT_DATA_ARRAY(queued_tts_messages, tts_target, data)
-			else if(current_target.when_to_play < world.time)
-				audio_file = new(current_target.audio_file)
+		// Time waiting for a previous line to finish does not count towards the timeout.
+		var/timeout_start = current_target.when_to_play || current_target.start_time
+		if(clip.failed || timeout_start + message_timeout < world.time)
+			dequeue_speech(tts_target, data)
+			continue
+		if(!clip.audio_file)
+			continue
+
+		var/sound/audio_file = new(clip.audio_file)
+		if(current_target.local)
+			var/client/previewer = current_target.target
+			if(previewer.prefs?.volume_preferences[VOLUME_TTS])
+				playsound_client(previewer, audio_file, null, 60, vol_cat = VOLUME_TTS)
+		else
+			if(current_target.announcement)
+				play_tts(null, current_target.listeners[1], audio_file, 100, TTS_ANNOUNCEMENTS)
+			else
 				if(current_target.start_noise)
 					playsound(tts_target, current_target.start_noise, 5, TRUE)
 				var/turf/turf_source = get_turf(tts_target)
 				if(turf_source)
-					play_tts(turf_source, current_target.listeners[1], audio_file, current_target.volume_offset + 60)
-					play_tts(turf_source, current_target.listeners[2], audio_file, current_target.volume_offset + 30, TTS_FLAG_RADIO, current_target.radio_volume)
-					play_tts(turf_source, current_target.listeners[3], audio_file, current_target.volume_offset + 30, TTS_FLAG_HIVEMIND)
-				if(length(data) != 1)
-					var/datum/tts_request/next_target = data[2]
-					next_target.when_to_play = world.time + current_target.audio_length
-				else
-					// So that if the audio file is already playing whilst a new file comes in,
-					// it won't play in the middle of the audio file.
-					var/datum/tts_request/arbritrary_delay = new()
-					arbritrary_delay.when_to_play = world.time + current_target.audio_length
-					arbritrary_delay.audio_file = TTS_ARBRITRARY_DELAY
-					queued_tts_messages[tts_target] += arbritrary_delay
-				SHIFT_DATA_ARRAY(queued_tts_messages, tts_target, data)
+					play_tts(turf_source, current_target.listeners[1], audio_file, current_target.volume_offset + 60, TTS_LOCAL, current_target)
+					play_tts(tts_target, current_target.listeners[2], audio_file, current_target.volume_offset + 30, TTS_RADIO, current_target)
+					play_tts(tts_target, current_target.listeners[3], audio_file, current_target.volume_offset + 30, TTS_HIVEMIND, current_target)
+			if(length(data) == 1)
+				data += new /datum/tts_request()
+			var/datum/tts_request/next_target = data[2]
+			next_target.when_to_play = world.time + clip.audio_length
+		dequeue_speech(tts_target, data)
 
-
-#undef TTS_ARBRITRARY_DELAY
-
-/datum/controller/subsystem/tts/proc/queue_tts_message(datum/target, message, speaker, list/listeners, volume_offset = 0, pitch = 0, special_filters = "", start_noise = null, local = FALSE, radio_volume = 0)
-	if(!tts_enabled)
+/datum/controller/subsystem/tts/proc/queue_tts_message(datum/target, message, speaker, list/listeners, volume_offset = 0, pitch = 0, special_filters = "", start_noise = null, local = FALSE, speech_range = GLOB.world_view_size, hive_role = 0)
+	if(!tts_enabled || !message || QDELETED(target) || !(speaker in available_speakers))
 		return
 
-	// TGS updates can clear out the tmp folder, so we need to create the folder again if it no longer exists.
-	if(!fexists("tmp/tts/init.txt"))
-		rustg_file_write("rustg HTTP requests can't write to folders that don't exist, so we need to make it exist.", "tmp/tts/init.txt")
-
-	message = copytext(message,1,512)
-	for(var/char in list(
-		"+"="", "-"="", "="="", "~"="", "&"="", "*"="", "%"="", ":"="", ";"="", "_"="", "/"="",
-		"."="", ","="", "!"="", "?"="", "—"="", "'"="", "`"="",  "\""="", "\n"="",
-		"("="", ")"="", "{"="", "}"="", "<"="", ">"="", "\["="", "\]"="", "\t"="",
-		"$"="", "#"="", "@"="", "^"="", "№"="", "|"="", "�"="", "\\"="",
-	))
-		message = replacetext(message, char, "")
-
-	var/identifier = "[sha1(speaker + num2text(pitch) + special_filters + message)].[world.time]"
-	if(!(speaker in available_speakers))
+	var/datum/tts_audio/audio = synthesis.get_audio(message, speaker, pitch, special_filters)
+	if(!audio)
 		return
 
-	var/list/headers = list()
-	headers["Content-Type"] = "application/json"
-	headers["Authorization"] = "Bearer [CONFIG_GET(string/tts_http_token)]"
-	var/datum/http_request/request = new()
-	var/file_name = "tmp/tts/[identifier].ogg"
+	var/datum/tts_request/current_request = new(audio, target, listeners, volume_offset, start_noise, local, special_filters == "announce")
+	current_request.hive_role = hive_role
 
-	request.prepare(RUSTG_HTTP_METHOD_GET, "[CONFIG_GET(string/tts_http_url)]?speaker=[speaker]&effect=[url_encode(special_filters)]&pitch=[pitch]&ext=ogg&text=[message]", null, headers, file_name)
-	var/datum/tts_request/current_request = new /datum/tts_request(identifier, request, message, target, listeners, volume_offset, pitch, start_noise, local, radio_volume)
+	if(!local && isatom(target))
+		current_request.speech_origin = get_turf(target)
+		current_request.speech_range = speech_range
 
 	var/list/player_queued_tts_messages = queued_tts_messages[target]
 	if(!player_queued_tts_messages)
 		player_queued_tts_messages = list()
 		queued_tts_messages[target] = player_queued_tts_messages
+	if(length(player_queued_tts_messages) == 1)
+		var/datum/tts_request/previous = player_queued_tts_messages[1]
+		if(!previous.audio)
+			current_request.when_to_play = max(world.time, previous.when_to_play)
+			player_queued_tts_messages[1] = current_request
+			return
 	player_queued_tts_messages += current_request
-	if(length(in_process_http_messages) < max_concurrent_requests)
-		current_request.start_requests()
-		in_process_http_messages += current_request
-	else
-		queued_http_messages.insert(current_request)
 
-/// A struct containing information on an individual player or mob who has made a TTS request
+/// Per-utterance delivery state, never shared with another speaker.
 /datum/tts_request
-	/// The mob to play this TTS message on
-	var/mob/target
+	var/datum/tts_audio/audio
+	var/datum/target
 	/// The people who are going to hear this TTS message
 	/// Does nothing if local is set to TRUE
 	var/list/listeners
-	/// The HTTP request of this message
-	var/datum/http_request/request
-	/// The message itself
-	var/message
-	/// The message identifier
-	var/identifier
 	/// The volume offset to play this TTS at.
 	var/volume_offset = 0
 	/// Whether this TTS message should be sent to the target only or not.
 	var/local = FALSE
-	var/radio_volume = FALSE
+	var/announcement = FALSE
+	var/hive_role = 0
+	/// Where the line was spoken, before asynchronous synthesis.
+	var/turf/speech_origin
+	var/speech_range
 	/// The time at which this request was started
 	var/start_time
 
-	/// The audio file of this tts request.
-	var/sound/audio_file
-	/// The audio length of this tts request.
-	var/audio_length
 	/// When the audio file should play at the minimum
 	var/when_to_play = 0
-	/// Whether this request was timed out or not
-	var/timed_out = FALSE
-	/// What's the pitch adjustment?
-	var/pitch = 0
 	/// Sfx to play when the voice is ready to play.
 	var/start_noise
 
 BSQL_PROTECT_DATUM(/datum/tts_request)
 
-/datum/tts_request/New(identifier, datum/http_request/request, message, target, list/listeners, volume_offset = 0, pitch = 0, start_noise = null, local = FALSE, radio_volume = 0)
+/datum/tts_request/New(datum/tts_audio/audio, target, list/listeners, volume_offset = 0, start_noise = null, local = FALSE, announcement = FALSE)
 	. = ..()
-	src.identifier = identifier
-	src.request = request
-	src.message = message
+	src.audio = audio
+	if(audio)
+		audio.pending_playbacks++
 	src.target = target
 	src.listeners = listeners
 	src.volume_offset = volume_offset
-	src.pitch = pitch
 	src.start_noise = start_noise
 	src.local = local
-	src.radio_volume = radio_volume
+	src.announcement = announcement
 	start_time = world.time
 
-/datum/tts_request/proc/start_requests()
+/// The speaker or observer can change decks while the audio is pending.
+/datum/tts_request/proc/can_ghost_hear(mob/receiver, turf/current_source, via_radio)
+	var/turf/listener = get_turf(receiver)
+	if(!listener || !speech_origin || !current_source)
+		return FALSE
+	if(listener.z != speech_origin.z || listener.z != current_source.z)
+		return FALSE
+	if(via_radio)
+		return TRUE
+	return get_dist(listener, speech_origin) <= speech_range && get_dist(listener, current_source) <= speech_range
+
+#define TTS_CACHE_LIFETIME (30 SECONDS)
+
+/// One synthesis job per distinct API query. Never retain speakers or listeners here.
+/datum/tts_audio
+	var/key
+	var/query
+	var/message_length
+	var/start_time
+	var/last_requested
+	var/datum/http_request/request
+	var/audio_file
+	var/audio_length = 0
+	var/failed = FALSE
+	var/pending_playbacks = 0
+
+BSQL_PROTECT_DATUM(/datum/tts_audio)
+
+/datum/tts_audio/proc/start()
+	// TGS may have removed the temporary directory since initialization.
+	if(!fexists("tmp/tts/init.txt"))
+		rustg_file_write("", "tmp/tts/init.txt")
+	var/list/headers = list(
+		"Content-Type" = "application/json",
+		"Authorization" = "Bearer [CONFIG_GET(string/tts_http_token)]",
+	)
+	request = new()
+	request.prepare(RUSTG_HTTP_METHOD_GET, "[CONFIG_GET(string/tts_http_url)]?[query]", null, headers, "tmp/tts/[key].ogg")
+	query = null
 	request.begin_async()
 
-/datum/tts_request/proc/get_primary_response()
-	return request.into_response()
+/proc/cmp_word_length_asc(datum/tts_audio/a, datum/tts_audio/b)
+	return b.message_length - a.message_length
 
-/datum/tts_request/proc/requests_errored()
-	var/datum/http_response/response = request.into_response()
-	return response.errored
+/datum/tts_queue
+	var/datum/heap/waiting
+	var/list/active = list()
+	/// Includes waiting, in-flight and completed audio, but never failed requests.
+	var/list/by_key = list()
+	/// Reuse normalized input across voices during bursts, then discard the text.
+	var/list/cleaned_text = list()
+	var/clear_text_at = 0
+	var/max_concurrent_requests
+	var/max_rps
+	var/list/request_starts = list()
+	var/cache_hits = 0
+	var/joined = 0
+	var/rate_limited = 0
 
-/datum/tts_request/proc/requests_completed()
-	return request.is_complete()
+BSQL_PROTECT_DATUM(/datum/tts_queue)
 
-#undef SHIFT_DATA_ARRAY
+/datum/tts_queue/New(max_concurrent_requests, max_rps)
+	. = ..()
+	src.max_concurrent_requests = max_concurrent_requests
+	src.max_rps = max_rps
+	waiting = new /datum/heap(GLOBAL_PROC_REF(cmp_word_length_asc))
 
+/datum/tts_queue/proc/get_audio(message, speaker, pitch, special_filters)
+	var/static/regex/ignored = regex(@{"[+=~&*%:;_/.,!?—'`"\n(){}<>\[\]\t$#@^№|�\\-]"}, "g")
+	var/input_text = copytext_char(message, 1, 501)
+	message = cleaned_text[input_text]
+	if(isnull(message))
+		var/static/regex/words = regex(@{"[a-zA-Zа-яА-ЯёЁ0-9]+(?:-[a-zA-Zа-яА-ЯёЁ0-9]+)*"}, "g")
+		message = input_text
+		if(length(SStts.pronunciations))
+			message = replacetext_char(message, words, GLOBAL_PROC_REF(tts_pronounce_word))
+		message = copytext_char(trim(ignored.Replace(message, " ")), 1, 501)
+		if(!length(cleaned_text))
+			clear_text_at = world.time + 1 SECONDS
+		cleaned_text[input_text] = message
+	if(!length(message))
+		return null
+
+	var/query = "speaker=[url_encode(speaker)]&effect=[url_encode(special_filters)]&pitch=[pitch]&ext=ogg&text=[url_encode(message)]"
+	var/key = sha1(query)
+	var/datum/tts_audio/audio = by_key[key]
+	if(audio)
+		if(!audio.audio_file)
+			audio.last_requested = world.time
+			joined++
+			return audio
+		if(fexists(audio.audio_file))
+			cache_hits++
+			return audio
+		// A TGS update removed the cached file.
+		audio.failed = TRUE
+
+	audio = new()
+	audio.key = key
+	audio.query = query
+	audio.message_length = length(message)
+	audio.start_time = world.time
+	audio.last_requested = world.time
+	by_key[key] = audio
+	waiting.insert(audio)
+	return audio
+
+/// Reserve a slot only when a new HTTP request is about to start.
+/datum/tts_queue/proc/take_next(now, message_timeout)
+	while(length(waiting.L))
+		var/datum/tts_audio/audio = waiting.L[1]
+		if(!audio.pending_playbacks || audio.last_requested + message_timeout < world.time)
+			waiting.pop()
+			audio.failed = TRUE
+			by_key -= audio.key
+			continue
+		if(length(active) >= max_concurrent_requests)
+			return null
+		while(length(request_starts) && request_starts[1] + 1 SECONDS <= now)
+			popleft(request_starts)
+		if(length(request_starts) >= max_rps)
+			return null
+		request_starts += now
+		waiting.pop()
+		active += audio
+		return audio
+	return null
+
+/datum/tts_queue/proc/finish(datum/tts_audio/audio, datum/http_response/response)
+	active -= audio
+	var/path = audio.request.output_file
+	audio.request = null
+	if(response.errored || response.status_code != 200 || !fexists(path))
+		if(response.status_code == 429)
+			rate_limited++
+		audio.failed = TRUE
+		by_key -= audio.key
+		if(fexists(path))
+			fdel(path)
+		return
+
+	audio.audio_file = path
+	audio.audio_length = text2num(response.headers?["audio-length"] || "0") * 10
+	addtimer(CALLBACK(src, PROC_REF(expire), audio), TTS_CACHE_LIFETIME)
+
+/datum/tts_queue/proc/expire(datum/tts_audio/audio)
+	if(by_key[audio.key] != audio)
+		return
+	// A long line ahead of this one may still be playing.
+	if(audio.pending_playbacks)
+		addtimer(CALLBACK(src, PROC_REF(expire), audio), TTS_CACHE_LIFETIME)
+		return
+	by_key -= audio.key
+	if(fexists(audio.audio_file))
+		fdel(audio.audio_file)
+
+#undef TTS_CACHE_LIFETIME
 
 //////////////////////
 //datum/heap object
@@ -493,11 +641,6 @@ BSQL_PROTECT_DATUM(/datum/tts_request)
 	var/speaking_noise
 	var/has_tts_voice = TRUE
 
-/client/verb/adjust_volume_tts()
-	set name = "Adjust Volume TTS"
-	set category = "Preferences.Sound"
-	adjust_volume_prefs(VOLUME_TTS, "Set the volume for TTS", 0)
-
 /datum/preferences
 	var/human_voice = "Random"
 	var/human_voice_pitch = 0
@@ -506,29 +649,7 @@ BSQL_PROTECT_DATUM(/datum/tts_request)
 	var/synth_voice = "Random"
 	var/synth_pitch = 0
 	var/tts_mode = TTS_SOUND_ENABLED
-	var/tts_radio_mode = TTS_RADIO_BIG_VOICE_ONLY
-	var/tts_hivemind_mode = TTS_HIVEMIND_LEADERS
 	COOLDOWN_DECLARE(tts_test_cooldown)
-
-/datum/preferences/proc/tts_hivemind_to_text(value)
-	switch(value)
-		if(TTS_HIVEMIND_OFF)
-			return "Disabled"
-		if(TTS_HIVEMIND_QUEEN)
-			return "Queen"
-		if(TTS_HIVEMIND_LEADERS)
-			return "Queen and leaders"
-		if(TTS_HIVEMIND_ALL)
-			return "Everyone"
-
-/datum/preferences/proc/tts_radio_to_text(value)
-	switch(value)
-		if(TTS_RADIO_OFF)
-			return "Disabled"
-		if(TTS_RADIO_BIG_VOICE_ONLY)
-			return "Big Voices"
-		if(TTS_RADIO_ALL)
-			return "Everyone"
 
 /datum/species
 	/// Whether they have a TTS voice or not.
