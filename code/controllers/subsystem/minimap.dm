@@ -1194,9 +1194,6 @@ SUBSYSTEM_DEF(minimaps)
 	if(tracking == new_track)
 		return // No work to do
 
-	if(tracking == new_track)
-		return // No work to do
-
 	if(locator_override)
 		clear_locator_override(reset_to_owner=FALSE)
 	else if(tracking)
