@@ -90,8 +90,7 @@
 		add_default_image(SSdcs, icon)
 
 
-/obj/vehicle/multitile/box_van/crew_mousedown(datum/source, atom/object, turf/location, control, params)
-	var/list/modifiers = params2list(params)
+/obj/vehicle/multitile/box_van/crew_mousedown(datum/source, atom/object, turf/location, control, list/modifiers)
 	if(modifiers[SHIFT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers[RIGHT_CLICK] || modifiers[BUTTON4] || modifiers[BUTTON5]) //don't step on examine, point, etc
 		return
 

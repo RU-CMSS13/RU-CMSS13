@@ -99,6 +99,28 @@
 						usr.put_in_l_hand(src)
 			add_fingerprint(usr)
 
+/obj/item/storage/attack_self_secondary(mob/user)
+	. = ..()
+	if(!CAN_PICKUP(user, src))
+		return FALSE
+	handle_mmb_open(user)
+	return ATTACKBY_HINT_NO_AFTERATTACK
+
+
+/obj/item/storage/attack_hand_secondary(mob/user)
+	. = ..()
+	if(!CAN_PICKUP(user, src))
+		return FALSE
+	handle_mmb_open(user)
+	return ATTACKBY_HINT_NO_AFTERATTACK
+
+/obj/item/storage/attackby_secondary(obj/item/attack_item, mob/living/user, list/mods)
+	. = ..()
+	if(!CAN_PICKUP(user, src))
+		return FALSE
+	handle_mmb_open(user)
+	return ATTACKBY_HINT_NO_AFTERATTACK
+
 /obj/item/storage/clicked(mob/user, list/mods)
 	if(!mods[SHIFT_CLICK] && mods[MIDDLE_CLICK] && !mods[ALT_CLICK] && CAN_PICKUP(user, src))
 		handle_mmb_open(user)

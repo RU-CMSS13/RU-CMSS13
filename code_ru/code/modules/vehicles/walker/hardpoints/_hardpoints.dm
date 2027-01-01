@@ -290,7 +290,7 @@
 	var/obj/vehicle/walker/vessel = owner
 	if(!vessel.can_consume_energy(mounted_gun.charge_cost))
 		return FALSE
-	var/list/modifiers = params2list(params)
+	var/list/modifiers = islist(params) ? params : params2list(params)
 	if(length(modifiers) && !check_modifiers(modifiers))
 		return FALSE
 	if(!in_firing_arc(object))
@@ -303,7 +303,7 @@
 	var/obj/vehicle/walker/vessel = owner
 	if(!vessel.can_consume_energy(mounted_gun.charge_cost) || !health)
 		return TRUE
-	var/list/modifiers = params2list(params)
+	var/list/modifiers = islist(params) ? params : params2list(params)
 	if(length(modifiers) && !check_modifiers(modifiers, TRUE))
 		return FALSE
 	return TRUE

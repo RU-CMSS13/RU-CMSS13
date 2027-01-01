@@ -98,5 +98,6 @@
 #define COMSIG_DOOR_OPEN "comsig_door_open"
 #define COMSIG_DOOR_CLOSE "comsig_door_close"
 
+#define COMSIG_UNDERBARREL_GL_BREECH_TOGGLED "underbarrel_gl_breech_toggled"
 // From /obj/effect/ebeam/laser/Crossed(atom/movable/AM)
 #define COMSIG_BEAM_LASER_CROSSED "comsig_beam_laser_crossed"

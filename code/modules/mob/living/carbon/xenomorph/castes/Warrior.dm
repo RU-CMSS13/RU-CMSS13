@@ -118,7 +118,7 @@
 
 	return ..()
 
-/mob/living/carbon/xenomorph/warrior/throw_item(atom/target)
+/mob/living/carbon/xenomorph/warrior/throw_item(atom/target, throw_high = FALSE)
 	toggle_throw_mode(THROW_MODE_OFF)
 
 /mob/living/carbon/xenomorph/warrior/stop_pulling()

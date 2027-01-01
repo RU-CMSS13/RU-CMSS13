@@ -91,8 +91,13 @@
 	if(modules_broken)
 		remove_xenos_on_sensors(minimap_added)
 
+/* RUCM CHANGE
 /obj/vehicle/multitile/arc/crew_mousedown(datum/source, atom/object, turf/location, control, params)
 	var/list/modifiers = params2list(params)
+*/
+//RUCM START
+/obj/vehicle/multitile/arc/crew_mousedown(datum/source, atom/object, turf/location, control, list/modifiers)
+//RUCM END
 	if(modifiers[SHIFT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers[RIGHT_CLICK] || modifiers[BUTTON4] || modifiers[BUTTON5]) //don't step on examine, point, etc
 		return
 

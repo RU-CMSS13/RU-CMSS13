@@ -117,12 +117,9 @@
 	data["max_value"] = mounted_gun.current_mag.max_rounds
 
 /obj/item/hardpoint/walker/spinal/tactical_missile/check_modifiers(modifiers, button = FALSE)
-	if(!modifiers[MIDDLE_CLICK])
-		return FALSE
-
-	if(button && (modifiers[BUTTON] != MIDDLE_CLICK))
-		return FALSE
-	return TRUE
+	if(button)
+		return modifiers[BUTTON] == RIGHT_CLICK
+	return modifiers[RIGHT_CLICK] && !modifiers[SHIFT_CLICK]
 
 /obj/item/hardpoint/walker/spinal/tactical_missile/try_remove(obj/item/attacking_item, mob/user)
 	return FALSE

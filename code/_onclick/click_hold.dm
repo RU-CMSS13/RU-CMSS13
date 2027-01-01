@@ -4,7 +4,16 @@
 */
 
 // This just checks if A is the click catcher (i.e. the user clicked a black tile on their screen), then updates A and B to be what's "under" the black tile
-#define CONVERT_CLICK_CATCHER(A,B,C) if(istype(A,/atom/movable/screen/click_catcher)) { var/list/mods = params2list(params); var/turf/TU = params2turf(mods[SCREEN_LOC], get_turf(eye), src); A = TU; B = TU; C = TRUE }
+#define CONVERT_CLICK_CATCHER(A,B,C) if(istype(A,/atom/movable/screen/click_catcher)) { var/list/mods = get_click_modifiers(params); var/turf/TU = params2turf(mods[SCREEN_LOC], get_turf(eye), src); A = TU; B = TU; C = TRUE }
+
+/proc/get_click_modifiers(params)
+	var/list/mods = params2list(params)
+	var/button = mods[BUTTON]
+	if(button == BUTTON4 || button == BUTTON5)
+		mods[button] = "1"
+		mods -= LEFT_CLICK
+		mods -= RIGHT_CLICK
+	return mods
 
 /client
 	/// Whether or not the player is holding their mouse click
@@ -31,15 +40,14 @@
 	mouse_trace_history = null
 	LAZYADD(mouse_trace_history, atom_clicked)
 
-	var/list/mods = params2list(params)
+	var/list/mods = get_click_modifiers(params)
 	if(mods[LEFT_CLICK] && mods[RIGHT_CLICK])
 		if(mods[BUTTON] == RIGHT_CLICK)
 			mods -= LEFT_CLICK
 		else
 			mods -= RIGHT_CLICK
-		params = list2params(mods)
 
-	var/click_signal_result = SEND_SIGNAL(mob, COMSIG_MOB_MOUSEDOWN, atom_clicked, turf_of_atom_clicked, skin_ctl, params) & (COMSIG_MOB_CLICK_CANCELED|COMSIG_MOB_CLICK_HANDLED)
+	var/click_signal_result = SEND_SIGNAL(mob, COMSIG_MOB_MOUSEDOWN, atom_clicked, turf_of_atom_clicked, skin_ctl, mods) & (COMSIG_MOB_CLICK_CANCELED|COMSIG_MOB_CLICK_HANDLED)
 	if(click_signal_result)
 		if(click_signal_result & COMSIG_MOB_CLICK_HANDLED)
 			mob.face_atom(atom_clicked)
@@ -65,6 +73,8 @@
 		if(!isturf(turf_of_atom_clicked)) //If clickdragging something in your own inventory, it's probably a deliberate attempt to open something, tactical-reload, etc. Don't click it.
 			return //'turf_of_atom_clicked' is actually 'location', and if it isn't a turf, the item is most likely a HUD screen or in inventory somewhere.
 
+		// Allows above code to override param values via modifying the mods.
+		params = list2params(mods)
 		Click(atom_clicked, turf_of_atom_clicked, skin_ctl, params)
 
 /client/MouseUp(atom/atom_clicked, turf/turf_of_atom_clicked, skin_ctl, params)
@@ -76,13 +86,13 @@
 	if(click_catcher_click)
 		params += CLICK_CATCHER_ADD_PARAM
 	holding_click = FALSE
+	var/list/mods = get_click_modifiers(params)
 
-	if(SEND_SIGNAL(mob, COMSIG_MOB_MOUSEUP, atom_clicked, turf_of_atom_clicked, skin_ctl, params) & (COMSIG_MOB_CLICK_CANCELED|COMSIG_MOB_CLICK_HANDLED) || ignore_next_click)
+	if(SEND_SIGNAL(mob, COMSIG_MOB_MOUSEUP, atom_clicked, turf_of_atom_clicked, skin_ctl, mods) & (COMSIG_MOB_CLICK_CANCELED|COMSIG_MOB_CLICK_HANDLED) || ignore_next_click)
 		return
 
-	var/list/mods = params2list(params)
 	if(mods[LEFT_CLICK])
-		SEND_SIGNAL(src, COMSIG_CLIENT_LMB_UP, atom_clicked, params)
+		SEND_SIGNAL(src, COMSIG_CLIENT_LMB_UP, atom_clicked, mods)
 
 /client/MouseDrag(atom/src_obj, atom/over_obj, turf/src_loc, turf/over_loc, src_ctl, over_ctl, params)
 	if(!over_obj)
@@ -92,13 +102,13 @@
 	CONVERT_CLICK_CATCHER(over_obj, over_loc, click_catcher_click)
 	if(click_catcher_click)
 		params += CLICK_CATCHER_ADD_PARAM
+	var/list/mods = get_click_modifiers(params)
 
-	if(SEND_SIGNAL(mob, COMSIG_MOB_MOUSEDRAG, src_obj, over_obj, src_loc, over_loc, src_ctl, over_ctl, params) & COMSIG_MOB_CLICK_CANCELED)
+	if(SEND_SIGNAL(mob, COMSIG_MOB_MOUSEDRAG, src_obj, over_obj, src_loc, over_loc, src_ctl, over_ctl, mods) & COMSIG_MOB_CLICK_CANCELED)
 		return
 
-	var/list/mods = params2list(params)
 	if(mods[LEFT_CLICK])
-		SEND_SIGNAL(src, COMSIG_CLIENT_LMB_DRAG, src_obj, over_obj, params)
+		SEND_SIGNAL(src, COMSIG_CLIENT_LMB_DRAG, src_obj, over_obj, mods)
 
 	var/atom/last_atom = LAZYACCESS(mouse_trace_history, length(mouse_trace_history))
 	if(over_obj == last_atom)

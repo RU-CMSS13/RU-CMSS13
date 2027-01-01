@@ -24,9 +24,7 @@
 			return
 	deselect_region()
 
-/datum/buildmode_mode/fill/when_clicked(client/c, params, obj/object)
-	var/list/modifiers = params2list(params)
-
+/datum/buildmode_mode/fill/when_clicked(client/c, list/modifiers, obj/object)
 	if(LAZYACCESS(modifiers, LEFT_CLICK) && LAZYACCESS(modifiers, ALT_CLICK))
 		if(istype(object, /turf) || istype(object, /obj) || istype(object, /mob))
 			objholder = object.type
@@ -39,9 +37,7 @@
 		return
 	..()
 
-/datum/buildmode_mode/fill/handle_selected_area(client/c, params)
-	var/list/modifiers = params2list(params)
-
+/datum/buildmode_mode/fill/handle_selected_area(client/c, list/modifiers)
 	if(LAZYACCESS(modifiers, ALT_CLICK))
 		return
 	if(LAZYACCESS(modifiers, LEFT_CLICK)) //rectangular
