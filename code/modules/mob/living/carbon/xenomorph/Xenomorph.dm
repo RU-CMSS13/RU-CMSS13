@@ -1303,10 +1303,6 @@
 	return ..()
 
 /mob/living/carbon/xenomorph/handle_blood_splatter(splatter_dir, duration)
-	//RUCM START
-	if(CONFIG_GET(flag/xeno_disable_blood_splatter))
-		return
-	//RUCM END
 	var/color_override
 	if(special_blood)
 		var/datum/reagent/D = GLOB.chemical_reagents_list[special_blood]
