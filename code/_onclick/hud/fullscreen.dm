@@ -3,6 +3,13 @@
 
 /mob/proc/overlay_fullscreen(category, type, severity)
 	var/atom/movable/screen/fullscreen/screen = fullscreens[category]
+	//RUCM START
+	if(screen && screen.type == type && screen.fade_timer)
+		deltimer(screen.fade_timer)
+		screen.fade_timer = null
+		animate(screen)
+		screen.alpha = screen.alpha_before_fade
+	//RUCM END
 	if (!screen || screen.type != type)
 		// needs to be recreated
 		clear_fullscreen(category, FALSE)
@@ -27,6 +34,7 @@
 	if(!screen)
 		return
 
+/* RUCM CHANGE
 	fullscreens -= category
 
 	if(animated)
@@ -38,13 +46,42 @@
 		qdel(screen)
 
 /mob/proc/clear_fullscreen_after_animate(atom/movable/screen/fullscreen/screen)
+*/
+//RUCM START
+	if(animated)
+		// Repeated clears from HUD updates must not extend an existing fade.
+		if(screen.fade_timer)
+			return
+		screen.alpha_before_fade = screen.alpha
+		animate(screen, alpha = 0, time = animated)
+		screen.fade_timer = addtimer(CALLBACK(src, PROC_REF(finish_fullscreen_fade), category, screen), animated, TIMER_CLIENT_TIME|TIMER_STOPPABLE)
+		return
+
+	if(screen.fade_timer)
+		deltimer(screen.fade_timer)
+		screen.fade_timer = null
+	fullscreens -= category
+//RUCM END
 	if(client)
 		client.remove_from_screen(screen)
 	qdel(screen)
 
+//RUCM START
+/mob/proc/finish_fullscreen_fade(category, atom/movable/screen/fullscreen/screen)
+	if(fullscreens[category] != screen || QDELETED(screen) || !screen.fade_timer)
+		return
+	screen.fade_timer = null
+	clear_fullscreen(category, FALSE)
+//RUCM END
+
 /mob/proc/clear_fullscreens()
 	for(var/category in fullscreens)
+/* RUCM CHANGE
 		clear_fullscreen(category)
+*/
+		//RUCM START
+		clear_fullscreen(category, FALSE)
+		//RUCM END
 
 /mob/proc/hide_fullscreens()
 	if(client)
@@ -86,6 +123,10 @@
 	var/show_when_dead = FALSE
 	/// If this should try and resize if the user's view is bigger than the default
 	var/should_resize = TRUE
+	//RUCM START
+	var/fade_timer
+	var/alpha_before_fade
+	//RUCM END
 
 /atom/movable/screen/fullscreen/proc/update_for_view(client_view)
 	if (screen_loc == "CENTER-7,CENTER-7" && fs_view != client_view && should_resize)
