@@ -1,5 +1,4 @@
 /datum/config_entry/flag/xeno_disable_hit_flash
-	config_entry_value = TRUE
 
 /datum/config_entry/flag/xeno_disable_color_flash
 
@@ -79,9 +78,15 @@
 	animation_flash_color(hit_mob, hit_effect_color)
 
 /mob/living/carbon/xenomorph/flash_weak_pain()
-	if(CONFIG_GET(flag/xeno_disable_hit_flash))
+	if(stat == DEAD || CONFIG_GET(flag/xeno_disable_hit_flash))
 		return
-	return ..()
+
+	// Keep the overlay registered during the fade so subsequent hits reuse it.
+	var/atom/movable/screen/fullscreen/flash = overlay_fullscreen("xeno_hit_flash", /atom/movable/screen/fullscreen/pain, 1)
+	animate(flash)
+	flash.alpha = initial(flash.alpha)
+	animate(flash, alpha = 0, time = 1 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(clear_fullscreen), "xeno_hit_flash", FALSE), 1 SECONDS, TIMER_CLIENT_TIME|TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /mob/living/carbon/xenomorph/overlay_fullscreen(category, type, severity)
 	if(category == "xeno_pain" && CONFIG_GET(flag/xeno_disable_pain_overlay))
