@@ -9,8 +9,8 @@
 
 	damage_multiplier = 0.85
 
-	health = 500
-	max_health = 500
+	health = 450
+	max_health = 450
 
 	weight = 2.5
 
@@ -54,13 +54,28 @@
 	name = "Fire Fighter Armor"
 	desc = "Protects vehicles from fire."
 
-	icon_state = "concussive_armor"
-	disp_icon_state = "concussive_armor"
+	icon_state = "fire_armor"
+	disp_icon_state = "fire_armor"
 
 	type_multipliers = list(
 		"all" = 0.8,
-		"fire" = 0,
 	)
+
+	// The shared buff code divides by each multiplier on removal.
+	var/previous_fire_multiplier
+
+/obj/item/hardpoint/walker/armor/fire/apply_buff(obj/vehicle/walker/vessel)
+	if(!health || buff_applied)
+		return
+	previous_fire_multiplier = vessel.dmg_multipliers["fire"]
+	vessel.dmg_multipliers["fire"] = 0
+	return ..()
+
+/obj/item/hardpoint/walker/armor/fire/remove_buff(obj/vehicle/walker/vessel)
+	if(!buff_applied)
+		return
+	vessel.dmg_multipliers["fire"] = previous_fire_multiplier
+	return ..()
 
 /obj/item/hardpoint/walker/armor/ballistic
 	name = "Ballistic Armor"
@@ -72,5 +87,5 @@
 	type_multipliers = list(
 		"all" = 0.8,
 		"bullet" = 0.6,
-		"slash" = 0.6,
+		"slash" = 0.65,
 	)

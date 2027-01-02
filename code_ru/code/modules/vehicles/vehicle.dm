@@ -112,6 +112,9 @@
 	. = ..()
 
 	for(var/obj/item/hardpoint/selected in hardpoints)
+		if(istype(selected, /obj/item/hardpoint/walker/hand))
+			. += selected.get_examine_text(user)
+			continue
 		. += "There [selected.p_are()] \a [selected] module[selected.p_s()] installed."
 		selected.examine(user, TRUE)
 

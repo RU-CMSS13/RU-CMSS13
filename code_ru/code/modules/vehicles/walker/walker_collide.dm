@@ -1,8 +1,30 @@
 /obj/vehicle/walker/Collide(atom/A)
-	if(A && !QDELETED(A))
-		A.last_bumped = world.time
-		A.Collided(src)
+	if(QDELETED(A))
+		return FALSE
+	A.last_bumped = world.time
+	A.Collided(src)
+	if(QDELETED(A))
+		return FALSE
+	// Apply trample damage only after the step succeeds.
+	if(ishuman(A))
+		return TRUE
 	return A.handle_vehicle_bump(src)
+
+/obj/vehicle/walker/proc/trample_human(mob/living/carbon/human/victim)
+	var/mob/living/driver = seats[VEHICLE_DRIVER]
+	var/obj/limb/leg = victim.get_limb(pick("l_leg", "r_leg"))
+	if(!leg || (leg.status & LIMB_DESTROYED))
+		leg = victim.get_limb("chest")
+	victim.KnockDown(2 SECONDS)
+	victim.last_damage_data = create_cause_data("[initial(name)] roadkill", driver)
+	if(victim.apply_damage(50, BRUTE, leg, no_limb_loss = TRUE, firer = driver))
+		leg?.fracture(100)
+	victim.visible_message(SPAN_DANGER("[src] steps on [victim]!"), SPAN_DANGER("[src] steps on you!"))
+	playsound(loc, "punch", 25, 1)
+	log_attack("[key_name(victim)] was trampled by [key_name(driver)] with [src].")
+	if(victim.faction == driver.faction)
+		to_chat(driver, SPAN_WARNING("You trampled an ally!"))
+		msg_admin_ff("[key_name(driver)] trampled [key_name(victim)] with [src] in [get_area(src)] [ADMIN_JMP(driver)] [ADMIN_PM(driver)]", TRUE, loc.z)
 
 /obj/vehicle/walker/Collided(atom/A)
 	. = ..()

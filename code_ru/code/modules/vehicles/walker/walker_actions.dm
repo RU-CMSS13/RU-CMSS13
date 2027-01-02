@@ -2,6 +2,12 @@
 	category = CATEGORY_HUMAN_WALKER
 
 
+/datum/action/human_action/mg_exit/walker
+	name = "Exit Walker"
+	icon_file = 'code_ru/icons/mob/hud/walker_actions.dmi'
+	action_icon_state = "exit_walker"
+
+
 /datum/action/walker
 	icon_file = 'code_ru/icons/mob/hud/walker_actions.dmi'
 	button_icon_state = null
@@ -31,14 +37,35 @@
 
 /datum/action/walker/lights/action_activate()
 	. = ..()
-	vessel.switch_light_state(!vessel.light_state)
+	vessel?.toggle_pilot_lights(owner)
+
+/datum/action/walker/lights/give_to(mob/user)
+	. = ..()
+	update_button_icon()
+
+/datum/action/walker/lights/update_button_icon()
+	. = ..()
+	button.icon_state = vessel?.light_state ? "template_on" : "template"
+	button.name = vessel?.light_state ? "Walker lights: ON" : "Walker lights: OFF"
+
+/obj/vehicle/walker/proc/toggle_pilot_lights(mob/user)
+	if(!user || user.loc != src || seats[VEHICLE_DRIVER] != user || user.is_mob_incapacitated())
+		return FALSE
+	return switch_light_state(!light_state)
 
 /obj/vehicle/walker/switch_light_state(new_state, override)
-	if(!can_consume_energy(consume_energy_light) && !override)
-		return
-
-	visible_message("[src]'s system switchs lights state.")
-	. = ..()
+	var/mob/pilot = seats[VEHICLE_DRIVER]
+	if(new_state && !can_consume_energy(consume_energy_light, TRUE))
+		if(pilot)
+			to_chat(pilot, SPAN_WARNING("Insufficient reactor power for the walker lights."))
+		return FALSE
+	..()
+	// The vehicle parent leaves light_state unchanged on a forced shutdown.
+	light_state = new_state
+	if(pilot)
+		var/datum/action/walker/lights/control = get_action(pilot, /datum/action/walker/lights)
+		control?.update_button_icon()
+	return TRUE
 
 
 /datum/keybinding/human/walker/turn_lights
@@ -102,18 +129,44 @@
 	name = "Toggle Dir Lock"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_DIR_LOCK
 
+/datum/action/walker/dir_look_lock/give_to(mob/user)
+	. = ..()
+	update_button_icon()
+
+/datum/action/walker/dir_look_lock/update_button_icon()
+	. = ..()
+	var/locked = vessel?.dir_look_lock
+	button.icon_state = locked ? "template_on" : "template"
+	button.name = locked ? "Dir Lock: ON" : "Dir Lock: OFF"
+	button.overlays.Cut()
+	var/image/indicator = image(icon_file, button, action_icon_state)
+	if(locked)
+		// Turn the cyan lock green as well as changing the action frame.
+		indicator.color = list(1,0,0, 0,1,0, 0,0,0.25)
+	button.overlays += indicator
+
 /datum/action/walker/dir_look_lock/action_activate()
 	. = ..()
+	if(!vessel || !owner || vessel.seats[VEHICLE_DRIVER] != owner || owner.loc != vessel || owner.is_mob_incapacitated())
+		return
+	vessel.cancel_pivot()
 	vessel.dir_look_lock = !vessel.dir_look_lock
+	update_button_icon()
 
 
 /datum/keybinding/human/walker/dir_lock
-	hotkey_keys = list("Unbound")
-	classic_keys = list("Unbound")
+	hotkey_keys = list("Shift+L")
+	classic_keys = list("Shift+L")
 	name = "walker_dir_lock"
 	full_name = "Dir Lock"
 	description = "Lock walker direction for movement"
 	keybind_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_DIR_LOCK
+
+/datum/keybinding/human/walker/dir_lock/can_use(client/user)
+	if(!..())
+		return FALSE
+	var/obj/vehicle/walker/vessel = user.mob.loc
+	return istype(vessel) && vessel.seats[VEHICLE_DRIVER] == user.mob
 
 
 //////////////////////////////////////////////////////////////
@@ -149,7 +202,7 @@
 /datum/action/walker/jetpack/action_activate()
 	. = ..()
 	var/obj/item/hardpoint/walker/spinal/jetpack/action_holder = hardpoint
-	if(action_holder.performing_action)
+	if(!action_holder?.health || action_holder.performing_action || (!action_holder.flying && !vessel.can_consume_energy(0)))
 		return FALSE
 
 	if(!action_holder.flying && action_holder.fuel < action_holder.fuel_consumption_rate)
@@ -165,7 +218,7 @@
 /datum/action/walker/jetpack_evac/action_activate()
 	. = ..()
 	var/obj/item/hardpoint/walker/spinal/jetpack/action_holder = hardpoint
-	if(action_holder.performing_action || !action_holder.flying)
+	if(!action_holder?.health || action_holder.performing_action || !vessel || action_holder.owner != vessel || vessel.seats[VEHICLE_DRIVER] != owner)
 		return FALSE
 	action_holder.prepare_titan_raise(owner, action_holder.owner)
 
@@ -234,6 +287,27 @@
 	name = "Toggle Reactor"
 	listen_signal = COMSIG_KB_HUMAN_INTERACT_WALKER_REACTOR
 
+/datum/action/walker/reactor/give_to(mob/user)
+	. = ..()
+	update_button_icon()
+
+/datum/action/walker/reactor/update_button_icon()
+	. = ..()
+	var/obj/item/hardpoint/walker/reactor/core = hardpoint
+	if(!button || !core)
+		return
+	animate(button)
+	if(core.reserve_timer)
+		button.name = "Reactor ALARM - reserve power"
+		button.color = "#ff3333"
+		animate(button, color = "#ffaaaa", time = 5, loop = -1)
+		animate(color = "#ff3333", time = 5)
+	else if(!core.health)
+		button.name = "Reactor destroyed - replace"
+		button.color = "#777777"
+	else
+		button.name = "Toggle Reactor"
+
 /datum/action/walker/reactor/action_activate()
 	. = ..()
 	var/obj/item/hardpoint/walker/reactor/action_holder = hardpoint
@@ -260,7 +334,7 @@
 /datum/action/walker/art_zoom/action_activate()
 	. = ..()
 	var/consumption = ceil(hardpoint.zoom_size * 0.5)
-	if(!vessel.can_consume_energy(consumption))
+	if(!hardpoint.zoom && (!hardpoint.health || !vessel.can_consume_energy(consumption)))
 		return
 	hardpoint.zoom = !hardpoint.zoom
 	vessel.update_zoom_pixels(TRUE)
@@ -272,7 +346,7 @@
 
 /datum/action/walker/motion_detector/action_activate()
 	. = ..()
-	if(!vessel.can_consume_energy(hardpoint.motion_detector.detector_range))
+	if(!hardpoint.motion_detector.active && (!hardpoint.health || !vessel.can_consume_energy(hardpoint.motion_detector.detector_range)))
 		return FALSE
 	hardpoint.motion_detector.toggle_active(owner, hardpoint.motion_detector.active)
 

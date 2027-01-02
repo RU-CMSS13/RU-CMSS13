@@ -399,7 +399,18 @@
 
 /obj/item/device/radio/headset/proc/update_minimap_icon()
 	SIGNAL_HANDLER
+// RUCM START
+	if(QDELETED(wearer))
+		return
+// RUCM END
 	SSminimaps.remove_marker(wearer)
+// RUCM START
+	// Headset refreshes (squad changes, death, re-equipping) must not duplicate the chassis blip.
+	var/obj/vehicle/walker/walker = wearer.loc
+	if(istype(walker) && walker.seats[VEHICLE_DRIVER] == wearer)
+		walker.restore_pilot_blip = TRUE
+		return
+// RUCM END
 	if(!wearer.assigned_equipment_preset || !wearer.assigned_equipment_preset.minimap_icon)
 		return
 

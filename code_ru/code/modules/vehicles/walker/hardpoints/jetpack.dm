@@ -1,4 +1,7 @@
 /obj/item/hardpoint/walker/spinal/jetpack
+	icon_state = "jetpack"
+	disp_icon_state = "jetpack"
+
 	name = "\"B-2 Spirit\" Jetpack"
 	desc = "Special \"B-2 Spirit\" modification, spread democracy where nobody can reach! Jump in and even faster move out of combat zone after delivering payload."
 
@@ -15,7 +18,11 @@
 	var/fuel_recover_rate = 2
 
 	var/flying = FALSE
-	var/fuel_consumption_rate = 6
+	var/fuel_consumption_rate = 8
+	var/fuel_timer_id
+	/// Account for short flights between SSobj ticks, in world.time units.
+	var/last_fuel_check = 0
+	var/prepaid_flight = FALSE
 
 	var/list/move_sounds = null
 	var/list/turn_sounds = null
@@ -27,7 +34,8 @@
 /obj/item/hardpoint/walker/spinal/jetpack/deactivate(obj/vehicle/walker/vessel)
 	. = ..()
 
-	stop_flying(vessel)
+	if(flying)
+		end_flight(vessel)
 
 /obj/item/hardpoint/walker/spinal/jetpack/tgui_additional_data()
 	. = ..()
@@ -44,31 +52,63 @@
 		return
 
 	var/obj/vehicle/walker/vessel = owner
-	var/turf/under = get_turf(vessel)
+	if(prepaid_flight)
+		return
 	if(flying)
-		if(!istype(under, /turf/open_space))
-			return
-		if(!use_fuel(fuel_consumption_rate * delta_time))
-			flying = FALSE
-			stop_flying(vessel)
-			under.on_throw_end(vessel)
-			vessel.visible_message(SPAN_WARNING("Nozzles of [src] stops burning fuel, something very bad about to happen!"))
+		burn_fuel()
+		if(!fuel)
+			vessel.visible_message(SPAN_WARNING("[vessel]'s jetpack runs out of fuel!"))
+			end_flight(vessel)
 		return
 
-	var/fuel_to_recover = min(fuel_recover_rate * delta_time, fuel_max - fuel)
+	// Only recharge for the part of this tick spent on the ground.
+	var/ground_time = min(delta_time, (world.time - last_fuel_check) / (1 SECONDS))
+	var/fuel_to_recover = min(fuel_recover_rate * ground_time, fuel_max - fuel)
 	if(!fuel_to_recover || !vessel.can_consume_energy(fuel_to_recover * 2))
 		return
 	vessel.consume_energy(fuel_to_recover * 2)
 
 	fuel = min(fuel + fuel_to_recover * vessel.misc_multipliers["reactor_buff"], fuel_max)
 
-/obj/item/hardpoint/walker/spinal/jetpack/proc/use_fuel(amount)
-	if(fuel < amount)
+/obj/item/hardpoint/walker/spinal/jetpack/proc/burn_fuel()
+	var/elapsed = (world.time - last_fuel_check) / (1 SECONDS)
+	last_fuel_check = world.time
+	var/previous_fuel = fuel
+	fuel = max(0, fuel - fuel_consumption_rate * elapsed)
+	// Crossing the threshold catches ticks that skip past 30% without repeating the alert.
+	var/low_fuel_threshold = fuel_max * 0.3
+	if(previous_fuel > low_fuel_threshold && fuel <= low_fuel_threshold)
+		var/obj/vehicle/walker/vessel = owner
+		if(!vessel)
+			return
+		var/mob/pilot = vessel.seats[VEHICLE_DRIVER]
+		if(pilot?.client && pilot.loc == vessel)
+			playsound_client(pilot.client, 'code_ru/sound/vehicle/walker/jetpack_low_fuel.ogg', null, 50)
+
+/obj/item/hardpoint/walker/spinal/jetpack/proc/begin_transfer(obj/vehicle/walker/vessel)
+	// A full tank buys the entire dropship transfer, including its animation.
+	if(!health || performing_action || prepaid_flight || fuel < fuel_max || owner != vessel || !vessel.can_consume_energy(0))
 		return FALSE
-	fuel -= amount
+	if(flying)
+		burn_fuel()
+		if(fuel < fuel_max)
+			return FALSE
+	else
+		start_flying(vessel)
+	if(fuel_timer_id)
+		deltimer(fuel_timer_id)
+		fuel_timer_id = null
+	prepaid_flight = TRUE
+	fuel = 0
 	return TRUE
 
+/obj/item/hardpoint/walker/spinal/jetpack/proc/finish_transfer(obj/vehicle/walker/vessel)
+	if(prepaid_flight && owner == vessel)
+		end_flight(vessel)
+
 /obj/item/hardpoint/walker/spinal/jetpack/proc/start_flying(obj/vehicle/walker/vessel)
+	flying = TRUE
+	last_fuel_check = world.time
 	vessel.flags_atom |= NO_ZFALL
 	cache_move_sounds = vessel.move_sounds
 	cache_turn_sounds = vessel.turn_sounds
@@ -77,12 +117,33 @@
 	vessel.update_shadow(src)
 	vessel.recalculate_hardpoints()
 
-/obj/item/hardpoint/walker/spinal/jetpack/proc/stop_flying(obj/vehicle/walker/vessel)
+/obj/item/hardpoint/walker/spinal/jetpack/proc/on_fuel_empty()
+	fuel_timer_id = null
+	if(!flying || prepaid_flight || !owner)
+		return
+	var/obj/vehicle/walker/vessel = owner
+	fuel = 0
+	vessel.visible_message(SPAN_WARNING("[vessel]'s jetpack runs out of fuel!"))
+	end_flight(vessel)
+
+/obj/item/hardpoint/walker/spinal/jetpack/proc/end_flight(obj/vehicle/walker/vessel)
+	if(fuel_timer_id)
+		deltimer(fuel_timer_id)
+		fuel_timer_id = null
+	if(!prepaid_flight)
+		burn_fuel()
+	prepaid_flight = FALSE
+	flying = FALSE
+	last_fuel_check = world.time
 	vessel.flags_atom &= ~NO_ZFALL
 	vessel.move_sounds = cache_move_sounds// initial() don't work on list? Since when?
 	vessel.turn_sounds = cache_turn_sounds
 	vessel.shadow_holder.forceMove(vessel)
 	vessel.recalculate_hardpoints()
+	vessel.update_icon()
+	var/turf/under = get_turf(vessel)
+	if(istype(under, /turf/open_space))
+		under.on_throw_end(vessel)
 
 /obj/item/hardpoint/walker/spinal/jetpack/proc/prepare_titan_raise(mob/user, obj/vehicle/walker/vessel)
 	var/obj/structure/dropship_equipment/equipment
@@ -101,32 +162,41 @@
 		to_chat(user, SPAN_WARNING("Shuttle need to have recovery equipment!"))
 		return
 	var/area/vessel_area = get_area(get_turf(src))
-	if(!vessel_area.ceiling > CEILING_GLASS)
+	if(!vessel_area || vessel_area.ceiling > CEILING_GLASS)
 		to_chat(user, SPAN_WARNING("Ceiling stops mech from flying."))
 		return
-	if(!use_fuel(fuel_max))
-		to_chat(user, SPAN_WARNING("There not enough fuel!"))
+	if(!begin_transfer(vessel))
+		to_chat(user, SPAN_WARNING("Jetpack Evac requires a full tank. Land and recharge first."))
 		return
 	vessel.titan_raise(src, get_turf(equipment), 4 SECONDS)
 
 /obj/item/hardpoint/walker/spinal/jetpack/proc/change_flying_state()
-	flying = !flying
-	owner.visible_message(SPAN_WARNING("[owner] [flying ? "ignites" : "extinguish"] [src] nozzles."))
 	if(flying)
-		start_flying(owner)
+		owner.visible_message(SPAN_WARNING("[owner] extinguishes [src] nozzles."))
+		end_flight(owner)
 	else
-		stop_flying(owner)
-		var/turf/under = get_turf(owner)
-		if(istype(under, /turf/open_space))
-			under.on_throw_end(owner)
-	owner.update_icon()
+		owner.visible_message(SPAN_WARNING("[owner] ignites [src] nozzles."))
+		start_flying(owner)
+		// SSobj checks every two seconds. Land at the actual fuel deadline.
+		var/flight_duration = ceil(fuel * (1 SECONDS) / fuel_consumption_rate)
+		fuel_timer_id = addtimer(CALLBACK(src, PROC_REF(on_fuel_empty)), flight_duration, TIMER_STOPPABLE|TIMER_DELETE_ME)
+		owner.update_icon()
 
 /obj/item/hardpoint/walker/spinal/jetpack/proc/handle_move_z_up(mob/user, obj/vehicle/walker/vessel)
+	if(!flying || performing_action || prepaid_flight)
+		return
+	burn_fuel()
+	if(!fuel)
+		end_flight(vessel)
+		return
 	var/turf/above = SSmapping.get_turf_above(get_turf(src))
 	if(istype(above, /turf/open_space))
 		visible_message(SPAN_WARNING("Nozzles of [src] burns hard to lift [vessel]."))
 		var/turf/current = get_turf(src)
 		if(!istype(current, /turf/open_space))
+			if(fuel <= fuel_consumption_rate * 2)
+				to_chat(user, SPAN_WARNING("Not enough fuel to complete the climb."))
+				return
 			vessel.flight_start(src, above, 2 SECONDS)
 		else
 			vessel.forceMove(above)
@@ -134,6 +204,12 @@
 		to_chat(user, SPAN_WARNING("Seems there no free space above us!"))
 
 /obj/item/hardpoint/walker/spinal/jetpack/proc/handle_move_z_down(mob/user, obj/vehicle/walker/vessel)
+	if(!flying || performing_action || prepaid_flight)
+		return
+	burn_fuel()
+	if(!fuel)
+		end_flight(vessel)
+		return
 	if(istype(get_turf(src), /turf/open_space))
 		var/turf/below = SSmapping.get_turf_below(get_turf(src))
 		visible_message(SPAN_WARNING("Nozzles of [src] burns less to descend [vessel]."))

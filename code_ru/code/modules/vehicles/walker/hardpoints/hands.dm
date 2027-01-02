@@ -2,11 +2,40 @@
 	name = "Mecha Hand"
 	desc = "Allows mecha to hold weapons. You can use a screwdriver to remove any equipment installed in this slot."
 
+	disp_icon_state = "mech_part"
 	hdpt_layer = HDPT_LAYER_SUPPORT
 	firing_arc = 120
-	destruction_on_zero = FALSE
 
 	mount_class = GUN_MOUNT_MECHA
+
+/obj/item/hardpoint/walker/hand/insert_gun(obj/item/weapon/gun/target)
+	. = ..()
+	RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_mounted_gun_destroyed))
+
+/obj/item/hardpoint/walker/hand/remove_gun(mob/user, delete = FALSE)
+	// Normal servicing and arm-first destruction must not trigger a second break.
+	UnregisterSignal(mounted_gun, COMSIG_PARENT_QDELETING)
+	return ..()
+
+/obj/item/hardpoint/walker/hand/proc/on_mounted_gun_destroyed(obj/item/weapon/gun/source)
+	SIGNAL_HANDLER
+	if(source != mounted_gun || QDELETED(src))
+		return
+	// The gun is already being deleted. Do not delete it again in Destroy().
+	mounted_gun = null
+	var/obj/vehicle/walker/vessel = owner
+	if(QDELETED(vessel) || vessel.chassis_destroyed || vessel.hardpoints_by_slot[slot] != src || health <= 0)
+		return
+	health = 0
+	spawn_walker_scrap(source)
+	on_destroy()
+
+/obj/item/hardpoint/walker/hand/deactivate(obj/vehicle/walker/vessel)
+	. = ..()
+	if(health > 0 || !vessel || owner != vessel)
+		return
+	vessel.visible_message(SPAN_DANGER("[src] tears free from [vessel]!"))
+	vessel.remove_hardpoint(src)
 
 /obj/item/hardpoint/walker/hand/get_icon_image(x_offset, y_offset, new_dir, type_slot)
 	type_slot = slot == WALKER_HARDPOIN_LEFT_HAND ? "_l_hand" : "_r_hand"
@@ -51,11 +80,13 @@
 /obj/item/hardpoint/walker/hand/left
 	name = "Left Mecha Hand"
 	desc = "Allows mecha to hold weapons."
+	icon_state = "arm_l"
 
 	slot = WALKER_HARDPOIN_LEFT_HAND
 
 /obj/item/hardpoint/walker/hand/right
 	name = "Right Mecha Hand"
 	desc = "Allows mecha to hold weapons."
+	icon_state = "arm_r"
 
 	slot = WALKER_HARDPOIN_RIGHT_HAND

@@ -1514,6 +1514,7 @@
 	if(!H || H.w_uniform?.sensor_mode != SENSOR_MODE_LOCATION)
 		return
 
+/* RUCM CHANGE
 	var/atom/tracking_atom = H
 	if(tracking_atom.z != z && SSinterior.in_interior(tracking_atom))
 		var/datum/interior/interior = SSinterior.get_interior_by_coords(tracking_atom.x, tracking_atom.y, tracking_atom.z)
@@ -1530,6 +1531,29 @@
 			hud_used.locate_leader.overlays |= image('icons/mob/hud/human_bronze.dmi', "up")
 		if(tracking_atom.z < z)
 			hud_used.locate_leader.overlays |= image('icons/mob/hud/human_bronze.dmi', "down")
+*/
+//RUCM START
+	// A seated pilot has no map coordinates of their own.
+	var/atom/tracker_origin = src
+	if(istype(loc, /obj/vehicle/walker))
+		tracker_origin = loc
+	var/atom/tracking_atom = H
+	if(tracking_atom.z != tracker_origin.z && SSinterior.in_interior(tracking_atom))
+		var/datum/interior/interior = SSinterior.get_interior_by_coords(tracking_atom.x, tracking_atom.y, tracking_atom.z)
+		var/atom/exterior = interior.exterior
+		if(exterior)
+			tracking_atom = exterior
+
+	if(!SSmapping.same_z_map(tracker_origin.z, tracking_atom.z) || get_dist(tracker_origin, tracking_atom) < 1 || src == tracking_atom)
+		hud_used.locate_leader.icon_state = "trackondirect[tracking_suffix]"
+	else
+		hud_used.locate_leader.setDir(Get_Compass_Dir(tracker_origin, tracking_atom))
+		hud_used.locate_leader.icon_state = "trackon[tracking_suffix]"
+		if(tracking_atom.z > tracker_origin.z)
+			hud_used.locate_leader.overlays |= image('icons/mob/hud/human_bronze.dmi', "up")
+		if(tracking_atom.z < tracker_origin.z)
+			hud_used.locate_leader.overlays |= image('icons/mob/hud/human_bronze.dmi', "down")
+//RUCM END
 
 /mob/living/carbon/proc/locate_nearest_nuke()
 	if(!GLOB.bomb_set)

@@ -204,3 +204,21 @@ $mandatory-color: hsl(39, 100%, 25%);
     margin-top: -0px;
   }
 }
+//RUCM START
+
+// CW13 uses 64x32 atlas frames. Keep the complete frame in a 32px vendor column.
+.Vendor .Icon.vending64x32[class*='hardpoint-walker-spinal-'],
+.Vendor .Icon.vending64x32[class*='hardpoint-walker-armor-'],
+.Vendor .Icon.vending64x32.weapon-gun-mounted-mecha_plasma {
+  max-width: 64px;
+  margin-right: -32px;
+  transform-origin: left center;
+  transform: scaleX(0.5);
+  image-rendering: pixelated;
+}
+
+// The 14px cockpit sprite occupies columns 5..18 in the left half of its frame.
+.Vendor .Icon.vending64x32.hardpoint-walker-head {
+  transform: translateX(4px);
+}
+//RUCM END
