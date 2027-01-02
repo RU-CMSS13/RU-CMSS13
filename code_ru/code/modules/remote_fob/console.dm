@@ -11,6 +11,8 @@ GLOBAL_VAR(remote_fob_landing_id)
 	dir = WEST
 	density = TRUE
 	deconstructible = FALSE
+	unacidable = TRUE
+	explo_proof = TRUE
 	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_MARINE_ENGPREP, ACCESS_MARINE_LEADER)
 	var/metal_remaining = REMOTE_FOB_METAL
 	var/plasteel_remaining = REMOTE_FOB_PLASTEEL
@@ -46,6 +48,12 @@ GLOBAL_VAR(remote_fob_landing_id)
 	landing_pad = null
 	landing_center = null
 	return ..()
+
+/obj/structure/machinery/computer/remote_fob/set_broken()
+	return
+
+/obj/structure/machinery/computer/remote_fob/update_health(damage)
+	return
 
 /obj/structure/machinery/computer/remote_fob/update_icon()
 	. = ..()

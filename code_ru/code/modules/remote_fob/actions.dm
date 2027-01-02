@@ -72,15 +72,15 @@
 
 /datum/action/remote_fob/move_plan
 	name = "Move facing plan (press again to place)"
-	icon_file = 'icons/mob/hud/actions.dmi'
-	action_icon_state = "order_move"
+	icon_file = 'code_ru/icons/mob/hud/fob_actions.dmi'
+	action_icon_state = "move_plan"
 
 /datum/action/remote_fob/remove_plan
 	name = "Remove facing plan and refund materials"
-	icon_file = 'icons/mob/hud/actions.dmi'
-	action_icon_state = "cancel_view"
+	icon_file = 'code_ru/icons/mob/hud/fob_actions.dmi'
+	action_icon_state = "remove_plan"
 
 /datum/action/remote_fob/disconnect
 	name = "Disconnect construction drone"
-	icon_file = 'icons/mob/hud/actions.dmi'
-	action_icon_state = "hologram_exit"
+	icon_file = 'code_ru/icons/mob/hud/fob_actions.dmi'
+	action_icon_state = "disconnect"
