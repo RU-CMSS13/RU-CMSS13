@@ -161,11 +161,14 @@
 			return FALSE
 	return TRUE
 
-/obj/structure/machinery/computer/remote_fob/proc/can_place(turf/open/site, facing)
-	if(!reachable_tile(site, for_construction = TRUE) || !site.allow_construction || !(facing in GLOB.cardinals))
+/obj/structure/machinery/computer/remote_fob/proc/can_build_on(turf/open/site)
+	if(!reachable_tile(site, for_construction = TRUE) || !site.allow_construction)
 		return FALSE
 	var/area/zone = get_area(site)
-	if(!zone.allow_construction || (zone.flags_area & AREA_NOSECURECADES))
+	return zone.allow_construction && !(zone.flags_area & AREA_NOSECURECADES)
+
+/obj/structure/machinery/computer/remote_fob/proc/can_place(turf/open/site, facing)
+	if(!can_build_on(site) || !(facing in GLOB.cardinals))
 		return FALSE
 	for(var/obj/obstacle in site)
 		if(istype(obstacle, /obj/structure/blocker/anti_cade) || istype(obstacle, /obj/structure/tunnel) || istype(obstacle, /obj/structure/machinery/door))

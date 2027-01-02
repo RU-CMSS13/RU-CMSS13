@@ -53,6 +53,7 @@
 		builder_actions += control
 		control.give_to(user)
 	user.set_focus(src)
+	to_chat(user, SPAN_NOTICE("Ctrl-click a wooden barricade or unreinforced handrail from either side to dismantle it."))
 	report_stock()
 	monitor_link()
 
@@ -168,12 +169,45 @@
 		if(clicked_atom.z != z)
 			return COMPONENT_INTERRUPT_CLICK
 		if(istype(clicked_atom, /obj/structure/barricade) && get_dist(src, clicked_atom) <= 1)
+			if(mods[CTRL_CLICK])
+				start_dismantle(clicked_atom)
+				return COMPONENT_INTERRUPT_CLICK
 			INVOKE_ASYNC(src, PROC_REF(choose_upgrade), clicked_atom)
 			return COMPONENT_INTERRUPT_CLICK
 		var/facing = get_cardinal_dir(src, clicked_atom)
 		if(facing)
 			setDir(facing)
 	return COMPONENT_INTERRUPT_CLICK
+
+/obj/effect/fob_builder/proc/can_dismantle(obj/structure/barricade/obstacle)
+	if(!connected() || moving_plan || QDELETED(obstacle) || !isturf(obstacle.loc))
+		return FALSE
+	if(istype(obstacle, /obj/structure/barricade/handrail))
+		var/obj/structure/barricade/handrail/rail = obstacle
+		if(rail.reinforced)
+			return FALSE
+	else if(!istype(obstacle, /obj/structure/barricade/wooden))
+		return FALSE
+	if(obstacle.unacidable || obstacle.explo_proof || !obstacle.anchored)
+		return FALSE
+	var/turf/site = obstacle.loc
+	return (site == loc || get_step(site, obstacle.dir) == loc) && station.can_build_on(site)
+
+/obj/effect/fob_builder/proc/start_dismantle(obj/structure/barricade/obstacle)
+	if(construction_busy || !can_dismantle(obstacle))
+		to_chat(builder_user, SPAN_WARNING("Move to either side of a wooden barricade or unreinforced handrail in the construction zone with no plan in tow."))
+		return
+	construction_busy = TRUE
+	to_chat(builder_user, SPAN_NOTICE("Dismantling [obstacle]..."))
+	addtimer(CALLBACK(src, PROC_REF(finish_dismantle), obstacle, obstacle.loc, obstacle.dir), REMOTE_FOB_BUILD_TIME)
+
+/obj/effect/fob_builder/proc/finish_dismantle(obj/structure/barricade/obstacle, turf/site, facing)
+	construction_busy = FALSE
+	if(!can_dismantle(obstacle) || obstacle.loc != site || obstacle.dir != facing)
+		to_chat(builder_user, SPAN_WARNING("Dismantling cancelled."))
+		return
+	to_chat(builder_user, SPAN_NOTICE("You dismantle [obstacle]."))
+	obstacle.deconstruct(disassembled = FALSE)
 
 /obj/effect/fob_builder/proc/start_build(obj/structure/barricade/recipe)
 	if(!connected() || construction_busy)
