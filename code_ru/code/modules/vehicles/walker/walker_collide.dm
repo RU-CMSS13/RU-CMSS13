@@ -5,23 +5,26 @@
 	A.Collided(src)
 	if(QDELETED(A))
 		return FALSE
-	if(istype(A, /obj/structure/closet) && !istype(A, /obj/structure/closet/crate))
-		crush_locker(A)
-		return FALSE
+	// Apply trample damage only after the step succeeds.
+	if(ishuman(A))
+		return TRUE
 	return A.handle_vehicle_bump(src)
 
-/// Walkers are weak vehicles. Allow ordinary lockers without changing the general ram class.
-/obj/vehicle/walker/proc/crush_locker(obj/structure/closet/locker)
-	if(QDELETED(locker) || !seats[VEHICLE_DRIVER] || chassis_destroyed)
-		return
-	if(!locker.density || locker.wall_mounted || locker.opened || locker.health <= 0)
-		return
-	if(locker.explo_proof || locker.unacidable || istype(locker, /obj/structure/closet/secure_closet))
-		return
-	locker.visible_message(SPAN_DANGER("[src] crushes [locker]!"))
-	// Destroy through the closet's own handler so stored items and occupants are released.
-	locker.take_damage(locker.health)
-	take_damage_type(5, "blunt")
+/obj/vehicle/walker/proc/trample_human(mob/living/carbon/human/victim)
+	var/mob/living/driver = seats[VEHICLE_DRIVER]
+	var/obj/limb/leg = victim.get_limb(pick("l_leg", "r_leg"))
+	if(!leg || (leg.status & LIMB_DESTROYED))
+		leg = victim.get_limb("chest")
+	victim.KnockDown(2 SECONDS)
+	victim.last_damage_data = create_cause_data("[initial(name)] roadkill", driver)
+	if(victim.apply_damage(50, BRUTE, leg, no_limb_loss = TRUE, firer = driver))
+		leg?.fracture(100)
+	victim.visible_message(SPAN_DANGER("[src] steps on [victim]!"), SPAN_DANGER("[src] steps on you!"))
+	playsound(loc, "punch", 25, 1)
+	log_attack("[key_name(victim)] was trampled by [key_name(driver)] with [src].")
+	if(victim.faction == driver.faction)
+		to_chat(driver, SPAN_WARNING("You trampled an ally!"))
+		msg_admin_ff("[key_name(driver)] trampled [key_name(victim)] with [src] in [get_area(src)] [ADMIN_JMP(driver)] [ADMIN_PM(driver)]", TRUE, loc.z)
 
 /obj/vehicle/walker/Collided(atom/A)
 	. = ..()

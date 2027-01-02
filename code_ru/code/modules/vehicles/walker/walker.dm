@@ -30,6 +30,7 @@
 	layer = BIG_XENO_LAYER
 	opacity = FALSE
 	can_buckle = FALSE
+	vehicle_flags = VEHICLE_CLASS_LIGHT
 
 	move_delay = 4
 	move_max_momentum = 9
@@ -639,8 +640,14 @@
 
 /obj/vehicle/walker/try_move(direction, force = FALSE)
 	. = ..()
-	if(. && !force && on_reserve() && next_move > world.time)
+	if(!.)
+		return
+	if(!force && on_reserve() && next_move > world.time)
 		next_move = world.time + (next_move - world.time) / 0.75
+	if(seats[VEHICLE_DRIVER] && !(flags_atom & NO_ZFALL))
+		for(var/mob/living/carbon/human/victim in loc)
+			if(victim.stat != DEAD)
+				trample_human(victim)
 
 /obj/vehicle/walker/proc/cancel_pivot()
 	if(pivot_timer)
@@ -1217,7 +1224,6 @@
 			flick("door_deny", door)
 
 	else if(ishuman(obstacle))
-		step_away(obstacle, src, 0)
 		return
 
 	else if(istype(obstacle, /obj/structure/barricade))
@@ -1229,9 +1235,6 @@
 		return
 
 //Breaking stuff
-	else if(istype(obstacle, /obj/structure/closet) && !istype(obstacle, /obj/structure/closet/crate))
-		crush_locker(obstacle)
-		return
 	else if(istype(obstacle, /obj/structure/fence))
 		var/obj/structure/fence/F = obstacle
 		F.visible_message(SPAN_DANGER("[src.name] smashes through [F]!"))
